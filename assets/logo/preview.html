@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuperColdDoomsday — Hackathon Logo Pack Preview</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <style>
+    :root {
+      --void: #0B0F1A;
+      --emerald: #00E676;
+      --ice: #7DF9FF;
+      --titanium: #C7D2FE;
+      --frost: #F8FAFC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #070A12;
+      color: var(--frost);
+      line-height: 1.5;
+      padding: 32px 24px 56px;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(199, 210, 254, 0.16);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--titanium);
+      font-size: 0.92rem;
+    }
+    .palette-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(199, 210, 254, 0.16);
+      font-size: 0.8rem;
+      color: var(--titanium);
+    }
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    section {
+      margin-bottom: 28px;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--ice);
+    }
+    .meta {
+      font-size: 0.82rem;
+      color: var(--titanium);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .surface {
+      position: relative;
+      border-radius: 12px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      border: 1px solid rgba(199, 210, 254, 0.18);
+      overflow: hidden;
+    }
+    .surface.dark {
+      background: var(--void);
+      color: var(--frost);
+    }
+    .surface.light {
+      background: var(--frost);
+      color: var(--void);
+      border-color: #CBD5E1;
+    }
+    .surface.checker-dark {
+      background-color: var(--void);
+      background-image:
+        linear-gradient(45deg, #131A2C 25%, transparent 25%),
+        linear-gradient(-45deg, #131A2C 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #131A2C 75%),
+        linear-gradient(-45deg, transparent 75%, #131A2C 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      opacity: 0.85;
+    }
+    .dark .badge, .checker-dark .badge {
+      background: rgba(248, 250, 252, 0.1);
+      color: var(--titanium);
+    }
+    .light .badge {
+      background: rgba(11, 15, 26, 0.08);
+      color: var(--void);
+    }
+    .mark-lg {
+      width: 220px;
+      height: 220px;
+      object-fit: contain;
+    }
+    .full-preview {
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      display: block;
+    }
+    .dark-bg-slide {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      border: 1px solid rgba(199, 210, 254, 0.22);
+    }
+    .scale-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 24px;
+      padding-top: 12px;
+    }
+    .scale-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .avatar-circle {
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid var(--emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tab-mock {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px 8px 0 0;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .dark .tab-mock {
+      background: #171E31;
+      color: var(--frost);
+      border: 1px solid rgba(199, 210, 254, 0.16);
+      border-bottom: none;
+    }
+    .light .tab-mock {
+      background: #E2E8F0;
+      color: var(--void);
+      border: 1px solid #CBD5E1;
+      border-bottom: none;
+    }
+    .svg-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(199, 210, 254, 0.16);
+      font-size: 0.82rem;
+    }
+    .svg-controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--titanium);
+    }
+    .svg-controls button {
+      margin-left: auto;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--ice);
+      background: transparent;
+      color: var(--ice);
+      cursor: pointer;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>SuperColdDoomsday Logo Pack</h1>
+        <p class="subtitle">Contrast, transparency, and small-scale legibility verification across Dark (#0B0F1A) and Light (#F8FAFC) surfaces</p>
+      </div>
+      <div class="palette-bar">
+        <div class="swatch"><span class="swatch-dot" style="background:#0B0F1A"></span>Void #0B0F1A</div>
+        <div class="swatch"><span class="swatch-dot" style="background:#00E676"></span>Emerald #00E676</div>
+        <div class="swatch"><span class="swatch-dot" style="background:#7DF9FF"></span>Moon Ice #7DF9FF</div>
+        <div class="swatch"><span class="swatch-dot" style="background:#C7D2FE"></span>Titanium #C7D2FE</div>
+        <div class="swatch"><span class="swatch-dot" style="background:#F8FAFC"></span>Frost #F8FAFC</div>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-header">
+        <h2>1. Icon Mark (PNG, Transparent 1:1)</h2>
+        <span class="meta">logo-mark.png • 1024×1024 RGBA</span>
+      </div>
+      <div class="grid-2">
+        <div class="surface dark">
+          <span class="badge">Dark • #0B0F1A</span>
+          <img class="mark-lg" src="./logo-mark.png" alt="SuperColdDoomsday Icon Mark on Dark">
+        </div>
+        <div class="surface light">
+          <span class="badge">Light • #F8FAFC</span>
+          <img class="mark-lg" src="./logo-mark.png" alt="SuperColdDoomsday Icon Mark on Light">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>2. Full Horizontal Lockup (PNG, Transparent 16:9)</h2>
+        <span class="meta">logo-full.png • 1920×1080 RGBA</span>
+      </div>
+      <div class="grid-2">
+        <div class="surface dark">
+          <span class="badge">Dark • #0B0F1A</span>
+          <img class="full-preview" src="./logo-full.png" alt="SuperColdDoomsday Full Lockup on Dark">
+        </div>
+        <div class="surface light">
+          <span class="badge">Light • #F8FAFC</span>
+          <img class="full-preview" src="./logo-full.png" alt="SuperColdDoomsday Full Lockup on Light">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>3. Pitch Deck / GitHub README Variant (Solid #0B0F1A)</h2>
+        <span class="meta">logo-dark-bg.png • 1920×1080 RGB</span>
+      </div>
+      <div class="surface dark" style="padding: 20px;">
+        <span class="badge">Solid #0B0F1A Canvas</span>
+        <img class="dark-bg-slide" src="./logo-dark-bg.png" alt="SuperColdDoomsday Dark Background Slide Logo">
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>4. Simplified Geometric Vector SVG + Editable CSS Variables</h2>
+        <span class="meta">logo-mark.svg • &lt; 7 KB</span>
+      </div>
+      <div class="svg-controls">
+        <strong>Live CSS Variable Tester (inline SVG preview):</strong>
+        <label>Emerald <input type="color" id="c-emerald" value="#00E676"></label>
+        <label>Moon Ice <input type="color" id="c-ice" value="#7DF9FF"></label>
+        <label>Titanium <input type="color" id="c-titanium" value="#C7D2FE"></label>
+        <button type="button" id="reset-vars">Reset Palette</button>
+      </div>
+      <div class="grid-2">
+        <div class="surface dark">
+          <span class="badge">External SVG • #0B0F1A</span>
+          <img class="mark-lg" src="./logo-mark.svg" alt="SuperColdDoomsday Geometric SVG on Dark">
+        </div>
+        <div class="surface light">
+          <span class="badge">Live Inline SVG • #F8FAFC</span>
+          <div id="inline-svg-host" style="width:220px;height:220px;">
+            <svg id="live-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="220" height="220" role="img" aria-label="SuperColdDoomsday Live Editable SVG">
+              <defs><clipPath id="preview-moon-clip"><circle cx="256" cy="230" r="174"/></clipPath></defs>
+              <g>
+                <circle cx="256" cy="230" r="174" fill="var(--scd-void, #0B0F1A)" stroke="var(--scd-void, #0B0F1A)" stroke-width="18" stroke-linejoin="round"/>
+                <polygon points="118,320 66,356 104,394 256,456 408,394 446,356 394,320 256,372" fill="var(--scd-void, #0B0F1A)" stroke="var(--scd-void, #0B0F1A)" stroke-width="18" stroke-linejoin="round"/>
+              </g>
+              <g clip-path="url(#preview-moon-clip)">
+                <circle cx="256" cy="230" r="174" fill="var(--scd-ice, #7DF9FF)"/>
+                <path fill="var(--scd-void, #0B0F1A)" opacity="0.16" d="M 332,64 A 174,174 0 0,1 402,380 L 296,350 L 352,226 L 314,126 Z"/>
+                <path fill="var(--scd-frost, #F8FAFC)" d="M 80,248 A 174,174 0 0,1 322,68 A 152,152 0 0,0 128,332 Z"/>
+                <g fill="none" stroke="var(--scd-frost, #F8FAFC)" stroke-linecap="round" stroke-linejoin="miter">
+                  <polyline stroke-width="5" points="102,150 144,176 174,168"/>
+                  <polyline stroke-width="4" points="144,176 132,216 154,242 132,278"/>
+                  <polyline stroke-width="3.5" points="92,222 132,216"/>
+                  <polyline stroke-width="3" points="172,96 196,124 224,116"/>
+                  <polyline stroke-width="4.5" opacity="0.82" points="396,136 374,178 338,188"/>
+                  <polyline stroke-width="4" opacity="0.82" points="374,178 398,218 424,224"/>
+                  <polyline stroke-width="3.5" opacity="0.72" points="398,218 368,256 382,294 414,314"/>
+                </g>
+                <polygon fill="var(--scd-frost, #F8FAFC)" points="306,92 328,102 314,114 294,104"/>
+                <polygon fill="var(--scd-frost, #F8FAFC)" opacity="0.75" points="366,168 380,174 374,190 362,180"/>
+              </g>
+              <circle cx="256" cy="230" r="174" fill="none" stroke="var(--scd-void, #0B0F1A)" stroke-width="5"/>
+              <g>
+                <polygon fill="var(--scd-void, #0B0F1A)" points="256,102 194,132 160,180 124,334 172,360 340,360 388,334 352,180 318,132"/>
+                <polygon fill="var(--scd-frost, #F8FAFC)" points="256,110 200,138 168,184 134,326 154,334 186,196 212,154 256,128"/>
+                <polygon fill="var(--scd-titanium, #C7D2FE)" points="256,110 312,138 344,184 378,326 358,334 326,196 300,154 256,128"/>
+                <polygon fill="var(--scd-titanium, #C7D2FE)" points="256,128 212,154 186,196 154,334 172,340 200,206 222,170 256,150"/>
+                <polygon fill="var(--scd-titanium, #C7D2FE)" opacity="0.72" points="256,128 300,154 326,196 358,334 340,340 312,206 290,170 256,150"/>
+                <polygon fill="var(--scd-void, #0B0F1A)" points="256,150 220,170 194,210 172,342 256,374 340,342 318,210 292,170"/>
+              </g>
+              <g>
+                <polygon fill="var(--scd-titanium, #C7D2FE)" points="256,174 218,190 198,230 204,282 228,324 256,336 284,324 308,282 314,230 294,190"/>
+                <polygon fill="var(--scd-frost, #F8FAFC)" opacity="0.55" points="256,174 218,190 198,230 226,236 256,222"/>
+                <polygon fill="var(--scd-void, #0B0F1A)" points="204,220 248,236 256,226 264,236 308,220 304,244 268,252 256,242 244,252 208,244"/>
+                <polygon fill="var(--scd-frost, #F8FAFC)" points="256,226 248,248 249,288 256,296 256,226"/>
+                <polygon fill="var(--scd-titanium, #C7D2FE)" points="256,226 264,248 263,288 256,296"/>
+                <polygon fill="var(--scd-frost, #F8FAFC)" opacity="0.45" points="249,288 256,296 263,288 272,324 256,334 240,324"/>
+                <polygon fill="var(--scd-void, #0B0F1A)" opacity="0.28" points="274,252 308,244 304,280 282,316 266,292"/>
+                <polygon fill="var(--scd-void, #0B0F1A)" points="208,256 234,268 238,312 214,286"/>
+                <polygon fill="var(--scd-void, #0B0F1A)" points="304,256 278,268 274,312 298,286"/>
+                <polygon fill="var(--scd-void, #0B0F1A)" points="246,312 256,320 266,312 262,332 256,336 250,332"/>
+                <polygon fill="var(--scd-emerald, #00E676)" points="212,229 246,240 242,249 216,243"/>
+                <polygon fill="var(--scd-emerald, #00E676)" points="300,229 266,240 270,249 296,243"/>
+                <polygon fill="var(--scd-frost, #F8FAFC)" opacity="0.85" points="222,235 238,240 236,244 224,241"/>
+                <polygon fill="var(--scd-frost, #F8FAFC)" opacity="0.85" points="290,235 274,240 276,244 288,241"/>
+                <polygon fill="var(--scd-emerald, #00E676)" points="220,194 230,190 240,218 232,222"/>
+                <polygon fill="var(--scd-emerald, #00E676)" points="292,194 282,190 272,218 280,222"/>
+                <polygon fill="var(--scd-emerald, #00E676)" points="216,266 228,272 232,298 220,286"/>
+                <polygon fill="var(--scd-emerald, #00E676)" points="296,266 284,272 280,298 292,286"/>
+              </g>
+              <g>
+                <polygon fill="var(--scd-void, #0B0F1A)" points="118,320 66,356 104,394 256,456 408,394 446,356 394,320 336,348 256,374 176,348"/>
+                <polygon fill="var(--scd-frost, #F8FAFC)" points="122,326 78,356 102,380 156,354 146,338"/>
+                <polygon fill="var(--scd-titanium, #C7D2FE)" points="164,352 108,386 184,418 220,384"/>
+                <polygon fill="var(--scd-titanium, #C7D2FE)" points="390,326 434,356 410,380 356,354 366,338"/>
+                <polygon fill="var(--scd-titanium, #C7D2FE)" opacity="0.78" points="348,352 404,386 328,418 292,384"/>
+                <polygon fill="var(--scd-titanium, #C7D2FE)" points="210,340 256,368 302,340 288,386 256,404 224,386"/>
+                <polygon fill="var(--scd-void, #0B0F1A)" points="218,346 256,370 294,346 282,382 256,396 230,382"/>
+                <polygon fill="var(--scd-frost, #F8FAFC)" points="256,384 226,400 236,436 256,448"/>
+                <polygon fill="var(--scd-titanium, #C7D2FE)" points="256,384 286,400 276,436 256,448"/>
+                <polygon fill="var(--scd-emerald, #00E676)" points="212,350 222,344 240,374 230,380"/>
+                <polygon fill="var(--scd-emerald, #00E676)" points="300,350 290,344 272,374 282,380"/>
+                <polygon fill="var(--scd-emerald, #00E676)" points="168,378 178,372 222,402 212,410"/>
+                <polygon fill="var(--scd-emerald, #00E676)" points="344,378 334,372 290,402 300,410"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>5. Favicon &amp; Avatar Scale Stress Test (64×64, 32×32, 16×16)</h2>
+        <span class="meta">favicon.png • 64×64 RGBA</span>
+      </div>
+      <div class="grid-2">
+        <div class="surface dark">
+          <span class="badge">Dark Tab &amp; Avatars</span>
+          <div class="scale-row">
+            <div class="scale-item">
+              <img src="./favicon.png" width="64" height="64" alt="64px favicon">
+              <span>64×64</span>
+            </div>
+            <div class="scale-item">
+              <img src="./favicon.png" width="32" height="32" alt="32px favicon">
+              <span>32×32</span>
+            </div>
+            <div class="scale-item">
+              <img src="./favicon.png" width="16" height="16" alt="16px favicon">
+              <span>16×16</span>
+            </div>
+            <div class="scale-item">
+              <div class="avatar-circle" style="width:48px;height:48px;background:#0B0F1A;">
+                <img src="./favicon.png" width="42" height="42" alt="Discord Avatar">
+              </div>
+              <span>48px Avatar</span>
+            </div>
+          </div>
+          <div style="margin-top:20px;">
+            <div class="tab-mock">
+              <img src="./favicon.png" width="16" height="16" alt="Browser tab icon">
+              <span>SuperColdDoomsday — Scoreboard</span>
+            </div>
+          </div>
+        </div>
+        <div class="surface light">
+          <span class="badge">Light Tab &amp; Avatars</span>
+          <div class="scale-row">
+            <div class="scale-item">
+              <img src="./favicon.png" width="64" height="64" alt="64px favicon">
+              <span>64×64</span>
+            </div>
+            <div class="scale-item">
+              <img src="./favicon.png" width="32" height="32" alt="32px favicon">
+              <span>32×32</span>
+            </div>
+            <div class="scale-item">
+              <img src="./favicon.png" width="16" height="16" alt="16px favicon">
+              <span>16×16</span>
+            </div>
+            <div class="scale-item">
+              <div class="avatar-circle" style="width:48px;height:48px;background:#F8FAFC;">
+                <img src="./favicon.png" width="42" height="42" alt="Light Avatar">
+              </div>
+              <span>48px Avatar</span>
+            </div>
+          </div>
+          <div style="margin-top:20px;">
+            <div class="tab-mock">
+              <img src="./favicon.png" width="16" height="16" alt="Browser tab icon">
+              <span>SuperColdDoomsday — Devpost</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const hostSvg = document.getElementById('live-svg');
+    document.getElementById('c-emerald').addEventListener('input', e => hostSvg.style.setProperty('--scd-emerald', e.target.value));
+    document.getElementById('c-ice').addEventListener('input', e => hostSvg.style.setProperty('--scd-ice', e.target.value));
+    document.getElementById('c-titanium').addEventListener('input', e => hostSvg.style.setProperty('--scd-titanium', e.target.value));
+    document.getElementById('reset-vars').addEventListener('click', () => {
+      document.getElementById('c-emerald').value = '#00E676';
+      document.getElementById('c-ice').value = '#7DF9FF';
+      document.getElementById('c-titanium').value = '#C7D2FE';
+      hostSvg.style.removeProperty('--scd-emerald');
+      hostSvg.style.removeProperty('--scd-ice');
+      hostSvg.style.removeProperty('--scd-titanium');
+    });
+  </script>
+</body>
+</html>

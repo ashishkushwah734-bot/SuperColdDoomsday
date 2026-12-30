@@ -1,0 +1,43 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node.js & Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/coverage/
+.turbo/
+
+# Environment & Secrets (DPDP Act 2023 & API Keys)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Local SQLite Databases & Ephemeral Patient Captures (NEVER commit)
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+tmp_captures/
+synthetic_output/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

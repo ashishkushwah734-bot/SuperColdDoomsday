@@ -1,0 +1,64 @@
+-- FILE: backend/app/db/schema.sql
+-- MODULE / OWNER BRANCH: feat/tariff-db-and-api
+-- STATUS: Blueprint Only (No executable code yet)
+--
+-- PURPOSE:
+-- Defines the planned SQLite relational schema for public government healthcare tariff
+-- baselines (NPPA statutory ceilings, CGHS 2,584+ revised procedures) and Indian shorthand maps.
+-- Written strictly as SQL comments during the Blueprint phase.
+--
+-- ROLE & BEHAVIOR IN THE PROJECT:
+-- - Responsibilities: Separate legally binding NPPA DPCO ceilings from advisory CGHS benchmark rates, store lab panel subsumption graphs, and index hospital abbreviations.
+-- - Inputs: Executed by backend/app/db/seed_tariffs.py during DB creation and test fixture setup.
+-- - Outputs: Normalized SQLite tables (nppa_ceilings, cghs_packages, medical_shorthand_aliases, lab_panel_hierarchy) storing zero patient data.
+-- - Collaborators (Upstream / Downstream): backend/app/db/seed_tariffs.py, backend/app/db/tariff_store.py, backend/app/engine/unbundling_rules.py.
+-- - Edge Cases & Failure Behavior: Use strict CHECK constraints distinguishing regulatory_type ('STATUTORY_NPPA' vs 'ADVISORY_CGHS') and store prices as TEXT/INTEGER paise to preserve exact Decimal arithmetic.
+--
+-- PLANNED TEST COVERAGE (Must pass before any future push):
+-- - Verify schema DDL executes idempotently inside an in-memory sqlite3 connection.
+-- - Verify CHECK constraints reject invalid city_tier or missing regulatory_type tags.
+-- - Verify lookup indexes cover normalized_name and shorthand_code for sub-5ms query latency.
+--
+-- PLANNED TABLES (Convert comments to SQL DDL when exiting Blueprint phase):
+-- 1. nppa_ceilings (
+--      id INTEGER PRIMARY KEY,
+--      item_code TEXT UNIQUE NOT NULL,
+--      generic_name TEXT NOT NULL,
+--      normalized_name TEXT NOT NULL,
+--      category TEXT NOT NULL,               -- e.g., 'CORONARY_STENT', 'KNEE_IMPLANT', 'DPCO_DRUG'
+--      ceiling_price_inr_paise INTEGER NOT NULL,
+--      unit_label TEXT NOT NULL,             -- e.g., 'per stent', 'per tablet', 'per ml'
+--      gst_applicable_pct REAL NOT NULL,
+--      dpco_notification_ref TEXT NOT NULL,
+--      effective_date TEXT NOT NULL
+--    );
+--
+-- 2. cghs_packages (
+--      id INTEGER PRIMARY KEY,
+--      cghs_code TEXT NOT NULL,
+--      procedure_name TEXT NOT NULL,
+--      normalized_name TEXT NOT NULL,
+--      specialty TEXT NOT NULL,
+--      base_rate_tier_x_paise INTEGER NOT NULL,
+--      tier_y_multiplier REAL NOT NULL,
+--      tier_z_multiplier REAL NOT NULL,
+--      non_nabh_discount_pct REAL NOT NULL,  -- 15% reduction for non-NABH baseline
+--      ward_general_adj_pct REAL NOT NULL,   -- -5% adjustment
+--      ward_private_adj_pct REAL NOT NULL,   -- +5% adjustment
+--      om_reference TEXT NOT NULL            -- F.No.5-16/CGHS(HQ)/HEC/2024(Part I) (Oct 2025)
+--    );
+--
+-- 3. medical_shorthand_aliases (
+--      id INTEGER PRIMARY KEY,
+--      shorthand_code TEXT UNIQUE NOT NULL,  -- CSSD, RMO, OT, NICU, ICU, CBC, LFT, RFT
+--      expanded_meaning TEXT NOT NULL,
+--      category TEXT NOT NULL,
+--      caregiver_explanation TEXT NOT NULL
+--    );
+--
+-- 4. lab_panel_hierarchy (
+--      id INTEGER PRIMARY KEY,
+--      parent_panel_code TEXT NOT NULL,      -- CBC, LFT, RFT/KFT, LIPID
+--      child_test_code TEXT NOT NULL,        -- Hb, TLC, DLC, Platelets, SGOT, SGPT, Bilirubin, Urea, Creatinine
+--      child_aliases_csv TEXT NOT NULL
+--    );

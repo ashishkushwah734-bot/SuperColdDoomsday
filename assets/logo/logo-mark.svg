@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="scd-logo-title scd-logo-desc">
+  <title id="scd-logo-title">SuperColdDoomsday Emblem</title>
+  <desc id="scd-logo-desc">Geometric cyber-armored hooded mask emblem framed by an icy Super Cold Moon halo with frost fractures and emerald energy highlights.</desc>
+  <style>
+    :where(:root, svg) {
+      --scd-void: #0B0F1A;
+      --scd-emerald: #00E676;
+      --scd-ice: #7DF9FF;
+      --scd-titanium: #C7D2FE;
+      --scd-frost: #F8FAFC;
+    }
+    .void { fill: var(--scd-void); }
+    .emerald { fill: var(--scd-emerald); }
+    .ice { fill: var(--scd-ice); }
+    .titanium { fill: var(--scd-titanium); }
+    .frost { fill: var(--scd-frost); }
+    .crack {
+      fill: none;
+      stroke: var(--scd-frost);
+      stroke-linecap: round;
+      stroke-linejoin: miter;
+    }
+    .keyline {
+      fill: var(--scd-void);
+      stroke: var(--scd-void);
+      stroke-width: 18;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+  </style>
+  <defs>
+    <clipPath id="moon-clip">
+      <circle cx="256" cy="230" r="174"/>
+    </clipPath>
+  </defs>
+
+  <!-- Unified Deep Cosmic Void keyline silhouette (high contrast on both #0B0F1A and #F8FAFC) -->
+  <g id="outer-keyline">
+    <circle class="keyline" cx="256" cy="230" r="174"/>
+    <polygon class="keyline" points="118,320 66,356 104,394 256,456 408,394 446,356 394,320 256,372"/>
+  </g>
+
+  <!-- Super Cold Moon halo and crystalline frost fractures -->
+  <g id="moon-halo" clip-path="url(#moon-clip)">
+    <circle class="ice" cx="256" cy="230" r="174"/>
+    <!-- Geometric moon shadow facet on lower-right -->
+    <path class="void" opacity="0.16" d="M 332,64 A 174,174 0 0,1 402,380 L 296,350 L 352,226 L 314,126 Z"/>
+    <!-- Smooth upper-left icy crescent gleam -->
+    <path class="frost" d="M 80,248 A 174,174 0 0,1 322,68 A 152,152 0 0,0 128,332 Z"/>
+    <!-- Sleek angular frost fracture lines and shards -->
+    <g id="frost-fractures">
+      <polyline class="crack" stroke-width="5" points="102,150 144,176 174,168"/>
+      <polyline class="crack" stroke-width="4" points="144,176 132,216 154,242 132,278"/>
+      <polyline class="crack" stroke-width="3.5" points="92,222 132,216"/>
+      <polyline class="crack" stroke-width="3" points="172,96 196,124 224,116"/>
+      <polyline class="crack" stroke-width="4.5" opacity="0.82" points="396,136 374,178 338,188"/>
+      <polyline class="crack" stroke-width="4" opacity="0.82" points="374,178 398,218 424,224"/>
+      <polyline class="crack" stroke-width="3.5" opacity="0.72" points="398,218 368,256 382,294 414,314"/>
+      <polygon class="frost" points="306,92 328,102 314,114 294,104"/>
+      <polygon class="frost" opacity="0.75" points="366,168 380,174 374,190 362,180"/>
+    </g>
+  </g>
+
+  <!-- Crisp moon rim divider -->
+  <circle cx="256" cy="230" r="174" fill="none" stroke="var(--scd-void)" stroke-width="5"/>
+
+  <!-- Doctor Doom Armored Hood -->
+  <g id="hood-cowl">
+    <polygon class="void" points="256,102 194,132 160,180 124,334 172,360 340,360 388,334 352,180 318,132"/>
+    <polygon class="frost" points="256,110 200,138 168,184 134,326 154,334 186,196 212,154 256,128"/>
+    <polygon class="titanium" points="256,110 312,138 344,184 378,326 358,334 326,196 300,154 256,128"/>
+    <polygon class="titanium" points="256,128 212,154 186,196 154,334 172,340 200,206 222,170 256,150"/>
+    <polygon class="titanium" opacity="0.72" points="256,128 300,154 326,196 358,334 340,340 312,206 290,170 256,150"/>
+    <polygon class="void" points="256,150 220,170 194,210 172,342 256,374 340,342 318,210 292,170"/>
+  </g>
+
+  <!-- Cyber-Armored Doom Faceplate Mask -->
+  <g id="cyber-mask">
+    <polygon class="titanium" points="256,174 218,190 198,230 204,282 228,324 256,336 284,324 308,282 314,230 294,190"/>
+    <polygon class="frost" opacity="0.55" points="256,174 218,190 198,230 226,236 256,222"/>
+    <polygon class="void" points="204,220 248,236 256,226 264,236 308,220 304,244 268,252 256,242 244,252 208,244"/>
+    <!-- Chiseled nose ridge and jaw bevels -->
+    <polygon class="frost" points="256,226 248,248 249,288 256,296 256,226"/>
+    <polygon class="titanium" points="256,226 264,248 263,288 256,296"/>
+    <polygon class="frost" opacity="0.45" points="249,288 256,296 263,288 272,324 256,334 240,324"/>
+    <!-- Cheek armor shadow planes -->
+    <polygon class="void" opacity="0.28" points="274,252 308,244 304,280 282,316 266,292"/>
+    <!-- Recessed cheek vent cutouts -->
+    <polygon class="void" points="208,256 234,268 238,312 214,286"/>
+    <polygon class="void" points="304,256 278,268 274,312 298,286"/>
+    <polygon class="void" points="246,312 256,320 266,312 262,332 256,336 250,332"/>
+
+    <!-- Toxic-Emerald glowing visor eyes -->
+    <polygon class="emerald" points="212,229 246,240 242,249 216,243"/>
+    <polygon class="emerald" points="300,229 266,240 270,249 296,243"/>
+    <polygon class="frost" opacity="0.85" points="222,235 238,240 236,244 224,241"/>
+    <polygon class="frost" opacity="0.85" points="290,235 274,240 276,244 288,241"/>
+
+    <!-- Emerald temple & cheek cyber energy channels -->
+    <polygon class="emerald" points="220,194 230,190 240,218 232,222"/>
+    <polygon class="emerald" points="292,194 282,190 272,218 280,222"/>
+    <polygon class="emerald" points="216,266 228,272 232,298 220,286"/>
+    <polygon class="emerald" points="296,266 284,272 280,298 292,286"/>
+  </g>
+
+  <!-- Armored Shoulders and Collar -->
+  <g id="shoulder-armor">
+    <polygon class="void" points="118,320 66,356 104,394 256,456 408,394 446,356 394,320 336,348 256,374 176,348"/>
+    <polygon class="frost" points="122,326 78,356 102,380 156,354 146,338"/>
+    <polygon class="titanium" points="164,352 108,386 184,418 220,384"/>
+    <polygon class="titanium" points="390,326 434,356 410,380 356,354 366,338"/>
+    <polygon class="titanium" opacity="0.78" points="348,352 404,386 328,418 292,384"/>
+    <polygon class="titanium" points="210,340 256,368 302,340 288,386 256,404 224,386"/>
+    <polygon class="void" points="218,346 256,370 294,346 282,382 256,396 230,382"/>
+    <polygon class="frost" points="256,384 226,400 236,436 256,448"/>
+    <polygon class="titanium" points="256,384 286,400 276,436 256,448"/>
+    <polygon class="emerald" points="212,350 222,344 240,374 230,380"/>
+    <polygon class="emerald" points="300,350 290,344 272,374 282,380"/>
+    <polygon class="emerald" points="168,378 178,372 222,402 212,410"/>
+    <polygon class="emerald" points="344,378 334,372 290,402 300,410"/>
+  </g>
+</svg>

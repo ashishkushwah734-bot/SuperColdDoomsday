@@ -1,0 +1,21 @@
+/**
+ * FILE: frontend/src/app/globals.css
+ * MODULE / OWNER BRANCH: feat/frontend-ui
+ * STATUS: Blueprint Only (No executable code yet)
+ *
+ * PURPOSE:
+ * Defines global Tailwind CSS layers, high-contrast daylight design tokens for
+ * dim nursing-home billing counters, and print media styles for Question Sheet PDFs.
+ *
+ * ROLE & BEHAVIOR IN THE PROJECT:
+ * - Responsibilities: Configure Tailwind directives, CSS custom properties (slate ink, frost surface, calm verification teal, non-alarmist amber highlights), and print-only layout rules hiding upload chrome.
+ * - Inputs: CSS variables and Tailwind utility classes referenced across Next.js App Router pages and components.
+ * - Outputs: Global stylesheet imported once by frontend/src/app/layout.tsx; clean monochrome-ready @media print styles.
+ * - Collaborators (Upstream / Downstream): frontend/src/app/layout.tsx, frontend/src/components/QuestionSheetExport.tsx, frontend/PACKAGE_PLAN.md.
+ * - Edge Cases & Failure Behavior: Ensure mobile Safari/Chrome camera-viewport safe-area insets (env(safe-area-inset-bottom)) and legible font scaling when OS accessibility text size is raised.
+ *
+ * PLANNED TEST COVERAGE (Must pass before any future push):
+ * - Verify Next.js production build compiles globals.css without Tailwind syntax warnings.
+ * - Verify @media print hides interactive buttons and preserves crisp question-sheet typography.
+ * - Verify WCAG AA contrast ratios across primary text, amber clarification badges, and teal status pills.
+ */
