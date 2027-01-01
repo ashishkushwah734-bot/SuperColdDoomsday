@@ -1,21 +1,156 @@
-/**
- * FILE: frontend/src/hooks/useAuditSession.ts
- * MODULE / OWNER BRANCH: feat/frontend-ui
- * STATUS: Blueprint Only (No executable code yet)
- *
- * PURPOSE:
- * Manages client-side state, upload progress, incremental status polling, TTL countdown,
- * and manual DPDP purge lifecycle for an active MedRecon AI audit session.
- *
- * ROLE & BEHAVIOR IN THE PROJECT:
- * - Responsibilities: Track capture queue, submit audit, poll GET /audits/{id}/status every 1.5s until terminal state, fetch final AuditReportResponse, track remaining 15-minute ephemeral TTL, and revoke browser ObjectURLs on cleanup.
- * - Inputs: Optional initial sessionId, queued image pages, consent flag, and facility metadata (city tier, NABH accreditation, ward category).
- * - Outputs: Reactive hook state (status, pageProgress, report, questionSheet, ttlSecondsRemaining, error, isExpired) and action handlers (submitAudit, retryPoll, purgeNow).
- * - Collaborators (Upstream / Downstream): frontend/src/lib/apiClient.ts, frontend/src/types/audit.ts, frontend/src/app/page.tsx, frontend/src/app/audit/[sessionId]/page.tsx.
- * - Edge Cases & Failure Behavior: Stop polling immediately on terminal success/error/expiration, handle page refresh seamlessly via sessionId URL param, and prevent duplicate concurrent submissions.
- *
- * PLANNED TEST COVERAGE (Must pass before any future push):
- * - Verify polling transitions smoothly from uploading -> processing -> completed and stops polling.
- * - Verify calling purgeNow invokes DELETE endpoint and clears in-memory report state.
- * - Verify unmount cleans up polling timers and revokes all ObjectURLs to prevent memory leaks.
- */
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import {
+  getAuditReport,
+  getAuditStatus,
+  purgeAuditJob,
+  SessionExpiredError,
+  subscribeAuditProgressStream,
+} from "@/lib/apiClient";
+import type { AuditReportResponse, AuditStatusResponse } from "@/types/audit";
+
+interface UseAuditSessionResult {
+  statusData: AuditStatusResponse | null;
+  report: AuditReportResponse | null;
+  loading: boolean;
+  error: string | null;
+  isExpired: boolean;
+  purged: boolean;
+  retry: () => void;
+  purgeNow: () => Promise<void>;
+}
+
+export function useAuditSession(jobId: string): UseAuditSessionResult {
+  const [statusData, setStatusData] = useState<AuditStatusResponse | null>(null);
+  const [report, setReport] = useState<AuditReportResponse | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [isExpired, setIsExpired] = useState(false);
+  const [purged, setPurged] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const activeRef = useRef(true);
+
+  const retry = useCallback(() => {
+    setError(null);
+    setLoading(true);
+    setAttempt((n) => n + 1);
+  }, []);
+
+  const purgeNow = useCallback(async () => {
+    await purgeAuditJob(jobId);
+    setPurged(true);
+    setReport(null);
+  }, [jobId]);
+
+  useEffect(() => {
+    activeRef.current = true;
+    const controller = new AbortController();
+    let pollTimer: ReturnType<typeof setTimeout> | null = null;
+    let finished = false;
+
+    async function fetchFinalReport() {
+      const fullReport = await getAuditReport(jobId, controller.signal);
+      if (!activeRef.current) return;
+      finished = true;
+      setReport(fullReport);
+      setLoading(false);
+    }
+
+    async function pollOnce() {
+      if (!activeRef.current || finished) return;
+      try {
+        const nextStatus = await getAuditStatus(jobId, controller.signal);
+        if (!activeRef.current) return;
+        setStatusData(nextStatus);
+        setLoading(false);
+
+        if (nextStatus.status === "completed") {
+          await fetchFinalReport();
+          return;
+        }
+        if (nextStatus.status === "failed") {
+          finished = true;
+          setError(
+            nextStatus.error_message ||
+              "We could not finish reading this scan. Please retake the unclear page and try again."
+          );
+          return;
+        }
+        pollTimer = setTimeout(() => {
+          void pollOnce();
+        }, 1500);
+      } catch (err) {
+        if (!activeRef.current || controller.signal.aborted) return;
+        if (err instanceof SessionExpiredError) {
+          finished = true;
+          setIsExpired(true);
+          setLoading(false);
+          return;
+        }
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Connection paused briefly. Please tap retry to check again."
+        );
+        setLoading(false);
+      }
+    }
+
+    async function startLiveUpdates() {
+      // Initial status fetch ensures instant UI state even before the first SSE frame.
+      await pollOnce();
+      if (finished || !activeRef.current) return;
+
+      try {
+        await subscribeAuditProgressStream(
+          jobId,
+          (evt) => {
+            if (!activeRef.current || finished) return;
+            setStatusData((prev) => ({
+              job_id: jobId,
+              status: evt.status as AuditStatusResponse["status"],
+              stage_label: evt.stage_label,
+              progress_pct: evt.progress_pct,
+              processed_pages: evt.processed_pages,
+              total_pages: evt.total_pages,
+              pages: prev?.pages || [],
+              ttl_seconds_remaining: prev?.ttl_seconds_remaining ?? 86400,
+              error_message: null,
+            }));
+            if (evt.status === "completed") {
+              if (pollTimer) clearTimeout(pollTimer);
+              void fetchFinalReport();
+            } else if (evt.status === "failed") {
+              if (pollTimer) clearTimeout(pollTimer);
+              void pollOnce();
+            }
+          },
+          controller.signal
+        );
+      } catch {
+        // Polling fallback continues transparently if SSE drops on weak mobile networks.
+      }
+    }
+
+    void startLiveUpdates();
+
+    return () => {
+      activeRef.current = false;
+      controller.abort();
+      if (pollTimer) clearTimeout(pollTimer);
+    };
+  }, [jobId, attempt]);
+
+  return {
+    statusData,
+    report,
+    loading,
+    error,
+    isExpired,
+    purged,
+    retry,
+    purgeNow,
+  };
+}

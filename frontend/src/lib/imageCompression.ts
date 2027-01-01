@@ -1,21 +1,104 @@
-/**
- * FILE: frontend/src/lib/imageCompression.ts
- * MODULE / OWNER BRANCH: feat/frontend-ui
- * STATUS: Blueprint Only (No executable code yet)
- *
- * PURPOSE:
- * Compresses and normalizes high-megapixel smartphone camera photos client-side into
- * crisp, bandwidth-efficient JPEGs suitable for degraded Tier-2/3 hospital mobile data.
- *
- * ROLE & BEHAVIOR IN THE PROJECT:
- * - Responsibilities: Read browser File/Blob images, preserve EXIF orientation, resize longest edge to OCR-safe dimensions (e.g., 1800-2200px), and iteratively tune JPEG quality to stay below NEXT_PUBLIC_MAX_CLIENT_IMAGE_KB while retaining fine thermal print legibility.
- * - Inputs: Raw browser File object from camera input or photo gallery picker, plus target max KB and max dimension options.
- * - Outputs: Compressed JPEG Blob, original vs compressed byte telemetry, and pixel dimensions for pre-upload preview.
- * - Collaborators (Upstream / Downstream): frontend/src/components/CaptureUploader.tsx, frontend/src/lib/piiRedactor.ts, .env.example.
- * - Edge Cases & Failure Behavior: Reject non-image/corrupt files cleanly; fall back to original Blob if canvas resizing fails on low-memory budget smartphones without crashing the upload queue.
- *
- * PLANNED TEST COVERAGE (Must pass before any future push):
- * - Verify oversized 8MB mock image compresses under configured KB ceiling while maintaining min width.
- * - Verify unsupported MIME type rejects with user-friendly validation error.
- * - Verify canvas failure gracefully falls back or surfaces actionable retry message.
- */
+export interface CompressedImageResult {
+  file: File;
+  originalBytes: number;
+  compressedBytes: number;
+  width: number;
+  height: number;
+}
+
+const DEFAULT_MAX_BYTES =
+  Number(process.env.NEXT_PUBLIC_MAX_CLIENT_IMAGE_KB || 650) * 1024;
+const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+
+export async function compressBillFile(
+  inputFile: File,
+  maxBytes = DEFAULT_MAX_BYTES,
+  maxEdgePx = 2000
+): Promise<CompressedImageResult> {
+  if (inputFile.type === "application/pdf") {
+    return {
+      file: inputFile,
+      originalBytes: inputFile.size,
+      compressedBytes: inputFile.size,
+      width: 0,
+      height: 0,
+    };
+  }
+
+  if (!ALLOWED_IMAGE_TYPES.has(inputFile.type) && !/\.(jpe?g|png|webp)$/i.test(inputFile.name)) {
+    throw new Error("Please select a photo (JPEG, PNG, or WEBP) or a PDF file.");
+  }
+
+  if (typeof window === "undefined" || typeof createImageBitmap !== "function") {
+    return {
+      file: inputFile,
+      originalBytes: inputFile.size,
+      compressedBytes: inputFile.size,
+      width: 0,
+      height: 0,
+    };
+  }
+
+  try {
+    const bitmap = await createImageBitmap(inputFile);
+    const scale = Math.min(1, maxEdgePx / Math.max(bitmap.width, bitmap.height));
+    const targetW = Math.max(1, Math.round(bitmap.width * scale));
+    const targetH = Math.max(1, Math.round(bitmap.height * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      bitmap.close();
+      return {
+        file: inputFile,
+        originalBytes: inputFile.size,
+        compressedBytes: inputFile.size,
+        width: bitmap.width,
+        height: bitmap.height,
+      };
+    }
+
+    ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+    bitmap.close();
+
+    let quality = 0.88;
+    let blob: Blob | null = null;
+    for (let i = 0; i < 4; i += 1) {
+      blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob((res) => resolve(res), "image/jpeg", quality)
+      );
+      if (blob && blob.size <= maxBytes) break;
+      quality -= 0.12;
+    }
+
+    if (!blob) {
+      return {
+        file: inputFile,
+        originalBytes: inputFile.size,
+        compressedBytes: inputFile.size,
+        width: targetW,
+        height: targetH,
+      };
+    }
+
+    const baseName = inputFile.name.replace(/\.[^.]+$/, "") || "scan";
+    const compressedFile = new File([blob], `${baseName}.jpg`, { type: "image/jpeg" });
+    return {
+      file: compressedFile,
+      originalBytes: inputFile.size,
+      compressedBytes: compressedFile.size,
+      width: targetW,
+      height: targetH,
+    };
+  } catch {
+    return {
+      file: inputFile,
+      originalBytes: inputFile.size,
+      compressedBytes: inputFile.size,
+      width: 0,
+      height: 0,
+    };
+  }
+}

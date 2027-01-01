@@ -1,21 +1,54 @@
-/**
- * FILE: frontend/src/lib/piiRedactor.ts
- * MODULE / OWNER BRANCH: feat/frontend-ui
- * STATUS: Blueprint Only (No executable code yet)
- *
- * PURPOSE:
- * Provides optional client-side canvas blackout masking for top-header patient identifiers
- * (Name, Phone, UHID/Aadhaar) before photos ever leave the caregiver's smartphone.
- *
- * ROLE & BEHAVIOR IN THE PROJECT:
- * - Responsibilities: Apply user-drawn or default top-header redaction rectangles onto an offscreen HTML5 Canvas, rendering irreversible solid blackout boxes while preserving invoice tables below.
- * - Inputs: Compressed image Blob and array of normalized [ymin, xmin, ymax, xmax] redaction boxes drawn or toggled by the user.
- * - Outputs: Masked JPEG Blob with pixel-level redaction applied plus boolean flag indicating client-side masking occurred (supplemented by backend pii_masker.py).
- * - Collaborators (Upstream / Downstream): frontend/src/components/CaptureUploader.tsx, frontend/src/lib/imageCompression.ts, backend/app/cv/pii_masker.py.
- * - Edge Cases & Failure Behavior: Clamp out-of-bounds redaction coordinates to [0, 1000] and ensure zero EXIF GPS/device metadata survives canvas re-encoding.
- *
- * PLANNED TEST COVERAGE (Must pass before any future push):
- * - Verify canvas output zeroes out pixels inside specified redaction bounding box.
- * - Verify coordinates outside [0, 1000] are safely clamped without throwing canvas errors.
- * - Verify zero-box redaction array returns clean re-encoded JPEG stripped of EXIF tags.
- */
+export interface NormalizedBox {
+  ymin: number;
+  xmin: number;
+  ymax: number;
+  xmax: number;
+}
+
+export async function redactHeaderRegions(
+  inputFile: File,
+  boxes: NormalizedBox[] = [{ ymin: 0, xmin: 0, ymax: 140, xmax: 650 }]
+): Promise<File> {
+  if (inputFile.type === "application/pdf" || boxes.length === 0) {
+    return inputFile;
+  }
+  if (typeof window === "undefined" || typeof createImageBitmap !== "function") {
+    return inputFile;
+  }
+
+  try {
+    const bitmap = await createImageBitmap(inputFile);
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      bitmap.close();
+      return inputFile;
+    }
+
+    ctx.drawImage(bitmap, 0, 0);
+    bitmap.close();
+
+    ctx.fillStyle = "#0F172A";
+    for (const rawBox of boxes) {
+      const ymin = Math.max(0, Math.min(1000, rawBox.ymin));
+      const xmin = Math.max(0, Math.min(1000, rawBox.xmin));
+      const ymax = Math.max(ymin, Math.min(1000, rawBox.ymax));
+      const xmax = Math.max(xmin, Math.min(1000, rawBox.xmax));
+      const x = Math.round((xmin / 1000) * canvas.width);
+      const y = Math.round((ymin / 1000) * canvas.height);
+      const w = Math.max(1, Math.round(((xmax - xmin) / 1000) * canvas.width));
+      const h = Math.max(1, Math.round(((ymax - ymin) / 1000) * canvas.height));
+      ctx.fillRect(x, y, w, h);
+    }
+
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob((res) => resolve(res), "image/jpeg", 0.9)
+    );
+    if (!blob) return inputFile;
+    return new File([blob], inputFile.name, { type: "image/jpeg" });
+  } catch {
+    return inputFile;
+  }
+}

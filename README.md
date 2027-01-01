@@ -1,95 +1,107 @@
 <p align="center">
-  <img src="./assets/logo/logo-dark-bg.png" alt="SuperColdDoomsday — MedRecon AI" width="520" />
+  <img src="./assets/logo/logo-dark-bg.png" alt="SuperColdDoomsday MedRecon AI" width="480" />
 </p>
 
-# MedRecon AI — Out-of-Pocket Hospital Bill & Discharge-Summary Auditor
+# MedRecon AI
 
-**Team:** SuperColdDoomsday | **Event:** ACM CODENITE 2027  
-**Repository:** `https://github.com/ashishkushwah734-bot/SuperColdDoomsday.git`  
-**Status:** `Blueprint Only` — Architectural scaffolding and structured module specs (zero executable code yet).
+Hospital bill and discharge-summary reconciliation platform built for cash-paying families in India. Caregivers upload photos or PDFs of multi-page nursing-home bills alongside a discharge summary, and receive a concise clarification question sheet with cropped visual proof in under 90 seconds.
 
 ---
 
-## Why MedRecon AI Exists
+## Architecture Summary
 
-In India, **42.7%** of Total Health Expenditure is paid out of pocket (MoHFW NHA 2023–24), and at least **30% (~40 crore citizens)** lack health insurance coverage (NITI Aayog *Missing Middle* report). When families pay cash at Tier-2 and Tier-3 private nursing homes, they receive multi-page thermal or dot-matrix itemized bills packed with opaque codes (`CSSD`, `RMO`, unbundled labs) while under discharge pressure.
-
-**MedRecon AI** bridges this gap with **zero hospital IT/EHR integration**:
-- Caregivers snap photos of the **itemized bill** and **discharge summary** in a mobile browser.
-- **OpenCV (CLAHE + de-skew)** cleans degraded prints and **masks top-header PII** locally (DPDP Act 2023 compliance).
-- **Gemini 2.5 Flash** extracts strict Pydantic JSON line items, clinical timestamps, and normalized `[0, 1000]` 2D bounding boxes.
-- **Deterministic Python `Decimal` math** verifies every quantity, rate, subtotal, GST line, and duplicate row (**0% LLM math**).
-- **Cross-document temporal rules + NPPA/CGHS SQLite lookup** check ward-transfer carryovers, unbundled lab panels, and statutory NPPA ceilings vs. advisory CGHS reference rates.
-- Families receive a calm, non-accusatory **Billing Desk Question Sheet** with side-by-side cropped visual proof in **< 90 seconds** (projected `~$0.015` / `~₹1.30` per 10-page packet).
-
----
-
-## Tech Stack
-
-| Layer | Technology | Role |
-|---|---|---|
-| **Frontend** | Next.js (App Router), React, TypeScript, Tailwind CSS | Mobile-first camera/upload UI, local PII preview, BBox crop viewer, Question Sheet PDF/PNG export |
-| **Backend & CV** | Python 3.11+, FastAPI, OpenCV (`CLAHE`), Pillow, Pydantic v2 | REST API, perspective de-warping, thermal contrast cleanup, local header PII masking |
-| **AI / Extraction** | Google Gemini 2.5 Flash (REST / `google-genai`) | Structured JSON extraction + normalized `[ymin, xmin, ymax, xmax]` `[0, 1000]` bounding boxes |
-| **Reconciliation & DB** | Python `Decimal`, SQLite, `RapidFuzz` | Zero-LLM arithmetic verification, temporal ward/device rules, NPPA/CGHS tariff matching |
+- **Edge Proxy (`deploy/nginx/nginx.conf`):** HTTP/2 termination, gzip compression, keepalive upstream pooling, 15 MB per-file upload limit, and edge burst rate limiting.
+- **Stateless API (`backend/app/main.py`):** FastAPI on Uvicorn/Gunicorn workers with `asyncpg`, `redis.asyncio`, Ed25519 (`EdDSA`) JWT access tokens, Argon2id password hashing, rotating HTTP-only refresh tokens, and a single-round-trip Redis Lua sliding-window rate limiter.
+- **Separated Worker Queues (`backend/app/workers/`):**
+  - `queue:cv_preprocess`: OpenCV 4-point contour deskewing, Hough line angle correction, shadow normalization, LAB CLAHE enhancement, Laplacian sharpness scoring, and top-header PII masking.
+  - `queue:ai_extract`: Parallel 2-page async Gemini 2.5 Flash extraction with strict Pydantic schema validation, token-bucket smoothing, exponential backoff, and a circuit breaker.
+  - `queue:reconcile`: Pure Python `Decimal` math verification, cross-document ward/device timeline reconciliation, same-date lab panel unbundling checks, and RapidFuzz matching against an in-memory NPPA/CGHS tariff index.
+  - `queue:dlq`: Dead-letter queue for failed jobs, plus `Idempotency-Key` protection on uploads and SSE progress streaming (`/api/v1/audits/{job_id}/events`).
+- **Storage & Privacy:** Uploaded scans are verified by magic bytes, checked against decompression-bomb pixel caps, re-encoded to strip EXIF/GPS metadata, encrypted with `AES-256-GCM`, and stored in S3/MinIO with configurable TTL auto-purge and one-tap user deletion.
+- **Frontend (`frontend/`):** Mobile-first Next.js App Router, React, TypeScript, and Tailwind CSS interface with client-side JPEG compression, live SSE progress tracking, an interactive bounding-box proof viewer, and client-side PDF export.
 
 ---
 
-## Contributors & Feature Branch Mapping
+## Quick Start (Docker Stack)
 
-| Contributor (Editable) | Assigned Branch | Owned Directories & Modules |
-|---|---|---|
-| `ashishkushwah734-bot` *(Repo Lead, Editable)* | `feat/frontend-ui` | `frontend/` — Next.js App Router, camera uploader, client JPEG compression/redaction, BBox viewer, Question Sheet export |
-| `Contributor 2` *(Editable)* | `feat/cv-ai-extraction` | `backend/app/cv/`, `backend/app/ai/` — OpenCV CLAHE pre-processing, local PII masker, Gemini 2.5 Flash JSON + BBox extractor |
-| `Contributor 3` *(Editable)* | `feat/reconciliation-engine` | `backend/app/engine/` — Python `Decimal` math verifier, cross-doc temporal sync, lab/shorthand unbundling, polite Question Sheet synthesizer |
-| `Contributor 4` *(Editable)* | `feat/tariff-db-and-api` | `backend/app/core/`, `backend/app/schemas/`, `backend/app/db/`, `backend/app/api/`, `scripts/` — SQLite NPPA/CGHS DB, RapidFuzz matcher, 15-min RAM store, FastAPI endpoints |
+1. Copy the environment file and set strong secrets (`AES_MASTER_KEY_B64`, Ed25519 PEM keys, `GEMINI_API_KEY`, Postgres/S3 credentials):
+   ```bash
+   cp .env.example .env
+   ```
+2. Start the full stack (`nginx`, `frontend`, `backend-api`, `worker-cv`, `worker-ai`, `worker-reconcile`, `postgres`, `redis`, `minio`, `prometheus`, `grafana`):
+   ```bash
+   docker compose up --build -d
+   ```
+3. Run Alembic migrations against PostgreSQL:
+   ```bash
+   docker compose exec backend-api alembic -c backend/alembic.ini upgrade head
+   ```
+4. Open `http://localhost` (or `http://localhost:3000` for direct frontend dev).
 
 ---
 
-## Repository Structure
+## Local Development & Verification
 
-```text
-SuperColdDoomsday/
-├── assets/logo/                 # Team SuperColdDoomsday logo pack (PNG, SVG, favicon, preview.html)
-├── docs/                        # Reference brief, pitch deck v2, and speaker Q&A script
-├── frontend/                    # Next.js App Router blueprint (feat/frontend-ui)
-│   ├── PACKAGE_PLAN.md          # Planned npm dependencies, scripts, and config targets
-│   ├── src/                     # Blueprint .ts/.tsx/.css files (JSDoc specs only)
-│   └── tests/                   # Planned frontend test suites (JSDoc specs only)
-├── backend/                     # FastAPI + CV + Engine + DB blueprint
-│   ├── PACKAGE_PLAN.md          # Planned Python packages and test commands
-│   ├── requirements.txt         # Commented dependency specification
-│   ├── app/
-│   │   ├── api/                 # FastAPI route blueprints (feat/tariff-db-and-api)
-│   │   ├── core/                # Config & 15-min RAM TTL store (feat/tariff-db-and-api)
-│   │   ├── schemas/             # Pydantic v2 schema blueprints (feat/tariff-db-and-api)
-│   │   ├── db/                  # SQLite schema, NPPA/CGHS seed, RapidFuzz (feat/tariff-db-and-api)
-│   │   ├── cv/                  # OpenCV CLAHE & local PII masking (feat/cv-ai-extraction)
-│   │   ├── ai/                  # Gemini 2.5 Flash structured extractor (feat/cv-ai-extraction)
-│   │   └── engine/              # Decimal math, temporal sync, unbundling, Q-sheet (feat/reconciliation-engine)
-│   └── tests/                   # Unit, integration, and 25-bill synthetic suite blueprints
-├── scripts/                     # Commented bootstrap script & synthetic evaluation runner spec
-├── .github/workflows/ci.yml     # Commented CI pipeline blueprint
-├── .env.example                 # Commented environment variable blueprint
-├── ARCHITECTURE.md              # 5-stage system architecture, DPDP & low-liability guardrails
-├── CONTRIBUTING.md              # Git branching workflow, PR gates, and contributor ownership
-└── AGENT_WORKFLOW_RULES.md      # Hard rules for AI coding assistants and human developers
+### Backend (Python 3.11+)
+```bash
+python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
+
+# Run tests and 25-bill synthetic benchmark
+pytest backend/tests -v
+python scripts/run_synthetic_eval.py --offline-fixtures
+
+# Run local API server (development/test mode without external Redis/Postgres)
+APP_ENV=development QUEUE_BACKEND=memory STORAGE_BACKEND=local_memory EXTRACTION_PROVIDER=replay uvicorn backend.app.main:app --reload --port 8000
+```
+
+### Frontend (Node 20+)
+```bash
+cd frontend
+npm ci
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+### Security & Load Testing
+```bash
+bandit -r backend/app -c backend/pyproject.toml
+pip-audit -r backend/requirements.txt
+cd frontend && npm audit
+locust -f tests/load/locustfile.py --headless -u 50 -r 10 -t 15s --host http://127.0.0.1:8000
 ```
 
 ---
 
-## Reference Documents
+## Repository Layout
 
-- [Research & Validation Brief](./docs/research_brief.md)
-- [Final Hackathon Deck v2](./docs/final_hackathon_deck_v2.pptx)
-- [Speaker Script & Judge Q&A](./docs/speaker_script_and_qa.md)
-- [Team Logo Preview](./assets/logo/preview.html)
-
----
-
-## Core Guardrails (Non-Negotiable)
-
-1. **Zero LLM Arithmetic:** All calculations (`qty * unit_rate = line_total`, subtotals, GST, duplicates) execute strictly in Python `Decimal`.
-2. **DPDP Act 2023 Ephemeral Privacy:** Patient Name, Phone, and UHID/Aadhaar are masked before cloud inference; raw images live only in ephemeral RAM with a **15-minute auto-purge**.
-3. **Low-Liability Language:** Outputs are framed solely as polite factual questions for the billing clerk—never accusing fraud, illegality, or clinical malpractice.
-4. **Statutory vs. Advisory Separation:** Hard regulatory ceiling alerts apply only to **NPPA DPCO** scheduled items; **CGHS** tariffs are displayed strictly as transparent public reference baselines.
+```text
+SuperColdDoomsday/
+├── backend/
+│   ├── alembic/             # Database schema migrations
+│   ├── app/
+│   │   ├── api/routes/      # Auth, health, and audit REST + SSE endpoints
+│   │   ├── core/            # Config, Ed25519/Argon2 security, AES-GCM crypto, Redis Lua limiter, S3 storage, metrics
+│   │   ├── cv/              # OpenCV CLAHE/deskew preprocessing and header PII masking
+│   │   ├── ai/              # Gemini 2.5 Flash structured extractor, rate limiter, circuit breaker
+│   │   ├── db/              # SQLAlchemy async models, NPPA/CGHS seeder, in-memory RapidFuzz tariff index
+│   │   ├── engine/          # Decimal math, temporal sync, lab unbundling, polite question sheet generator
+│   │   ├── schemas/         # Strict Pydantic v2 API and extraction contracts
+│   │   └── workers/         # Separated ARQ Redis worker queues and TTL purge cron
+│   └── tests/               # Unit, security, integration, and 25-bill synthetic tests
+├── deploy/
+│   ├── nginx/               # Edge reverse proxy config
+│   ├── prometheus/          # Scrape config
+│   ├── grafana/             # Dashboard provisioning
+│   └── k8s/                 # Deployments, Services, Ingress, NetworkPolicy, and HPAs
+├── frontend/                # Next.js App Router web application and Vitest suite
+├── scripts/                 # Bootstrap and synthetic evaluation runner
+├── tests/load/              # Locust and k6 concurrency load tests
+├── docker-compose.yml
+├── ARCHITECTURE.md
+└── CONTRIBUTING.md
+```

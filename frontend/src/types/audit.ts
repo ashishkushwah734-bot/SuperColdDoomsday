@@ -1,21 +1,146 @@
-/**
- * FILE: frontend/src/types/audit.ts
- * MODULE / OWNER BRANCH: feat/frontend-ui
- * STATUS: Blueprint Only (No executable code yet)
- *
- * PURPOSE:
- * Defines strict TypeScript interfaces and union types mirroring the backend Pydantic v2
- * schemas for page uploads, [0, 1000] 2D bounding boxes, findings, and Question Sheets.
- *
- * ROLE & BEHAVIOR IN THE PROJECT:
- * - Responsibilities: Serve as the single frontend source of truth for REST API payloads, client queue items, BBox coordinates ([ymin, xmin, ymax, xmax]), and finding severity/category enums.
- * - Inputs: Synchronized manually via PR contract reviews with backend/app/schemas/extraction.py and backend/app/schemas/audit.py.
- * - Outputs: Compile-time TypeScript types imported across components, hooks, libs, and Vitest specs.
- * - Collaborators (Upstream / Downstream): backend/app/schemas/extraction.py, backend/app/schemas/audit.py, frontend/src/lib/apiClient.ts, frontend/src/components/BBoxViewer.tsx, frontend/src/components/FindingCard.tsx.
- * - Edge Cases & Failure Behavior: Enforce string-serialized monetary amounts (matching Python Decimal strings to prevent IEEE-754 float precision drift) and constrain BBox tuples to 4 numbers in [0, 1000].
- *
- * PLANNED TEST COVERAGE (Must pass before any future push):
- * - Typecheck passes with tsc --noEmit --strict across all frontend consumers.
- * - Contract fixture test validates sample backend JSON deserializes cleanly into AuditReportResponse.
- * - Monetary fields typed strictly as decimal strings rather than JS floats.
- */
+export type DocRole = "itemized_bill" | "discharge_summary" | "pharmacy_receipt" | "unreadable";
+
+export type CityTier = "X" | "Y" | "Z";
+export type WardCategory = "general" | "semi_private" | "private";
+
+export type JobStatus =
+  | "queued"
+  | "preprocessing"
+  | "extracting"
+  | "reconciling"
+  | "completed"
+  | "failed"
+  | "purged";
+
+export type FindingCategory =
+  | "arithmetic_mismatch"
+  | "total_mismatch"
+  | "exact_duplicate"
+  | "temporal_ward_mismatch"
+  | "temporal_device_mismatch"
+  | "lab_unbundling"
+  | "nppa_statutory_check"
+  | "cghs_advisory_reference";
+
+export interface BoundingBox2D {
+  ymin: number;
+  xmin: number;
+  ymax: number;
+  xmax: number;
+}
+
+export interface FacilityContext {
+  city_tier: CityTier;
+  is_nabh: boolean;
+  ward_category: WardCategory;
+}
+
+export interface QueuedPage {
+  id: string;
+  file: File;
+  previewUrl: string;
+  docRole: Exclude<DocRole, "unreadable">;
+  originalBytes: number;
+  compressedBytes: number;
+  maskTopHeader: boolean;
+}
+
+export interface PageProgressItem {
+  page_index: number;
+  doc_role: DocRole;
+  status: string;
+  quality_ok: boolean;
+  blur_score: number;
+  width_px: number;
+  height_px: number;
+  user_notice: string | null;
+}
+
+export interface EvidenceRef {
+  doc_role: DocRole;
+  page_index: number;
+  line_index: number | null;
+  bbox: BoundingBox2D;
+  excerpt: string;
+}
+
+export interface AuditFinding {
+  id: string;
+  category: FindingCategory;
+  title: string;
+  polite_question: string;
+  explanation: string;
+  impact_inr: string;
+  confidence: number;
+  is_statutory_nppa: boolean;
+  is_advisory_cghs: boolean;
+  evidence: EvidenceRef[];
+}
+
+export interface QuestionSheetItem {
+  rank: number;
+  finding_id: string;
+  heading: string;
+  question_text: string;
+  citation_label: string;
+  amount_in_question_inr: string;
+  is_statutory_nppa: boolean;
+  is_advisory_cghs: boolean;
+}
+
+export interface QuestionSheetResponse {
+  job_id: string;
+  generated_at: string;
+  bill_total_inr: string;
+  flagged_total_inr: string;
+  top_questions: QuestionSheetItem[];
+  clean_bill_summary: string | null;
+  disclaimer: string;
+}
+
+export interface AuditLineSummary {
+  page_index: number;
+  line_index: number;
+  description: string;
+  service_date: string | null;
+  category: string;
+  qty: string | null;
+  unit_rate: string | null;
+  line_total: string | null;
+  bbox: BoundingBox2D;
+  confidence: number;
+}
+
+export interface AuditJobCreated {
+  job_id: string;
+  status: JobStatus;
+  stage_label: string;
+  total_pages: number;
+  expires_at: string;
+}
+
+export interface AuditStatusResponse {
+  job_id: string;
+  status: JobStatus;
+  stage_label: string;
+  progress_pct: number;
+  processed_pages: number;
+  total_pages: number;
+  pages: PageProgressItem[];
+  ttl_seconds_remaining: number;
+  error_message: string | null;
+}
+
+export interface AuditReportResponse {
+  job_id: string;
+  status: JobStatus;
+  facility_context: FacilityContext;
+  bill_total_inr: string;
+  flagged_amount_inr: string;
+  suppressed_low_confidence_count: number;
+  pages: PageProgressItem[];
+  findings: AuditFinding[];
+  line_items: AuditLineSummary[];
+  question_sheet: QuestionSheetResponse;
+  ttl_seconds_remaining: number;
+}

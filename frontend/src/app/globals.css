@@ -1,21 +1,37 @@
-/**
- * FILE: frontend/src/app/globals.css
- * MODULE / OWNER BRANCH: feat/frontend-ui
- * STATUS: Blueprint Only (No executable code yet)
- *
- * PURPOSE:
- * Defines global Tailwind CSS layers, high-contrast daylight design tokens for
- * dim nursing-home billing counters, and print media styles for Question Sheet PDFs.
- *
- * ROLE & BEHAVIOR IN THE PROJECT:
- * - Responsibilities: Configure Tailwind directives, CSS custom properties (slate ink, frost surface, calm verification teal, non-alarmist amber highlights), and print-only layout rules hiding upload chrome.
- * - Inputs: CSS variables and Tailwind utility classes referenced across Next.js App Router pages and components.
- * - Outputs: Global stylesheet imported once by frontend/src/app/layout.tsx; clean monochrome-ready @media print styles.
- * - Collaborators (Upstream / Downstream): frontend/src/app/layout.tsx, frontend/src/components/QuestionSheetExport.tsx, frontend/PACKAGE_PLAN.md.
- * - Edge Cases & Failure Behavior: Ensure mobile Safari/Chrome camera-viewport safe-area insets (env(safe-area-inset-bottom)) and legible font scaling when OS accessibility text size is raised.
- *
- * PLANNED TEST COVERAGE (Must pass before any future push):
- * - Verify Next.js production build compiles globals.css without Tailwind syntax warnings.
- * - Verify @media print hides interactive buttons and preserves crisp question-sheet typography.
- * - Verify WCAG AA contrast ratios across primary text, amber clarification badges, and teal status pills.
- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-primary: #0f766e;
+  --border-subtle: #e2e8f0;
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}

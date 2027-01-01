@@ -1,21 +1,79 @@
-/**
- * FILE: frontend/tests/CaptureUploader.test.tsx
- * MODULE / OWNER BRANCH: feat/frontend-ui
- * STATUS: Blueprint Only (No executable code yet)
- *
- * PURPOSE:
- * Unit and interaction test blueprint verifying mobile camera/file upload queuing,
- * client-side JPEG compression triggers, page limits, and ObjectURL cleanup.
- *
- * ROLE & BEHAVIOR IN THE PROJECT:
- * - Responsibilities: Test CaptureUploader.tsx component behavior using Vitest and React Testing Library with mocked imageCompression and piiRedactor utilities.
- * - Inputs: Synthetic File objects, mock callbacks, and simulated DPDP consent states.
- * - Outputs: Automated test assertions executed during CI and pre-push checks.
- * - Collaborators (Upstream / Downstream): frontend/src/components/CaptureUploader.tsx, frontend/src/lib/imageCompression.ts, frontend/src/lib/piiRedactor.ts.
- * - Edge Cases & Failure Behavior: Test oversized packets (>20 pages), non-image rejections, and proper URL.revokeObjectURL cleanup on item removal.
- *
- * PLANNED TEST COVERAGE (Must pass before any future push):
- * - Upload controls remain disabled when DPDP consent prop is false.
- * - Bill and Discharge Summary pages route into distinct tagged queues and trigger compression.
- * - Deleting queued pages revokes ObjectURLs and enforces the 20-page maximum packet cap.
- */
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { CaptureUploader } from "@/components/CaptureUploader";
+import type { QueuedPage } from "@/types/audit";
+
+vi.mock("@/lib/imageCompression", () => ({
+  compressBillFile: vi.fn(async (file: File) => ({
+    file,
+    originalBytes: file.size,
+    compressedBytes: file.size,
+    width: 800,
+    height: 1000,
+  })),
+}));
+
+vi.mock("@/lib/piiRedactor", () => ({
+  redactHeaderRegions: vi.fn(async (file: File) => file),
+}));
+
+describe("CaptureUploader", () => {
+  it("disables scan and file buttons when consent is not granted", () => {
+    render(
+      <CaptureUploader
+        pages={[]}
+        disabled={true}
+        onAddPages={vi.fn()}
+        onRemovePage={vi.fn()}
+        onMovePage={vi.fn()}
+        onUpdateRole={vi.fn()}
+      />
+    );
+
+    expect(screen.getByRole("button", { name: /Scan or Upload Bill/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Choose Files/i })).toBeDisabled();
+  });
+
+  it("queues selected image files and allows removing queued pages", async () => {
+    const onAddPages = vi.fn();
+    const onRemovePage = vi.fn();
+    const createObjectUrlSpy = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:preview-1");
+
+    const { rerender } = render(
+      <CaptureUploader
+        pages={[]}
+        disabled={false}
+        onAddPages={onAddPages}
+        onRemovePage={onRemovePage}
+        onMovePage={vi.fn()}
+        onUpdateRole={vi.fn()}
+      />
+    );
+
+    const fileInput = screen.getByLabelText("Select bill files from device");
+    const sample = new File([new Uint8Array([1, 2, 3])], "bill-p1.jpg", { type: "image/jpeg" });
+    fireEvent.change(fileInput, { target: { files: [sample] } });
+
+    await waitFor(() => expect(onAddPages).toHaveBeenCalledTimes(1));
+    const added = onAddPages.mock.calls[0]?.[0] as QueuedPage[];
+    expect(added).toHaveLength(1);
+    expect(added[0]?.docRole).toBe("itemized_bill");
+
+    rerender(
+      <CaptureUploader
+        pages={added}
+        disabled={false}
+        onAddPages={onAddPages}
+        onRemovePage={onRemovePage}
+        onMovePage={vi.fn()}
+        onUpdateRole={vi.fn()}
+      />
+    );
+
+    const removeBtn = screen.getByRole("button", { name: "Remove page 1" });
+    fireEvent.click(removeBtn);
+    expect(onRemovePage).toHaveBeenCalledWith(added[0]?.id);
+    createObjectUrlSpy.mockRestore();
+  });
+});
