@@ -1,21 +1,68 @@
-"""
-FILE: scripts/run_synthetic_eval.py
-MODULE / OWNER BRANCH: feat/tariff-db-and-api
-STATUS: Blueprint Only (No executable code yet)
+import argparse
+import json
+import sys
+import time
+import uuid
 
-PURPOSE:
-CLI evaluation runner executing the 25-bill physical/synthetic benchmark suite
-(15 controlled anomaly packets + 10 clean controls) to verify pre-deployment gates.
+from backend.app.db.tariff_store import TariffIndex
+from backend.app.engine.reconciler import reconcile_packet
+from backend.app.schemas.audit import FacilityContext
+from backend.tests.test_reconciler_synthetic_suite import build_25_bill_synthetic_suite
 
-ROLE & BEHAVIOR IN THE PROJECT:
-- Responsibilities: Load 25 synthetic nursing-home document pairs (supporting both offline JSON fixtures for deterministic engine CI and optional live CV+Gemini image mode for end-to-end SLA timing), compute line capture rate, math false-flag rate, ward/duplicate recall, clean-bill specificity, and p95 latency (<90s), and exit non-zero if any gate fails.
-- Inputs: CLI flags (--offline-fixtures | --live-images, --dataset-dir), seeded SQLite tariff DB, and optional GEMINI_API_KEY in live mode.
-- Outputs: Console markdown/JSON scorecard reporting exact acceptance metrics (target: >=95% capture, 0% math false flags, 100% ward/dup recall, <5% clean-bill false positives, <90s SLA).
-- Collaborators (Upstream / Downstream): backend/app/engine/reconciler.py, backend/app/cv/preprocessor.py, backend/app/ai/gemini_extractor.py, backend/app/db/seed_tariffs.py, backend/tests/test_reconciler_synthetic_suite.py.
-- Edge Cases & Failure Behavior: Refuse live-image evaluation cleanly if GEMINI_API_KEY is missing while keeping --offline-fixtures fully runnable without external keys or network access.
 
-PLANNED TEST COVERAGE (Must pass before any future push):
-- Verify --offline-fixtures mode runs deterministically in CI and enforces 0% math false flags and <5% clean-bill false positives.
-- Verify CLI exits with non-zero code when simulated synthetic dataset breaches any target threshold.
-- Verify summary report never writes patient-like synthetic images or API keys into repository root.
-"""
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run 25-bill synthetic acceptance benchmark")
+    parser.add_argument("--offline-fixtures", action="store_true", default=True)
+    args = parser.parse_args()
+    _ = args.offline_fixtures
+
+    suite = build_25_bill_synthetic_suite()
+    index = TariffIndex.from_seed_defaults()
+
+    started = time.perf_counter()
+    clean_total = 0
+    clean_false_positives = 0
+    math_false_flags = 0
+    anomaly_total = 0
+    anomaly_hits = 0
+
+    for case in suite:
+        report = reconcile_packet(
+            job_id=uuid.uuid4(),
+            packet=case.packet,
+            page_items=case.pages,
+            facility_context=FacilityContext(),
+            tariff_index=index,
+        )
+        if case.is_clean:
+            clean_total += 1
+            if report.findings:
+                clean_false_positives += 1
+            if any(f.category in {"arithmetic_mismatch", "total_mismatch"} for f in report.findings):
+                math_false_flags += 1
+        else:
+            anomaly_total += 1
+            if any(f.category == case.expected_category for f in report.findings):
+                anomaly_hits += 1
+
+    elapsed_ms = round((time.perf_counter() - started) * 1000.0, 2)
+    clean_fp_rate = clean_false_positives / max(1, clean_total)
+    recall = anomaly_hits / max(1, anomaly_total)
+
+    summary = {
+        "total_packets": len(suite),
+        "clean_bills": clean_total,
+        "clean_false_positive_rate": clean_fp_rate,
+        "math_false_flags": math_false_flags,
+        "anomaly_recall": recall,
+        "elapsed_ms": elapsed_ms,
+    }
+    print(json.dumps(summary, indent=2))
+
+    if math_false_flags > 0 or clean_fp_rate >= 0.05 or recall < 1.0:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

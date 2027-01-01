@@ -41,12 +41,20 @@ class TariffMatchResult:
     reference_note: str
 
 
+_STENT_ALIASES = {
+    "des": "drug eluting coronary stent bioresorbable",
+    "bms": "bare metal coronary stent",
+}
+
+
 def _expand_for_matching(description: str, index: TariffIndex) -> str:
     norm = normalize_medical_text(description)
     tokens = _WORD_RE.findall(norm)
     expanded_tokens: list[str] = []
     for tok in tokens:
-        if tok in index.shorthand_aliases:
+        if tok in _STENT_ALIASES:
+            expanded_tokens.append(_STENT_ALIASES[tok])
+        elif tok in index.shorthand_aliases:
             expanded_tokens.append(normalize_medical_text(index.shorthand_aliases[tok][0]))
         expanded_tokens.append(tok)
     return " ".join(expanded_tokens)

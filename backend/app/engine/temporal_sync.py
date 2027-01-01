@@ -60,6 +60,53 @@ def run_temporal_sync_checks(
         amt = parse_indian_decimal(item.line_total_raw) or Decimal("0.00")
         desc_lower = item.raw_description.lower()
 
+        device_matched = False
+        for milestone in timeline.milestones:
+            if milestone.milestone_type != "device_removal" or not milestone.ward_or_device:
+                continue
+            removal_date = _parse_date_only(milestone.timestamp_iso)
+            device_token = milestone.ward_or_device.lower().strip()
+            if (
+                removal_date is not None
+                and item_date > removal_date
+                and any(kw in desc_lower and kw in device_token for kw in _DEVICE_KEYWORDS)
+            ):
+                findings.append(
+                    AuditFinding(
+                        id=f"temp-dev-p{item.page_index}-l{item.line_index}",
+                        category="temporal_device_mismatch",
+                        title=f"Equipment Charge After Removal ({milestone.ward_or_device})",
+                        polite_question=(
+                            f"'{item.raw_description}' is billed on {item.service_date}, after the discharge "
+                            f"summary notes {milestone.ward_or_device} removal on {removal_date.isoformat()}. "
+                            "Could you confirm the discontinuation date?"
+                        ),
+                        explanation="Equipment rental billed after clinical removal date.",
+                        impact_inr=str(amt),
+                        confidence=min(item.confidence, milestone.confidence),
+                        evidence=[
+                            EvidenceRef(
+                                doc_role="itemized_bill",
+                                page_index=item.page_index,
+                                line_index=item.line_index,
+                                bbox=item.bbox,
+                                excerpt=item.raw_description,
+                            ),
+                            EvidenceRef(
+                                doc_role="discharge_summary",
+                                page_index=milestone.page_index,
+                                line_index=None,
+                                bbox=milestone.bbox,
+                                excerpt=milestone.source_quote,
+                            ),
+                        ],
+                    )
+                )
+                device_matched = True
+                break
+        if device_matched:
+            continue
+
         # Require at least +1 full calendar day after ICU exit/ward shift so transfer-day overlap never false-flags.
         if (
             icu_out_date is not None
@@ -141,47 +188,5 @@ def run_temporal_sync_checks(
                     evidence=ev,
                 )
             )
-
-        for milestone in timeline.milestones:
-            if milestone.milestone_type != "device_removal" or not milestone.ward_or_device:
-                continue
-            removal_date = _parse_date_only(milestone.timestamp_iso)
-            device_token = milestone.ward_or_device.lower().strip()
-            if (
-                removal_date is not None
-                and item_date > removal_date
-                and any(kw in desc_lower and kw in device_token for kw in _DEVICE_KEYWORDS)
-            ):
-                findings.append(
-                    AuditFinding(
-                        id=f"temp-dev-p{item.page_index}-l{item.line_index}",
-                        category="temporal_device_mismatch",
-                        title=f"Equipment Charge After Removal ({milestone.ward_or_device})",
-                        polite_question=(
-                            f"'{item.raw_description}' is billed on {item.service_date}, after the discharge "
-                            f"summary notes {milestone.ward_or_device} removal on {removal_date.isoformat()}. "
-                            "Could you confirm the discontinuation date?"
-                        ),
-                        explanation="Equipment rental billed after clinical removal date.",
-                        impact_inr=str(amt),
-                        confidence=min(item.confidence, milestone.confidence),
-                        evidence=[
-                            EvidenceRef(
-                                doc_role="itemized_bill",
-                                page_index=item.page_index,
-                                line_index=item.line_index,
-                                bbox=item.bbox,
-                                excerpt=item.raw_description,
-                            ),
-                            EvidenceRef(
-                                doc_role="discharge_summary",
-                                page_index=milestone.page_index,
-                                line_index=None,
-                                bbox=milestone.bbox,
-                                excerpt=milestone.source_quote,
-                            ),
-                        ],
-                    )
-                )
 
     return findings
