@@ -2,6 +2,7 @@ from collections.abc import AsyncIterator
 
 from backend.app.core.config import Settings, get_settings
 from backend.app.db.models import Base
+from sqlalchemy import event
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -13,11 +14,21 @@ from sqlalchemy.ext.asyncio import (
 def build_async_engine(settings: Settings | None = None) -> AsyncEngine:
     cfg = settings or get_settings()
     if cfg.database_url.startswith("sqlite"):
-        return create_async_engine(
+        engine = create_async_engine(
             cfg.database_url,
             echo=False,
             pool_pre_ping=True,
+            connect_args={"timeout": 30},
         )
+
+        @event.listens_for(engine.sync_engine, "connect")
+        def _enable_sqlite_wal(dbapi_conn, _conn_record):
+            cursor = dbapi_conn.cursor()
+            cursor.execute("PRAGMA journal_mode=WAL")
+            cursor.execute("PRAGMA busy_timeout=5000")
+            cursor.close()
+
+        return engine
     return create_async_engine(
         cfg.database_url,
         echo=False,
