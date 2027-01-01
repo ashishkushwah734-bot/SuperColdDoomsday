@@ -1,21 +1,43 @@
-"""
-FILE: backend/app/api/routes/health.py
-MODULE / OWNER BRANCH: feat/tariff-db-and-api
-STATUS: Blueprint Only (No executable code yet)
+from fastapi import APIRouter, Request, status
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
 
-PURPOSE:
-Provides liveness and readiness HTTP endpoints verifying SQLite tariff DB availability,
-ephemeral RAM store capacity, and Gemini API configuration presence (without revealing secrets).
+router = APIRouter(tags=["health"])
 
-ROLE & BEHAVIOR IN THE PROJECT:
-- Responsibilities: Serve GET /api/v1/health returning app version, tariff DB seeded row summary, active ephemeral session count (aggregate integer only, zero PII), and readiness flags.
-- Inputs: FastAPI dependency injection for Settings, EphemeralAuditStore, and TariffStore.
-- Outputs: JSON HealthCheckResponse (HTTP 200 when ready, HTTP 503 degraded status if tariff DB is unseeded).
-- Collaborators (Upstream / Downstream): backend/app/main.py, backend/app/core/config.py, backend/app/core/ephemeral_store.py, backend/app/db/tariff_store.py.
-- Edge Cases & Failure Behavior: Never expose GEMINI_API_KEY, host filesystem paths, or active session IDs in health payloads; return fast (<50ms) diagnostics.
 
-PLANNED TEST COVERAGE (Must pass before any future push):
-- Verify GET /api/v1/health returns HTTP 200 with seeded tariff store and active session count.
-- Verify missing tariff DB returns HTTP 503 degraded health state cleanly without crashing.
-- Verify response payload contains zero sensitive keys or secrets.
-"""
+@router.get("/health/live")
+async def liveness() -> dict[str, str]:
+    return {"status": "alive"}
+
+
+@router.get("/health/ready")
+async def readiness(request: Request):
+    db_ok = False
+    tariff_loaded = False
+    try:
+        async with request.app.state.db.session_factory() as session:
+            await session.execute(text("SELECT 1"))
+            db_ok = True
+    except Exception:
+        db_ok = False
+
+    tariff_index = getattr(request.app.state, "tariff_index", None)
+    if tariff_index is not None and len(tariff_index.nppa_records) > 0:
+        tariff_loaded = True
+
+    if db_ok and tariff_loaded:
+        return {
+            "status": "ready",
+            "db": "ok",
+            "nppa_items": len(tariff_index.nppa_records),
+            "cghs_items": len(tariff_index.cghs_records),
+        }
+    return JSONResponse(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        content={"status": "degraded", "db": db_ok, "tariff_loaded": tariff_loaded},
+    )
+
+
+@router.get("/api/v1/health")
+async def api_health(request: Request):
+    return await readiness(request)

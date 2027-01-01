@@ -73,13 +73,11 @@ class RapidFuzzTariffMatcher:
         _, score, idx = best
         record: NppaRecord = self.index.nppa_records[idx]
 
-        # Prevent cross-category mismatches (e.g., drug lines matching stent caps).
         if record.category == "CORONARY_STENT" and not any(k in norm for k in _STENT_KEYWORDS):
             return None
         if record.category == "KNEE_IMPLANT" and not any(k in norm for k in _IMPLANT_KEYWORDS):
             return None
         if record.category == "DPCO_DRUG":
-            # Require the primary salt token (first word of generic name) to appear in line text.
             salt_token = record.normalized_name.split()[0]
             if salt_token not in norm:
                 return None
@@ -127,8 +125,10 @@ class RapidFuzzTariffMatcher:
         record: CghsRecord = self.index.cghs_records[idx]
         ref_rate = record.adjusted_reference_rate(facility_context)
 
-        # Only surface advisory CGHS reference note when billed amount exceeds 1.75x public baseline.
-        if billed_unit_rate <= (ref_rate * Decimal("1.75")):
+        # Suppress minor absolute price variations on routine labs/visits so clean private bills stay quiet.
+        if billed_unit_rate <= (ref_rate * Decimal("2.00")) or (
+            billed_unit_rate - ref_rate
+        ) < Decimal("1000.00"):
             return None
 
         return TariffMatchResult(

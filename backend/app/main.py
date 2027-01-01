@@ -1,21 +1,162 @@
-"""
-FILE: backend/app/main.py
-MODULE / OWNER BRANCH: feat/tariff-db-and-api
-STATUS: Blueprint Only (No executable code yet)
+from contextlib import asynccontextmanager
+import logging
+import time
 
-PURPOSE:
-Configures the FastAPI application instance, CORS middleware for the Next.js frontend,
-lifespan hooks for the DPDP 15-minute TTL RAM sweeper, and read-only SQLite tariff DB binding.
+from arq import create_pool
+from arq.connections import RedisSettings
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+import redis.asyncio as aioredis
 
-ROLE & BEHAVIOR IN THE PROJECT:
-- Responsibilities: Instantiate FastAPI with OpenAPI metadata, configure CORSMiddleware using CORS_ALLOWED_ORIGINS, initialize EphemeralAuditStore background TTL cleanup task in lifespan startup/shutdown, mount /api/v1 router, and register sanitized global exception handlers.
-- Inputs: Settings from backend/app/core/config.py and mounted routers from backend/app/api/__init__.py.
-- Outputs: ASGI app entrypoint targeted by uvicorn backend.app.main:app.
-- Collaborators (Upstream / Downstream): backend/app/core/config.py, backend/app/core/ephemeral_store.py, backend/app/db/tariff_store.py, backend/app/api/__init__.py.
-- Edge Cases & Failure Behavior: Cancel ephemeral TTL sweeper gracefully on SIGTERM/shutdown; prevent raw request bodies or patient strings from ever appearing in uvicorn/FastAPI error logs.
+from backend.app.api import api_v1_router
+from backend.app.api.routes.health import router as health_router
+from backend.app.core.config import Settings, get_settings
+from backend.app.core.ephemeral_store import EphemeralAuditStore
+from backend.app.core.metrics import (
+    HTTP_REQUESTS_TOTAL,
+    HTTP_REQUEST_LATENCY_SECONDS,
+    RATE_LIMIT_REJECTIONS_TOTAL,
+    metrics_response,
+)
+from backend.app.core.middleware import RequestContextAndSecurityMiddleware
+from backend.app.core.rate_limit import (
+    InMemorySlidingWindowLimiter,
+    RedisLuaRateLimiter,
+    enforce_rate_limit,
+)
+from backend.app.core.security import (
+    InMemoryRevocationStore,
+    RedisRevocationStore,
+    SecurityManager,
+)
+from backend.app.core.storage import LocalMemoryObjectStore, S3EncryptedStorage
+from backend.app.db.seed_tariffs import seed_tariff_tables
+from backend.app.db.session import DatabaseManager
+from backend.app.db.tariff_store import TariffIndex
+from backend.app.workers.pipeline import build_queue_broker
 
-PLANNED TEST COVERAGE (Must pass before any future push):
-- Verify FastAPI lifespan starts and cancels the ephemeral TTL sweeper cleanly inside TestClient.
-- Verify CORS headers allow configured localhost:3000 origin and reject disallowed origins.
-- Verify unhandled exception handler returns sanitized JSON 500 without leaking raw upload payloads.
-"""
+logging.basicConfig(level=logging.INFO, format="%(message)s")
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    cfg = settings or get_settings()
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        db_manager = DatabaseManager(cfg)
+        if cfg.app_env != "production":
+            await db_manager.create_tables()
+
+        async with db_manager.session_factory() as session:
+            if cfg.app_env != "production":
+                await seed_tariff_tables(session)
+            tariff_index = await TariffIndex.load_from_db(session)
+
+        storage = (
+            S3EncryptedStorage(cfg)
+            if cfg.storage_backend == "s3"
+            else LocalMemoryObjectStore(cfg)
+        )
+        await storage.ensure_bucket()
+
+        redis_client = None
+        arq_pool = None
+        if cfg.queue_backend == "arq":
+            redis_client = aioredis.from_url(cfg.redis_url, decode_responses=False)
+            arq_pool = await create_pool(RedisSettings.from_dsn(cfg.redis_url))
+            revocation_store = RedisRevocationStore(redis_client)
+            rate_limiter = RedisLuaRateLimiter(redis_client)
+        else:
+            revocation_store = InMemoryRevocationStore()
+            rate_limiter = InMemorySlidingWindowLimiter()
+
+        event_hub = EphemeralAuditStore(ttl_seconds=cfg.ephemeral_ttl_seconds)
+        security = SecurityManager(settings=cfg, revocation_store=revocation_store)
+        broker = build_queue_broker(
+            settings=cfg,
+            db_manager=db_manager,
+            storage=storage,
+            tariff_index=tariff_index,
+            event_hub=event_hub,
+            redis_client=redis_client,
+            arq_pool=arq_pool,
+        )
+
+        app.state.settings = cfg
+        app.state.db = db_manager
+        app.state.tariff_index = tariff_index
+        app.state.storage = storage
+        app.state.security = security
+        app.state.rate_limiter = rate_limiter
+        app.state.event_hub = event_hub
+        app.state.broker = broker
+
+        yield
+
+        await broker.close()
+        await db_manager.dispose()
+
+    app = FastAPI(
+        title=cfg.app_name,
+        version="1.0.0",
+        docs_url="/api/docs" if cfg.app_env != "production" else None,
+        redoc_url=None,
+        lifespan=lifespan,
+    )
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=cfg.cors_origins_list,
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "X-Request-ID"],
+    )
+    app.add_middleware(RequestContextAndSecurityMiddleware)
+
+    @app.middleware("http")
+    async def global_metrics_and_ip_rate_limit(request: Request, call_next):
+        started = time.perf_counter()
+        if not request.url.path.startswith("/health") and request.url.path != "/metrics":
+            try:
+                await enforce_rate_limit(
+                    request,
+                    scope="ip",
+                    limit=cfg.rate_limit_per_ip_per_min,
+                )
+            except Exception as exc:
+                if getattr(exc, "status_code", None) == 429:
+                    RATE_LIMIT_REJECTIONS_TOTAL.labels(scope="ip").inc()
+                    return JSONResponse(
+                        status_code=429,
+                        content={"detail": getattr(exc, "detail", "Too many requests")},
+                        headers=getattr(exc, "headers", {}),
+                    )
+                raise
+
+        response = await call_next(request)
+        route = request.scope.get("route")
+        path_template = getattr(route, "path", request.url.path)
+        elapsed = time.perf_counter() - started
+        HTTP_REQUESTS_TOTAL.labels(
+            method=request.method,
+            path_template=path_template,
+            status_code=str(response.status_code),
+        ).inc()
+        HTTP_REQUEST_LATENCY_SECONDS.labels(
+            method=request.method,
+            path_template=path_template,
+        ).observe(elapsed)
+        return response
+
+    @app.get("/metrics", include_in_schema=False)
+    async def metrics():
+        return metrics_response()
+
+    app.include_router(health_router)
+    app.include_router(api_v1_router)
+
+    return app
+
+
+app = create_app()
