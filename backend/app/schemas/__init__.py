@@ -1,8 +1,53 @@
-from backend.app.schemas.auth import AuthTokenResponse, LoginRequest, RegisterRequest, UserProfileResponse
+from backend.app.schemas.audit import (
+    AuditFinding,
+    AuditJobCreated,
+    AuditLineSummary,
+    AuditReportResponse,
+    AuditStatusResponse,
+    EvidenceRef,
+    FacilityContext,
+    PageProgressItem,
+    QuestionSheetItem,
+    QuestionSheetResponse,
+)
+from backend.app.schemas.auth import (
+    AuthTokenResponse,
+    LoginRequest,
+    RegisterRequest,
+    UserProfileResponse,
+)
+from backend.app.schemas.extraction import (
+    BillLineItem,
+    BoundingBox2D,
+    ClinicalMilestone,
+    ClinicalTimeline,
+    ExtractedPacket,
+    PageClassification,
+    PrintedTotals,
+    TokenUsageTelemetry,
+)
 
 __all__ = [
+    "AuditFinding",
+    "AuditJobCreated",
+    "AuditLineSummary",
+    "AuditReportResponse",
+    "AuditStatusResponse",
     "AuthTokenResponse",
+    "BillLineItem",
+    "BoundingBox2D",
+    "ClinicalMilestone",
+    "ClinicalTimeline",
+    "EvidenceRef",
+    "ExtractedPacket",
+    "FacilityContext",
     "LoginRequest",
+    "PageClassification",
+    "PageProgressItem",
+    "PrintedTotals",
+    "QuestionSheetItem",
+    "QuestionSheetResponse",
     "RegisterRequest",
+    "TokenUsageTelemetry",
     "UserProfileResponse",
 ]

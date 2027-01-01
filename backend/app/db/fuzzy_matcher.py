@@ -1,21 +1,147 @@
-"""
-FILE: backend/app/db/fuzzy_matcher.py
-MODULE / OWNER BRANCH: feat/tariff-db-and-api
-STATUS: Blueprint Only (No executable code yet)
+from dataclasses import dataclass
+from decimal import Decimal
+import re
+from typing import Literal
 
-PURPOSE:
-Matches messy nursing-home bill descriptions against SQLite NPPA and CGHS tariffs using
-RapidFuzz while strictly separating hard NPPA ceiling alerts from advisory CGHS checks.
+from rapidfuzz import fuzz, process
 
-ROLE & BEHAVIOR IN THE PROJECT:
-- Responsibilities: Preprocess/normalize bill text (expanding abbreviations, stripping batch/dosage noise), run RapidFuzz token_set_ratio/WRatio above RAPIDFUZZ_MATCH_THRESHOLD, enforce salt/device compatibility guards so non-scheduled brands are never misclassified as NPPA capped items, and compare billed unit rate (accounting for GST) against statutory NPPA ceilings or advisory CGHS baselines.
-- Inputs: Normalized BillLineItem records, FacilityContext, TariffStore reference rows, and match score threshold.
-- Outputs: TariffComparisonResult list tagged explicitly as STATUTORY_NPPA_CHECK or ADVISORY_CGHS_REFERENCE with match confidence and polite verification metadata.
-- Collaborators (Upstream / Downstream): backend/app/db/tariff_store.py, backend/app/engine/reconciler.py, backend/app/schemas/audit.py, backend/app/core/config.py.
-- Edge Cases & Failure Behavior: Reject ambiguous matches below threshold (default 82) or mismatched unit types (e.g., pack vs single tablet); never emit a statutory NPPA alert on an ambiguous drug match—downgrade to soft clarification or suppress to prevent false positives.
+from backend.app.db.seed_tariffs import normalize_medical_text
+from backend.app.db.tariff_store import CghsRecord, NppaRecord, TariffIndex
+from backend.app.schemas.audit import FacilityContext
 
-PLANNED TEST COVERAGE (Must pass before any future push):
-- Verify noisy string "DES CORONARY STENT XIENCE" matches DES NPPA ceiling and flags if unit price exceeds ₹39,186.03 + GST.
-- Verify non-scheduled consumable or ambiguous brand string below score threshold produces ZERO false NPPA ceiling flags.
-- Verify CGHS procedure match emits ADVISORY_CGHS_REFERENCE tag only (never statutory violation).
-"""
+_NON_SCHEDULED_GUARD_TERMS = (
+    "syrup",
+    "ointment",
+    "cream",
+    "gel",
+    "glove",
+    "gloves",
+    "syringe only",
+    "cotton",
+    "gauze",
+    "stop cock",
+    "bandage",
+)
+
+_STENT_KEYWORDS = ("stent", "des", "bms", "coronary")
+_IMPLANT_KEYWORDS = ("knee", "implant", "prosthesis")
+_WORD_RE = re.compile(r"\b[a-z0-9]+\b")
+
+
+@dataclass(frozen=True)
+class TariffMatchResult:
+    source_type: Literal["NPPA_STATUTORY", "CGHS_ADVISORY"]
+    reference_code: str
+    reference_name: str
+    similarity_score: float
+    reference_amount_inr: Decimal
+    max_with_gst_inr: Decimal | None
+    billed_unit_rate_inr: Decimal
+    excess_inr: Decimal
+    reference_note: str
+
+
+def _expand_for_matching(description: str, index: TariffIndex) -> str:
+    norm = normalize_medical_text(description)
+    tokens = _WORD_RE.findall(norm)
+    expanded_tokens: list[str] = []
+    for tok in tokens:
+        if tok in index.shorthand_aliases:
+            expanded_tokens.append(normalize_medical_text(index.shorthand_aliases[tok][0]))
+        expanded_tokens.append(tok)
+    return " ".join(expanded_tokens)
+
+
+class RapidFuzzTariffMatcher:
+    def __init__(self, index: TariffIndex, threshold: int = 82) -> None:
+        self.index = index
+        self.threshold = threshold
+
+    def match_nppa(self, description: str, billed_unit_rate: Decimal) -> TariffMatchResult | None:
+        norm = _expand_for_matching(description, self.index)
+        if not norm or any(term in norm for term in _NON_SCHEDULED_GUARD_TERMS):
+            return None
+
+        best = process.extractOne(
+            norm,
+            self.index.nppa_names,
+            scorer=fuzz.token_set_ratio,
+            score_cutoff=self.threshold,
+        )
+        if best is None:
+            return None
+        _, score, idx = best
+        record: NppaRecord = self.index.nppa_records[idx]
+
+        # Prevent cross-category mismatches (e.g., drug lines matching stent caps).
+        if record.category == "CORONARY_STENT" and not any(k in norm for k in _STENT_KEYWORDS):
+            return None
+        if record.category == "KNEE_IMPLANT" and not any(k in norm for k in _IMPLANT_KEYWORDS):
+            return None
+        if record.category == "DPCO_DRUG":
+            # Require the primary salt token (first word of generic name) to appear in line text.
+            salt_token = record.normalized_name.split()[0]
+            if salt_token not in norm:
+                return None
+
+        max_allowed = record.max_with_gst()
+        if billed_unit_rate <= max_allowed:
+            return None
+
+        excess = billed_unit_rate - max_allowed
+        return TariffMatchResult(
+            source_type="NPPA_STATUTORY",
+            reference_code=record.item_code,
+            reference_name=record.generic_name,
+            similarity_score=float(score),
+            reference_amount_inr=record.ceiling_price_inr,
+            max_with_gst_inr=max_allowed,
+            billed_unit_rate_inr=billed_unit_rate,
+            excess_inr=excess,
+            reference_note=(
+                f"{record.dpco_notification_ref}: Rs.{record.ceiling_price_inr} "
+                f"{record.unit_label} excl. {record.gst_applicable_pct}% GST "
+                f"(max ~Rs.{max_allowed} incl. GST)"
+            ),
+        )
+
+    def match_cghs_advisory(
+        self,
+        description: str,
+        billed_unit_rate: Decimal,
+        facility_context: FacilityContext,
+    ) -> TariffMatchResult | None:
+        norm = _expand_for_matching(description, self.index)
+        if not norm:
+            return None
+
+        best = process.extractOne(
+            norm,
+            self.index.cghs_names,
+            scorer=fuzz.token_set_ratio,
+            score_cutoff=max(self.threshold, 84),
+        )
+        if best is None:
+            return None
+        _, score, idx = best
+        record: CghsRecord = self.index.cghs_records[idx]
+        ref_rate = record.adjusted_reference_rate(facility_context)
+
+        # Only surface advisory CGHS reference note when billed amount exceeds 1.75x public baseline.
+        if billed_unit_rate <= (ref_rate * Decimal("1.75")):
+            return None
+
+        return TariffMatchResult(
+            source_type="CGHS_ADVISORY",
+            reference_code=record.cghs_code,
+            reference_name=record.procedure_name,
+            similarity_score=float(score),
+            reference_amount_inr=ref_rate,
+            max_with_gst_inr=None,
+            billed_unit_rate_inr=billed_unit_rate,
+            excess_inr=billed_unit_rate - ref_rate,
+            reference_note=(
+                f"Advisory public CGHS reference ({record.om_reference}, "
+                f"Tier {facility_context.city_tier}): Rs.{ref_rate}"
+            ),
+        )
