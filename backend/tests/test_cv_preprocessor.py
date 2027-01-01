@@ -1,21 +1,40 @@
-"""
-FILE: backend/tests/test_cv_preprocessor.py
-MODULE / OWNER BRANCH: feat/cv-ai-extraction
-STATUS: Blueprint Only (No executable code yet)
+import io
 
-PURPOSE:
-Unit test blueprint verifying OpenCV perspective de-warping, CLAHE thermal rescue,
-rubber-stamp attenuation, blur confidence scoring, and zero-disk-write invariants.
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw
+import pytest
 
-ROLE & BEHAVIOR IN THE PROJECT:
-- Responsibilities: Validate backend/app/cv/preprocessor.py across synthetic degraded thermal images, skewed camera photos, and ultra-blurry captures.
-- Inputs: Programmatically generated in-memory numpy/Pillow test images (no real patient scans).
-- Outputs: Pytest assertions verifying image dimensions, contrast enhancement, blur gating, and absence of temp files.
-- Collaborators (Upstream / Downstream): backend/app/cv/preprocessor.py, backend/app/core/config.py.
-- Edge Cases & Failure Behavior: Verify corrupt byte payloads raise controlled ImageDecodeError instead of unhandled OpenCV C++ exceptions.
+from backend.app.cv.preprocessor import ImageDecodeError, crop_bbox_region, preprocess_page_bytes
+from backend.app.schemas.extraction import BoundingBox2D
 
-PLANNED TEST COVERAGE (Must pass before any future push):
-- Faded synthetic thermal receipt passes CLAHE with improved contrast and passes confidence gate.
-- Synthetic Gaussian-blurred page yields blur_score < MIN_OCR_BLUR_LAPLACIAN_SCORE and confidence_gate_passed=False.
-- Corrupt/empty byte buffer raises explicit validation error without writing to filesystem.
-"""
+
+def test_clahe_enhances_faded_thermal_bill_and_crop_works():
+    img = Image.new("RGB", (600, 800), (210, 210, 210))
+    draw = ImageDraw.Draw(img)
+    draw.text((40, 200), "CBC Haemoglobin 350.00", fill=(165, 165, 165))
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=92)
+
+    res = preprocess_page_bytes(buf.getvalue(), page_index=0, min_blur_score=10.0)
+    assert res.width_px == 600
+    assert res.height_px == 800
+    assert res.quality_ok
+
+    cropped = crop_bbox_region(res.cleaned_bytes, BoundingBox2D(ymin=180, xmin=30, ymax=280, xmax=500))
+    arr = np.frombuffer(cropped, dtype=np.uint8)
+    decoded = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+    assert decoded is not None and decoded.shape[0] < 800
+
+
+def test_blurry_image_fails_quality_gate():
+    blank = np.full((600, 800, 3), 230, dtype=np.uint8)
+    _, encoded = cv2.imencode(".jpg", blank)
+    res = preprocess_page_bytes(encoded.tobytes(), page_index=1, min_blur_score=80.0)
+    assert res.blur_score < 80.0
+    assert not res.quality_ok
+
+
+def test_corrupt_bytes_raise_image_decode_error():
+    with pytest.raises(ImageDecodeError):
+        preprocess_page_bytes(b"not-a-valid-image", page_index=0)

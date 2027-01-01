@@ -1,0 +1,50 @@
+{
+  "title": "MedRecon AI API and Queue Overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "HTTP Request Latency p95 (seconds)",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(medrecon_http_request_latency_seconds_bucket[5m])) by (le, path_template))"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Pipeline Stage Latency p95 (seconds)",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(medrecon_pipeline_stage_latency_seconds_bucket[5m])) by (le, stage))"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Active SSE Streams",
+      "targets": [
+        {
+          "expr": "sum(medrecon_active_sse_streams)"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Queue Depth and 429 Rejections",
+      "targets": [
+        {
+          "expr": "sum(medrecon_queue_depth) by (queue)"
+        },
+        {
+          "expr": "sum(rate(medrecon_rate_limit_rejections_total[1m])) by (scope)"
+        }
+      ]
+    }
+  ]
+}

@@ -108,7 +108,7 @@ async def create_guest_session(
     security: SecurityManager = Depends(get_security_manager),
 ) -> AuthTokenResponse:
     """Issues a short-lived user account backed by real Ed25519 tokens for zero-friction counter scans."""
-    guest_email = f"guest-{uuid.uuid4().hex[:16]}@ephemeral.medrecon.local"
+    guest_email = f"guest-{uuid.uuid4().hex[:16]}@ephemeral.medrecon.in"
     random_pw = secrets.token_urlsafe(32)
     password_hash = await asyncio.to_thread(security.hash_password, random_pw)
     user = User(email=guest_email, password_hash=password_hash, role="user", is_active=True)

@@ -1,21 +1,36 @@
-"""
-FILE: backend/tests/test_fuzzy_matcher.py
-MODULE / OWNER BRANCH: feat/tariff-db-and-api
-STATUS: Blueprint Only (No executable code yet)
+from decimal import Decimal
 
-PURPOSE:
-Unit test blueprint verifying RapidFuzz tariff matching precision, GST-aware NPPA
-ceiling checks, and strict separation between statutory NPPA and advisory CGHS items.
+from backend.app.db.fuzzy_matcher import RapidFuzzTariffMatcher
+from backend.app.db.tariff_store import TariffIndex
+from backend.app.schemas.audit import FacilityContext
 
-ROLE & BEHAVIOR IN THE PROJECT:
-- Responsibilities: Test backend/app/db/fuzzy_matcher.py against messy nursing-home bill lines, abbreviations, non-scheduled consumables, and boundary similarity scores.
-- Inputs: Synthetic BillLineItem descriptions and seeded SQLite TariffStore fixture.
-- Outputs: Pytest assertions verifying match accuracy, score thresholding, and advisory vs statutory tagging.
-- Collaborators (Upstream / Downstream): backend/app/db/fuzzy_matcher.py, backend/app/db/tariff_store.py.
-- Edge Cases & Failure Behavior: Verify unrelated drugs or borderline similarity (< RAPIDFUZZ_MATCH_THRESHOLD) never falsely trigger NPPA statutory alerts.
 
-PLANNED TEST COVERAGE (Must pass before any future push):
-- Verify noisy coronary stent description matches NPPA DES ceiling and calculates GST-adjusted headroom cleanly.
-- Verify non-scheduled drug sharing partial substring with a DPCO drug does not trigger false NPPA alert.
-- Verify CGHS surgical line matches carry ADVISORY_CGHS_REFERENCE flag and never statutory violation language.
-"""
+def test_nppa_and_cghs_matching_precision_and_guards():
+    index = TariffIndex.from_seed_defaults()
+    matcher = RapidFuzzTariffMatcher(index, threshold=82)
+
+    stent = matcher.match_nppa("DES CORONARY STENT XIENCE 3.0MM", Decimal("65000.00"))
+    assert stent is not None
+    assert stent.source_type == "NPPA_STATUTORY"
+    assert stent.reference_code == "NPPA-STENT-DES"
+
+    # Non-scheduled consumable sharing vague terms must NEVER trigger NPPA cap alert.
+    non_sched = matcher.match_nppa("Sterile Dressing Cotton Gloves", Decimal("450.00"))
+    assert non_sched is None
+
+    # Routine Rs.350 CBC must NOT emit noisy CGHS advisory flag.
+    routine_cbc = matcher.match_cghs_advisory(
+        "Complete Blood Count CBC",
+        Decimal("350.00"),
+        FacilityContext(),
+    )
+    assert routine_cbc is None
+
+    # Large surgical variance surfaces advisory reference only.
+    high_chole = matcher.match_cghs_advisory(
+        "Laparoscopic Cholecystectomy Package",
+        Decimal("72000.00"),
+        FacilityContext(city_tier="X", is_nabh=True, ward_category="semi_private"),
+    )
+    assert high_chole is not None
+    assert high_chole.source_type == "CGHS_ADVISORY"

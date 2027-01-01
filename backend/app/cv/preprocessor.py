@@ -73,11 +73,10 @@ def _correct_small_text_skew(image: np.ndarray) -> np.ndarray:
         return image
 
     angles: list[float] = []
-    for line in lines[:40]:
-        x1, y1, x2, y2 = line[0]
-        if abs(x2 - x1) < 20:
+    for x1, y1, x2, y2 in lines.reshape(-1, 4)[:40]:
+        if abs(int(x2) - int(x1)) < 20:
             continue
-        angle = math.degrees(math.atan2(float(y2 - y1), float(x2 - x1)))
+        angle = math.degrees(math.atan2(float(int(y2) - int(y1)), float(int(x2) - int(x1))))
         if -12.0 <= angle <= 12.0:
             angles.append(angle)
 
@@ -138,7 +137,19 @@ def preprocess_page_bytes(
     enhanced = _enhance_thermal_and_shadows(deskewed)
 
     gray = cv2.cvtColor(deskewed, cv2.COLOR_BGR2GRAY)
-    blur_score = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+    lap = cv2.Laplacian(gray, cv2.CV_64F)
+    gh, gw = gray.shape[:2]
+    row_step = max(1, gh // 8)
+    col_step = max(1, gw // 8)
+    tile_vars: list[float] = []
+    for r in range(0, gh, row_step):
+        for c in range(0, gw, col_step):
+            tile = lap[r : r + row_step, c : c + col_step]
+            if tile.size > 0:
+                tile_vars.append(float(tile.var()))
+    # Mean of the top-4 sharpest tiles measures text crispness without blank-margin dilution.
+    top_tiles = sorted(tile_vars, reverse=True)[:4]
+    blur_score = float(np.mean(top_tiles)) if top_tiles else float(lap.var())
     glare_ratio = float(np.mean(gray >= 250))
 
     ok_encode, encoded = cv2.imencode(".jpg", enhanced, [int(cv2.IMWRITE_JPEG_QUALITY), 90])

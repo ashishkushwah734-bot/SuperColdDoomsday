@@ -1,21 +1,37 @@
-"""
-FILE: backend/tests/test_tariff_store.py
-MODULE / OWNER BRANCH: feat/tariff-db-and-api
-STATUS: Blueprint Only (No executable code yet)
+from decimal import Decimal
 
-PURPOSE:
-Unit test blueprint verifying SQLite schema creation, NPPA/CGHS idempotent seeding,
-tier/NABH/ward Decimal rate adjustments, and read-only query concurrency.
+from backend.app.core.config import Settings
+from backend.app.db.seed_tariffs import seed_tariff_tables
+from backend.app.db.session import DatabaseManager
+from backend.app.db.tariff_store import TariffIndex
+from backend.app.schemas.audit import FacilityContext
 
-ROLE & BEHAVIOR IN THE PROJECT:
-- Responsibilities: Validate backend/app/db/schema.sql, seed_tariffs.py, and tariff_store.py in isolated temporary SQLite databases.
-- Inputs: Seed fixture datasets and FacilityContext permutations (Tier X/Y/Z, NABH vs Non-NABH, Ward categories).
-- Outputs: Pytest assertions verifying exact paise/Decimal conversions and shorthand lookup accuracy.
-- Collaborators (Upstream / Downstream): backend/app/db/schema.sql, backend/app/db/seed_tariffs.py, backend/app/db/tariff_store.py.
-- Edge Cases & Failure Behavior: Verify missing DB path triggers explicit DatabaseNotSeededError rather than auto-creating an empty unusable DB.
 
-PLANNED TEST COVERAGE (Must pass before any future push):
-- Verify NPPA BMS (₹10,762.15) and DES (₹39,186.03) stent caps seed accurately and resist duplicate insertion.
-- Verify CGHS rate adjustment computes exact Non-NABH (-15%) and General/Private (-5%/+5%) Decimal rates.
-- Verify read-only SQLite store handles parallel queries without OperationalError locks.
-"""
+async def test_tariff_seeding_idempotency_and_cghs_adjustments(tmp_path):
+    cfg = Settings(
+        app_env="test",
+        database_url=f"sqlite+aiosqlite:///{(tmp_path / 'tariffs.db').as_posix()}",
+    )
+    dm = DatabaseManager(cfg)
+    await dm.create_tables()
+
+    async with dm.session_factory() as session:
+        nppa_1, cghs_1 = await seed_tariff_tables(session)
+        nppa_2, cghs_2 = await seed_tariff_tables(session)
+        assert nppa_1 >= 10 and cghs_1 >= 15
+        assert nppa_2 == 0 and cghs_2 == 0
+
+        index = await TariffIndex.load_from_db(session)
+    await dm.dispose()
+
+    bms = next(r for r in index.nppa_records if r.item_code == "NPPA-STENT-BMS")
+    des = next(r for r in index.nppa_records if r.item_code == "NPPA-STENT-DES")
+    assert bms.ceiling_price_inr == Decimal("10762.15")
+    assert des.ceiling_price_inr == Decimal("39186.03")
+
+    chole = next(r for r in index.cghs_records if r.cghs_code == "CGHS-SURG-LAP-CHOLE")
+    # Tier Y (0.90) * Non-NABH (0.85) * General Ward (0.95) on 26500.00 = 19258.88
+    adjusted = chole.adjusted_reference_rate(
+        FacilityContext(city_tier="Y", is_nabh=False, ward_category="general")
+    )
+    assert adjusted == Decimal("19258.88")
