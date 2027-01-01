@@ -1,21 +1,17 @@
-from contextlib import asynccontextmanager
 import logging
 import time
+from contextlib import asynccontextmanager
 
+import redis.asyncio as aioredis
 from arq import create_pool
 from arq.connections import RedisSettings
-from fastapi import FastAPI, Request
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
-import redis.asyncio as aioredis
-
 from backend.app.api import api_v1_router
 from backend.app.api.routes.health import router as health_router
 from backend.app.core.config import Settings, get_settings
 from backend.app.core.ephemeral_store import EphemeralAuditStore
 from backend.app.core.metrics import (
-    HTTP_REQUESTS_TOTAL,
     HTTP_REQUEST_LATENCY_SECONDS,
+    HTTP_REQUESTS_TOTAL,
     RATE_LIMIT_REJECTIONS_TOTAL,
     metrics_response,
 )
@@ -35,6 +31,9 @@ from backend.app.db.seed_tariffs import seed_tariff_tables
 from backend.app.db.session import DatabaseManager
 from backend.app.db.tariff_store import TariffIndex
 from backend.app.workers.pipeline import build_queue_broker
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -54,9 +53,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             tariff_index = await TariffIndex.load_from_db(session)
 
         storage = (
-            S3EncryptedStorage(cfg)
-            if cfg.storage_backend == "s3"
-            else LocalMemoryObjectStore(cfg)
+            S3EncryptedStorage(cfg) if cfg.storage_backend == "s3" else LocalMemoryObjectStore(cfg)
         )
         await storage.ensure_bucket()
 

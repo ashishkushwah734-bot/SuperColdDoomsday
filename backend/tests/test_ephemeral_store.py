@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from backend.app.core.ephemeral_store import EphemeralAuditStore, EphemeralProgressEvent
 
@@ -8,7 +8,7 @@ async def test_ephemeral_ttl_expiration_and_pubsub():
     rec = await store.create_session("sess-1", {"ok": True})
     assert await store.get_session("sess-1") is not None
 
-    rec.expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+    rec.expires_at = datetime.now(UTC) - timedelta(seconds=1)
     assert await store.get_session("sess-1") is None
     assert await store.active_count() == 0
 

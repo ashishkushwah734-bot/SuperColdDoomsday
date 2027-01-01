@@ -1,6 +1,5 @@
-from fastapi import APIRouter
-
 from backend.app.api.routes import audits_router, auth_router
+from fastapi import APIRouter
 
 api_v1_router = APIRouter(prefix="/api/v1")
 api_v1_router.include_router(auth_router)

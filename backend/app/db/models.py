@@ -1,15 +1,15 @@
-from datetime import datetime, timezone
-from decimal import Decimal
 import uuid
+from datetime import UTC, datetime
+from decimal import Decimal
 
 from sqlalchemy import (
+    JSON,
     Boolean,
     DateTime,
     Float,
     ForeignKey,
     Index,
     Integer,
-    JSON,
     Numeric,
     String,
     Text,
@@ -19,7 +19,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 def utcnow() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class Base(DeclarativeBase):
@@ -34,7 +34,9 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     role: Mapped[str] = mapped_column(String(32), nullable=False, default="user")
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
 
     refresh_tokens: Mapped[list["RefreshToken"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
@@ -55,7 +57,9 @@ class RefreshToken(Base):
     family_id: Mapped[uuid.UUID] = mapped_column(Uuid, nullable=False, index=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
 
     user: Mapped[User] = relationship(back_populates="refresh_tokens")
 
@@ -79,11 +83,17 @@ class AuditJob(Base):
     processed_pages: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     facility_context: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
     dpdp_consent_accepted: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
-    bill_total_inr: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False, default=Decimal("0.00"))
-    flagged_amount_inr: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False, default=Decimal("0.00"))
+    bill_total_inr: Mapped[Decimal] = mapped_column(
+        Numeric(12, 2), nullable=False, default=Decimal("0.00")
+    )
+    flagged_amount_inr: Mapped[Decimal] = mapped_column(
+        Numeric(12, 2), nullable=False, default=Decimal("0.00")
+    )
     report_payload: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     error_message: Mapped[str | None] = mapped_column(String(500), nullable=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False
     )
@@ -166,7 +176,9 @@ class AuditFindingRecord(Base):
     category: Mapped[str] = mapped_column(String(64), nullable=False)
     title: Mapped[str] = mapped_column(String(240), nullable=False)
     polite_question: Mapped[str] = mapped_column(Text, nullable=False)
-    impact_inr: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False, default=Decimal("0.00"))
+    impact_inr: Mapped[Decimal] = mapped_column(
+        Numeric(12, 2), nullable=False, default=Decimal("0.00")
+    )
     confidence: Mapped[float] = mapped_column(Float, nullable=False, default=1.0)
     is_statutory_nppa: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     is_advisory_cghs: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
@@ -186,7 +198,9 @@ class AuditEventLog(Base):
     event_type: Mapped[str] = mapped_column(String(64), nullable=False)
     request_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     details: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=utcnow, nullable=False
+    )
 
     __table_args__ = (Index("ix_audit_event_logs_created", "created_at"),)
 
@@ -201,7 +215,9 @@ class NppaCeiling(Base):
     category: Mapped[str] = mapped_column(String(64), nullable=False)
     ceiling_price_inr: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
     unit_label: Mapped[str] = mapped_column(String(64), nullable=False)
-    gst_applicable_pct: Mapped[Decimal] = mapped_column(Numeric(5, 2), nullable=False, default=Decimal("5.00"))
+    gst_applicable_pct: Mapped[Decimal] = mapped_column(
+        Numeric(5, 2), nullable=False, default=Decimal("5.00")
+    )
     dpco_notification_ref: Mapped[str] = mapped_column(String(128), nullable=False)
     effective_date: Mapped[str] = mapped_column(String(32), nullable=False)
 
@@ -215,9 +231,19 @@ class CghsPackage(Base):
     normalized_name: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
     specialty: Mapped[str] = mapped_column(String(128), nullable=False)
     base_rate_tier_x_inr: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
-    tier_y_multiplier: Mapped[Decimal] = mapped_column(Numeric(5, 3), nullable=False, default=Decimal("0.900"))
-    tier_z_multiplier: Mapped[Decimal] = mapped_column(Numeric(5, 3), nullable=False, default=Decimal("0.800"))
-    non_nabh_discount_pct: Mapped[Decimal] = mapped_column(Numeric(5, 2), nullable=False, default=Decimal("15.00"))
-    ward_general_adj_pct: Mapped[Decimal] = mapped_column(Numeric(5, 2), nullable=False, default=Decimal("-5.00"))
-    ward_private_adj_pct: Mapped[Decimal] = mapped_column(Numeric(5, 2), nullable=False, default=Decimal("5.00"))
+    tier_y_multiplier: Mapped[Decimal] = mapped_column(
+        Numeric(5, 3), nullable=False, default=Decimal("0.900")
+    )
+    tier_z_multiplier: Mapped[Decimal] = mapped_column(
+        Numeric(5, 3), nullable=False, default=Decimal("0.800")
+    )
+    non_nabh_discount_pct: Mapped[Decimal] = mapped_column(
+        Numeric(5, 2), nullable=False, default=Decimal("15.00")
+    )
+    ward_general_adj_pct: Mapped[Decimal] = mapped_column(
+        Numeric(5, 2), nullable=False, default=Decimal("-5.00")
+    )
+    ward_private_adj_pct: Mapped[Decimal] = mapped_column(
+        Numeric(5, 2), nullable=False, default=Decimal("5.00")
+    )
     om_reference: Mapped[str] = mapped_column(String(128), nullable=False)

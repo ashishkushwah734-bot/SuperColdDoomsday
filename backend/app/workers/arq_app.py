@@ -1,12 +1,10 @@
-from datetime import datetime, timezone
 import logging
 import uuid
+from datetime import UTC, datetime
 
+import redis.asyncio as aioredis
 from arq import create_pool, cron
 from arq.connections import RedisSettings
-import redis.asyncio as aioredis
-from sqlalchemy import select
-
 from backend.app.core.config import get_settings
 from backend.app.core.metrics import QUEUE_DEPTH
 from backend.app.core.storage import LocalMemoryObjectStore, S3EncryptedStorage
@@ -24,6 +22,7 @@ from backend.app.workers.pipeline import (
     execute_reconcile_stage,
     mark_job_failed,
 )
+from sqlalchemy import select
 
 logger = logging.getLogger("medrecon.arq")
 
@@ -31,7 +30,11 @@ logger = logging.getLogger("medrecon.arq")
 async def startup(ctx: dict) -> None:
     settings = get_settings()
     db_manager = DatabaseManager(settings)
-    storage = S3EncryptedStorage(settings) if settings.storage_backend == "s3" else LocalMemoryObjectStore(settings)
+    storage = (
+        S3EncryptedStorage(settings)
+        if settings.storage_backend == "s3"
+        else LocalMemoryObjectStore(settings)
+    )
     redis_client = aioredis.from_url(settings.redis_url, decode_responses=False)
     arq_pool = await create_pool(RedisSettings.from_dsn(settings.redis_url))
     async with db_manager.session_factory() as session:
@@ -117,7 +120,7 @@ async def task_reconcile(ctx: dict, job_id_str: str, packet_json: str) -> None:
 async def purge_expired_artifacts_cron(ctx: dict) -> int:
     db_manager: DatabaseManager = ctx["db"]
     storage = ctx["storage"]
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     purged = 0
     async with db_manager.session_factory() as session:
         expired_jobs = (

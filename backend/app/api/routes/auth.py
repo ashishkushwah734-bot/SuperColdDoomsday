@@ -1,12 +1,8 @@
 import asyncio
-from datetime import datetime, timedelta, timezone
 import secrets
 import time
 import uuid
-
-from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, Response, status
-from sqlalchemy import select, update
-from sqlalchemy.ext.asyncio import AsyncSession
+from datetime import UTC, datetime, timedelta
 
 from backend.app.core.security import (
     AuthenticatedPrincipal,
@@ -21,6 +17,9 @@ from backend.app.schemas.auth import (
     RegisterRequest,
     UserProfileResponse,
 )
+from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, Response, status
+from sqlalchemy import select, update
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -61,7 +60,7 @@ async def _issue_session_tokens(
 ) -> AuthTokenResponse:
     access_token, expires_in = security.create_access_token(user.id, user.email, user.role)
     raw_refresh, token_hash = security.generate_refresh_token()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     refresh_row = RefreshToken(
         user_id=user.id,
         token_hash=token_hash,
@@ -158,9 +157,11 @@ async def refresh_session(
         )
     token_hash = security.hash_refresh_token(refresh_cookie)
     row = await db.scalar(select(RefreshToken).where(RefreshToken.token_hash == token_hash))
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     if row is None:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token")
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid refresh token"
+        )
 
     if row.revoked_at is not None:
         # Replay of a rotated token revokes the entire token family immediately.
@@ -176,9 +177,11 @@ async def refresh_session(
             detail="Refresh token reuse detected; session revoked",
         )
 
-    expires_at = row.expires_at if row.expires_at.tzinfo else row.expires_at.replace(tzinfo=timezone.utc)
+    expires_at = row.expires_at if row.expires_at.tzinfo else row.expires_at.replace(tzinfo=UTC)
     if expires_at <= now:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Refresh token expired")
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED, detail="Refresh token expired"
+        )
 
     user = await db.scalar(select(User).where(User.id == row.user_id))
     if user is None or not user.is_active:
@@ -186,7 +189,9 @@ async def refresh_session(
 
     row.revoked_at = now
     await db.flush()
-    return await _issue_session_tokens(db, user, security, response, request, family_id=row.family_id)
+    return await _issue_session_tokens(
+        db, user, security, response, request, family_id=row.family_id
+    )
 
 
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
@@ -203,7 +208,7 @@ async def logout(
         token_hash = security.hash_refresh_token(refresh_cookie)
         row = await db.scalar(select(RefreshToken).where(RefreshToken.token_hash == token_hash))
         if row is not None and row.revoked_at is None:
-            now = datetime.now(timezone.utc)
+            now = datetime.now(UTC)
             await db.execute(
                 update(RefreshToken)
                 .where(RefreshToken.family_id == row.family_id, RefreshToken.revoked_at.is_(None))

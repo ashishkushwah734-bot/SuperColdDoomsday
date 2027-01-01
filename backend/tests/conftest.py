@@ -1,11 +1,10 @@
 import io
 from pathlib import Path
 
-from PIL import Image, ImageDraw
 import pytest
-
 from backend.app.core.config import Settings
 from backend.app.main import create_app
+from PIL import Image, ImageDraw
 
 
 def make_synthetic_bill_jpeg(sharp: bool = True) -> bytes:

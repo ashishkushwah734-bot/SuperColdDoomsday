@@ -1,7 +1,7 @@
-from datetime import datetime, timezone
-from decimal import Decimal, ROUND_HALF_UP
 import re
 import uuid
+from datetime import UTC, datetime
+from decimal import ROUND_HALF_UP, Decimal
 
 from backend.app.schemas.audit import (
     AuditFinding,
@@ -48,7 +48,7 @@ def build_question_sheet(
     if not findings:
         return QuestionSheetResponse(
             job_id=job_id,
-            generated_at=datetime.now(timezone.utc).isoformat(),
+            generated_at=datetime.now(UTC).isoformat(),
             bill_total_inr=str(bill_total_inr.quantize(_TWO_DP, rounding=ROUND_HALF_UP)),
             flagged_total_inr="0.00",
             top_questions=[],
@@ -93,7 +93,7 @@ def build_question_sheet(
 
     return QuestionSheetResponse(
         job_id=job_id,
-        generated_at=datetime.now(timezone.utc).isoformat(),
+        generated_at=datetime.now(UTC).isoformat(),
         bill_total_inr=str(bill_total_inr.quantize(_TWO_DP, rounding=ROUND_HALF_UP)),
         flagged_total_inr=str(flagged_total),
         top_questions=top_items,

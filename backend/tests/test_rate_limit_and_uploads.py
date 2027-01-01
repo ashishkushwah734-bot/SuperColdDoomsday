@@ -2,16 +2,16 @@ import io
 import json
 import os
 
-from fastapi import HTTPException
-from fastapi.testclient import TestClient
-from PIL import Image
 import pytest
-
 from backend.app.core.config import Settings
 from backend.app.core.crypto import AES256GCMCipher
 from backend.app.core.upload_guard import sanitize_upload_bytes, sniff_magic_bytes
 from backend.app.main import create_app
 from backend.tests.conftest import make_synthetic_bill_jpeg
+from cryptography.exceptions import InvalidTag
+from fastapi import HTTPException
+from fastapi.testclient import TestClient
+from PIL import Image
 
 
 def test_magic_byte_rejects_html_masquerading_as_jpeg():
@@ -49,7 +49,7 @@ def test_aes_gcm_rejects_aad_tampering():
     cipher = AES256GCMCipher(os.urandom(32))
     sealed = cipher.encrypt(b"sensitive-bill-bytes", aad=b"job-1")
     assert cipher.decrypt(sealed, aad=b"job-1") == b"sensitive-bill-bytes"
-    with pytest.raises(Exception):
+    with pytest.raises(InvalidTag):
         cipher.decrypt(sealed, aad=b"job-2")
 
 
@@ -72,14 +72,20 @@ def test_rate_limiter_returns_429_with_retry_after(tmp_path):
             resp = client.post(
                 "/api/v1/audits",
                 headers=headers,
-                data={"dpdp_consent_accepted": "true", "page_roles_json": json.dumps(["itemized_bill"])},
+                data={
+                    "dpdp_consent_accepted": "true",
+                    "page_roles_json": json.dumps(["itemized_bill"]),
+                },
                 files=[("files", ("bill.jpg", jpg, "image/jpeg"))],
             )
             assert resp.status_code == 202
         blocked = client.post(
             "/api/v1/audits",
             headers=headers,
-            data={"dpdp_consent_accepted": "true", "page_roles_json": json.dumps(["itemized_bill"])},
+            data={
+                "dpdp_consent_accepted": "true",
+                "page_roles_json": json.dumps(["itemized_bill"]),
+            },
             files=[("files", ("bill.jpg", jpg, "image/jpeg"))],
         )
         assert blocked.status_code == 429

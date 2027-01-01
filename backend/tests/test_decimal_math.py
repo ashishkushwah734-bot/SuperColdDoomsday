@@ -77,7 +77,9 @@ def test_detects_line_math_total_mismatch_and_duplicates_with_zero_clean_false_f
             confidence=0.95,
         ),
     ]
-    bad_totals = [PrintedTotals(page_index=0, grand_total_raw="2500.00", bbox=_BOX, confidence=0.95)]
+    bad_totals = [
+        PrintedTotals(page_index=0, grand_total_raw="2500.00", bbox=_BOX, confidence=0.95)
+    ]
     bad_findings, _ = run_decimal_math_checks(bad_lines, bad_totals)
     categories = {f.category for f in bad_findings}
     assert categories == {"arithmetic_mismatch", "total_mismatch", "exact_duplicate"}

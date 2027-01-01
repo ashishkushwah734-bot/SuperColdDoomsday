@@ -2,11 +2,10 @@ import io
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw
 import pytest
-
 from backend.app.cv.preprocessor import ImageDecodeError, crop_bbox_region, preprocess_page_bytes
 from backend.app.schemas.extraction import BoundingBox2D
+from PIL import Image, ImageDraw
 
 
 def test_clahe_enhances_faded_thermal_bill_and_crop_works():
@@ -21,7 +20,9 @@ def test_clahe_enhances_faded_thermal_bill_and_crop_works():
     assert res.height_px == 800
     assert res.quality_ok
 
-    cropped = crop_bbox_region(res.cleaned_bytes, BoundingBox2D(ymin=180, xmin=30, ymax=280, xmax=500))
+    cropped = crop_bbox_region(
+        res.cleaned_bytes, BoundingBox2D(ymin=180, xmin=30, ymax=280, xmax=500)
+    )
     arr = np.frombuffer(cropped, dtype=np.uint8)
     decoded = cv2.imdecode(arr, cv2.IMREAD_COLOR)
     assert decoded is not None and decoded.shape[0] < 800

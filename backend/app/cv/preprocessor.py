@@ -1,9 +1,8 @@
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 import cv2
 import numpy as np
-
 from backend.app.schemas.extraction import BoundingBox2D
 
 
@@ -68,7 +67,9 @@ def _four_point_deskew(image: np.ndarray) -> np.ndarray:
 def _correct_small_text_skew(image: np.ndarray) -> np.ndarray:
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     edges = cv2.Canny(gray, 50, 150, apertureSize=3)
-    lines = cv2.HoughLinesP(edges, 1, math.pi / 180.0, threshold=100, minLineLength=80, maxLineGap=10)
+    lines = cv2.HoughLinesP(
+        edges, 1, math.pi / 180.0, threshold=100, minLineLength=80, maxLineGap=10
+    )
     if lines is None or len(lines) < 3:
         return image
 
@@ -102,12 +103,16 @@ def _enhance_thermal_and_shadows(image: np.ndarray) -> np.ndarray:
     # Suppress blue/purple rubber stamp saturation slightly before extracting luminance.
     b_ch, g_ch, r_ch = cv2.split(image)
     blue_excess = cv2.subtract(b_ch, g_ch)
-    luma_base = np.where(blue_excess > 35, np.maximum(r_ch, g_ch), cv2.cvtColor(image, cv2.COLOR_BGR2GRAY))
+    luma_base = np.where(
+        blue_excess > 35, np.maximum(r_ch, g_ch), cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    )
 
     # Normalize uneven shadow gradients via large-kernel morphological background division.
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
     background = cv2.morphologyEx(luma_base, cv2.MORPH_CLOSE, kernel)
-    normalized = cv2.divide(luma_base.astype(np.float32), np.maximum(background.astype(np.float32), 1.0))
+    normalized = cv2.divide(
+        luma_base.astype(np.float32), np.maximum(background.astype(np.float32), 1.0)
+    )
     shadow_free = np.clip(normalized * 245.0, 0, 255).astype(np.uint8)
 
     clahe = cv2.createCLAHE(clipLimit=2.2, tileGridSize=(8, 8))

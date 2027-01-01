@@ -1,6 +1,6 @@
-from collections import defaultdict
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 import re
+from collections import defaultdict
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 from backend.app.db.seed_tariffs import normalize_medical_text
 from backend.app.schemas.audit import AuditFinding, EvidenceRef
@@ -8,7 +8,9 @@ from backend.app.schemas.extraction import BillLineItem, PrintedTotals
 
 _CURRENCY_STRIP_RE = re.compile(r"(?i)(?:rs\.?|inr|₹|\s|,)")
 _NUMBER_RE = re.compile(r"^-?\d+(?:\.\d+)?$")
-_DOSE_SPLIT_CUE_RE = re.compile(r"\b(?:bd|tds|qid|od|hs|morning|evening|night|dose\s*\d|repeat|2nd|3rd|12h|8h)\b")
+_DOSE_SPLIT_CUE_RE = re.compile(
+    r"\b(?:bd|tds|qid|od|hs|morning|evening|night|dose\s*\d|repeat|2nd|3rd|12h|8h)\b"
+)
 _TWO_DP = Decimal("0.01")
 _ROUNDING_TOLERANCE = Decimal("0.05")
 
@@ -155,7 +157,9 @@ def run_decimal_math_checks(
         if len(items) < 2:
             continue
         first, second = items[0], items[1]
-        dup_impact = (Decimal(amt_str) * Decimal(len(items) - 1)).quantize(_TWO_DP, rounding=ROUND_HALF_UP)
+        dup_impact = (Decimal(amt_str) * Decimal(len(items) - 1)).quantize(
+            _TWO_DP, rounding=ROUND_HALF_UP
+        )
         findings.append(
             AuditFinding(
                 id=f"dup-p{second.page_index}-l{second.line_index}",

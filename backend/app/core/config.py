@@ -15,7 +15,7 @@ class Settings(BaseSettings):
 
     app_env: Literal["development", "test", "production"] = "development"
     app_name: str = "MedRecon AI"
-    api_host: str = "0.0.0.0"
+    api_host: str = "127.0.0.1"
     api_port: int = Field(default=8000, ge=1, le=65535)
     cors_allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 
@@ -87,7 +87,9 @@ class Settings(BaseSettings):
         ):
             missing.append("Ed25519 JWT keys must be set in production")
         if self.extraction_provider != "gemini" or not self.gemini_api_key.get_secret_value():
-            missing.append("EXTRACTION_PROVIDER=gemini and GEMINI_API_KEY are required in production")
+            missing.append(
+                "EXTRACTION_PROVIDER=gemini and GEMINI_API_KEY are required in production"
+            )
         if "*" in self.cors_origins_list:
             missing.append("Wildcard CORS origins are disallowed in production")
 

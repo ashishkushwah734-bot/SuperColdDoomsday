@@ -1,6 +1,6 @@
+import re
 from collections import defaultdict
 from decimal import Decimal
-import re
 
 from backend.app.db.seed_tariffs import normalize_medical_text
 from backend.app.db.tariff_store import TariffIndex

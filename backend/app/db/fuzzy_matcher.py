@@ -1,13 +1,12 @@
+import re
 from dataclasses import dataclass
 from decimal import Decimal
-import re
 from typing import Literal
-
-from rapidfuzz import fuzz, process
 
 from backend.app.db.seed_tariffs import normalize_medical_text
 from backend.app.db.tariff_store import CghsRecord, NppaRecord, TariffIndex
 from backend.app.schemas.audit import FacilityContext
+from rapidfuzz import fuzz, process
 
 _NON_SCHEDULED_GUARD_TERMS = (
     "syrup",

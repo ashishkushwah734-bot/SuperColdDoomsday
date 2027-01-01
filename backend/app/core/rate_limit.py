@@ -1,10 +1,10 @@
 import asyncio
-from collections import deque
-from dataclasses import dataclass
 import math
 import time
-from typing import Protocol
 import uuid
+from collections import deque
+from dataclasses import dataclass
+from typing import Protocol
 
 from fastapi import HTTPException, Request, status
 
@@ -82,7 +82,9 @@ class InMemorySlidingWindowLimiter:
                 bucket.popleft()
             if len(bucket) >= limit:
                 retry_after = max(1, math.ceil(window_seconds - (now - bucket[0])))
-                return RateLimitDecision(allowed=False, remaining=0, retry_after_seconds=retry_after)
+                return RateLimitDecision(
+                    allowed=False, remaining=0, retry_after_seconds=retry_after
+                )
             bucket.append(now)
             return RateLimitDecision(
                 allowed=True,
@@ -111,7 +113,9 @@ async def enforce_rate_limit(
     if limiter is None:
         return
     identity = subject or extract_client_ip(request)
-    decision = await limiter.check(f"{scope}:{identity}", limit=limit, window_seconds=window_seconds)
+    decision = await limiter.check(
+        f"{scope}:{identity}", limit=limit, window_seconds=window_seconds
+    )
     if not decision.allowed:
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,

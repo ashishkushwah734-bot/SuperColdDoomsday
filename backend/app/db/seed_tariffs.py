@@ -1,10 +1,9 @@
-from decimal import Decimal
 import re
-
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from decimal import Decimal
 
 from backend.app.db.models import CghsPackage, NppaCeiling
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 _CLEAN_RE = re.compile(r"[^a-z0-9\s]+")
 _SPACE_RE = re.compile(r"\s+")

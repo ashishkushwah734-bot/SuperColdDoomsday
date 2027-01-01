@@ -1,5 +1,5 @@
-from decimal import Decimal
 import uuid
+from decimal import Decimal
 
 from backend.app.engine.question_sheet import build_question_sheet, sanitize_low_liability_text
 from backend.app.schemas.audit import AuditFinding, EvidenceRef

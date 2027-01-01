@@ -1,24 +1,7 @@
 import asyncio
-from datetime import datetime, timedelta, timezone
 import json
 import uuid
-
-from fastapi import (
-    APIRouter,
-    Depends,
-    File,
-    Form,
-    Header,
-    HTTPException,
-    Query,
-    Request,
-    Response,
-    UploadFile,
-    status,
-)
-from fastapi.responses import StreamingResponse
-from sqlalchemy import delete, select
-from sqlalchemy.ext.asyncio import AsyncSession
+from datetime import UTC, datetime, timedelta
 
 from backend.app.core.metrics import ACTIVE_SSE_STREAMS, RATE_LIMIT_REJECTIONS_TOTAL
 from backend.app.core.rate_limit import enforce_rate_limit
@@ -35,6 +18,22 @@ from backend.app.schemas.audit import (
     QuestionSheetResponse,
 )
 from backend.app.schemas.extraction import BoundingBox2D, DocRole
+from fastapi import (
+    APIRouter,
+    Depends,
+    File,
+    Form,
+    Header,
+    HTTPException,
+    Query,
+    Request,
+    Response,
+    UploadFile,
+    status,
+)
+from fastapi.responses import StreamingResponse
+from sqlalchemy import delete, select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/audits", tags=["audits"])
 
@@ -61,8 +60,8 @@ async def _load_owned_job(
             status_code=status.HTTP_410_GONE,
             detail="This scan has already been deleted for your privacy.",
         )
-    exp = job.expires_at if job.expires_at.tzinfo else job.expires_at.replace(tzinfo=timezone.utc)
-    if exp <= datetime.now(timezone.utc):
+    exp = job.expires_at if job.expires_at.tzinfo else job.expires_at.replace(tzinfo=UTC)
+    if exp <= datetime.now(UTC):
         raise HTTPException(
             status_code=status.HTTP_410_GONE,
             detail="This scan expired automatically under the privacy retention timer.",
@@ -117,7 +116,7 @@ async def create_audit_job(
             exp = (
                 existing.expires_at
                 if existing.expires_at.tzinfo
-                else existing.expires_at.replace(tzinfo=timezone.utc)
+                else existing.expires_at.replace(tzinfo=UTC)
             )
             return AuditJobCreated(
                 job_id=existing.id,
@@ -139,7 +138,7 @@ async def create_audit_job(
         ) from exc
 
     job_id = uuid.uuid4()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     expires_at = now + timedelta(hours=settings.artifact_ttl_hours)
 
     storage = request.app.state.storage
@@ -222,8 +221,8 @@ async def get_audit_status(
             )
         ).all()
     )
-    exp = job.expires_at if job.expires_at.tzinfo else job.expires_at.replace(tzinfo=timezone.utc)
-    ttl_rem = max(0, int((exp - datetime.now(timezone.utc)).total_seconds()))
+    exp = job.expires_at if job.expires_at.tzinfo else job.expires_at.replace(tzinfo=UTC)
+    ttl_rem = max(0, int((exp - datetime.now(UTC)).total_seconds()))
 
     return AuditStatusResponse(
         job_id=job.id,
@@ -315,8 +314,8 @@ async def get_audit_report(
             detail="Your audit is still processing.",
         )
     report = AuditReportResponse.model_validate(job.report_payload)
-    exp = job.expires_at if job.expires_at.tzinfo else job.expires_at.replace(tzinfo=timezone.utc)
-    ttl_rem = max(0, int((exp - datetime.now(timezone.utc)).total_seconds()))
+    exp = job.expires_at if job.expires_at.tzinfo else job.expires_at.replace(tzinfo=UTC)
+    ttl_rem = max(0, int((exp - datetime.now(UTC)).total_seconds()))
     return report.model_copy(update={"ttl_seconds_remaining": ttl_rem})
 
 
@@ -383,7 +382,7 @@ async def purge_audit_job(
     await storage.delete_prefix(f"jobs/{job_id}/")
     await db.execute(delete(AuditPage).where(AuditPage.job_id == job_id))
     job.status = "purged"
-    job.purged_at = datetime.now(timezone.utc)
+    job.purged_at = datetime.now(UTC)
     job.report_payload = None
     db.add(
         AuditEventLog(

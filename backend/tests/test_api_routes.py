@@ -1,9 +1,8 @@
 import json
 import time
 
-from fastapi.testclient import TestClient
-
 from backend.tests.conftest import make_synthetic_bill_jpeg
+from fastapi.testclient import TestClient
 
 
 def test_full_audit_lifecycle_idempotency_sse_ownership_and_purge(test_app):
@@ -34,7 +33,9 @@ def test_full_audit_lifecycle_idempotency_sse_ownership_and_purge(test_app):
             data={
                 "dpdp_consent_accepted": "true",
                 "page_roles_json": json.dumps(["itemized_bill"]),
-                "facility_context_json": json.dumps({"city_tier": "Y", "is_nabh": False, "ward_category": "semi_private"}),
+                "facility_context_json": json.dumps(
+                    {"city_tier": "Y", "is_nabh": False, "ward_category": "semi_private"}
+                ),
             },
             files=[("files", ("bill.jpg", bill_img, "image/jpeg"))],
         )
@@ -44,7 +45,10 @@ def test_full_audit_lifecycle_idempotency_sse_ownership_and_purge(test_app):
         created_2 = client.post(
             "/api/v1/audits",
             headers=idem_headers,
-            data={"dpdp_consent_accepted": "true", "page_roles_json": json.dumps(["itemized_bill"])},
+            data={
+                "dpdp_consent_accepted": "true",
+                "page_roles_json": json.dumps(["itemized_bill"]),
+            },
             files=[("files", ("bill.jpg", bill_img, "image/jpeg"))],
         )
         assert created_2.status_code == 202

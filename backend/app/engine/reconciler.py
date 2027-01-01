@@ -1,5 +1,5 @@
-from decimal import Decimal
 import uuid
+from decimal import Decimal
 
 from backend.app.db.fuzzy_matcher import RapidFuzzTariffMatcher
 from backend.app.db.tariff_store import TariffIndex

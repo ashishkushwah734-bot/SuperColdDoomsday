@@ -1,12 +1,11 @@
 import asyncio
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Protocol
 
 import aioboto3
-from botocore.exceptions import ClientError
-
 from backend.app.core.config import Settings, get_settings
 from backend.app.core.crypto import AES256GCMCipher
+from botocore.exceptions import ClientError
 
 
 class ObjectStorageBackend(Protocol):
@@ -18,7 +17,9 @@ class ObjectStorageBackend(Protocol):
 
 
 class S3EncryptedStorage:
-    def __init__(self, settings: Settings | None = None, cipher: AES256GCMCipher | None = None) -> None:
+    def __init__(
+        self, settings: Settings | None = None, cipher: AES256GCMCipher | None = None
+    ) -> None:
         self.settings = settings or get_settings()
         self.cipher = cipher or AES256GCMCipher.from_settings(self.settings)
         self._session = aioboto3.Session(
@@ -43,7 +44,7 @@ class S3EncryptedStorage:
     async def put_encrypted(self, object_key: str, plaintext: bytes, aad: str) -> None:
         encrypted = self.cipher.encrypt(plaintext, aad.encode("utf-8"))
         expires_at = (
-            datetime.now(timezone.utc) + timedelta(hours=self.settings.artifact_ttl_hours)
+            datetime.now(UTC) + timedelta(hours=self.settings.artifact_ttl_hours)
         ).isoformat()
         async with self._session.client("s3", **self._client_kwargs()) as s3:
             await s3.put_object(
@@ -84,7 +85,9 @@ class S3EncryptedStorage:
 class LocalMemoryObjectStore:
     """In-memory AES-256-GCM object store mirroring S3EncryptedStorage for tests and local runs."""
 
-    def __init__(self, settings: Settings | None = None, cipher: AES256GCMCipher | None = None) -> None:
+    def __init__(
+        self, settings: Settings | None = None, cipher: AES256GCMCipher | None = None
+    ) -> None:
         self.settings = settings or get_settings()
         self.cipher = cipher or AES256GCMCipher.from_settings(self.settings)
         self._objects: dict[str, tuple[bytes, datetime]] = {}
@@ -95,7 +98,7 @@ class LocalMemoryObjectStore:
 
     async def put_encrypted(self, object_key: str, plaintext: bytes, aad: str) -> None:
         encrypted = self.cipher.encrypt(plaintext, aad.encode("utf-8"))
-        expires_at = datetime.now(timezone.utc) + timedelta(hours=self.settings.artifact_ttl_hours)
+        expires_at = datetime.now(UTC) + timedelta(hours=self.settings.artifact_ttl_hours)
         async with self._lock:
             self._objects[object_key] = (encrypted, expires_at)
 
@@ -105,7 +108,7 @@ class LocalMemoryObjectStore:
             if item is None:
                 return None
             encrypted, expires_at = item
-            if datetime.now(timezone.utc) >= expires_at:
+            if datetime.now(UTC) >= expires_at:
                 self._objects.pop(object_key, None)
                 return None
         return self.cipher.decrypt(encrypted, aad.encode("utf-8"))

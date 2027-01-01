@@ -2,9 +2,8 @@ import base64
 import hashlib
 import os
 
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-
 from backend.app.core.config import Settings, get_settings
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 
 class AES256GCMCipher:

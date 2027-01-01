@@ -11,7 +11,9 @@ from backend.tests.test_reconciler_synthetic_suite import build_25_bill_syntheti
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run 25-bill synthetic acceptance benchmark")
+    parser = argparse.ArgumentParser(
+        description="Run 25-bill synthetic acceptance benchmark"
+    )
     parser.add_argument("--offline-fixtures", action="store_true", default=True)
     args = parser.parse_args()
     _ = args.offline_fixtures
@@ -38,7 +40,10 @@ def main() -> int:
             clean_total += 1
             if report.findings:
                 clean_false_positives += 1
-            if any(f.category in {"arithmetic_mismatch", "total_mismatch"} for f in report.findings):
+            if any(
+                f.category in {"arithmetic_mismatch", "total_mismatch"}
+                for f in report.findings
+            ):
                 math_false_flags += 1
         else:
             anomaly_total += 1

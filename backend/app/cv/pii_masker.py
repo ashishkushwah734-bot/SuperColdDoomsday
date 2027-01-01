@@ -2,7 +2,6 @@ from dataclasses import dataclass
 
 import cv2
 import numpy as np
-
 from backend.app.schemas.extraction import BoundingBox2D
 
 
@@ -48,4 +47,6 @@ def mask_header_pii(
     ok, encoded = cv2.imencode(".jpg", img, [int(cv2.IMWRITE_JPEG_QUALITY), 90])
     if not ok:
         return image_bytes, MaskingAuditMeta(masking_applied=False, boxes_masked_count=0)
-    return encoded.tobytes(), MaskingAuditMeta(masking_applied=True, boxes_masked_count=boxes_masked)
+    return encoded.tobytes(), MaskingAuditMeta(
+        masking_applied=True, boxes_masked_count=boxes_masked
+    )

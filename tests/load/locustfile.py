@@ -48,7 +48,13 @@ class CaregiverAuditUser(HttpUser):
             data={
                 "dpdp_consent_accepted": "true",
                 "page_roles_json": json.dumps(["itemized_bill"]),
-                "facility_context_json": json.dumps({"city_tier": "Y", "is_nabh": False, "ward_category": "semi_private"}),
+                "facility_context_json": json.dumps(
+                    {
+                        "city_tier": "Y",
+                        "is_nabh": False,
+                        "ward_category": "semi_private",
+                    }
+                ),
             },
             files=[("files", ("bill.jpg", SAMPLE_JPEG, "image/jpeg"))],
         )

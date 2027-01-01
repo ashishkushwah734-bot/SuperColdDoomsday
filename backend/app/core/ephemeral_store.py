@@ -1,8 +1,8 @@
 import asyncio
+import json
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
-import json
+from datetime import UTC, datetime, timedelta
 
 
 @dataclass
@@ -32,8 +32,10 @@ class EphemeralAuditStore:
         self._subscribers: dict[str, list[asyncio.Queue[str]]] = {}
         self._lock = asyncio.Lock()
 
-    async def create_session(self, session_id: str, payload: dict | None = None) -> EphemeralSessionRecord:
-        now = datetime.now(timezone.utc)
+    async def create_session(
+        self, session_id: str, payload: dict | None = None
+    ) -> EphemeralSessionRecord:
+        now = datetime.now(UTC)
         rec = EphemeralSessionRecord(
             session_id=session_id,
             created_at=now,
@@ -49,7 +51,7 @@ class EphemeralAuditStore:
             rec = self._sessions.get(session_id)
             if rec is None:
                 return None
-            if datetime.now(timezone.utc) >= rec.expires_at:
+            if datetime.now(UTC) >= rec.expires_at:
                 self._sessions.pop(session_id, None)
                 return None
             return rec
@@ -61,7 +63,7 @@ class EphemeralAuditStore:
             return existed
 
     async def purge_expired(self) -> int:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         async with self._lock:
             expired = [sid for sid, rec in self._sessions.items() if now >= rec.expires_at]
             for sid in expired:

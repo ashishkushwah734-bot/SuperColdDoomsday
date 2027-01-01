@@ -1,12 +1,11 @@
 import time
 import uuid
 
-from fastapi import Depends, FastAPI
-from fastapi.testclient import TestClient
 import pytest
-
 from backend.app.core.config import Settings
 from backend.app.core.security import SecurityManager, require_roles
+from fastapi import Depends, FastAPI
+from fastapi.testclient import TestClient
 
 
 def test_production_config_fails_fast_without_secrets():
@@ -55,10 +54,14 @@ def test_refresh_rotation_reuse_revokes_family_and_logout_revokes_jti(test_app):
         me = client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {second_access}"})
         assert me.status_code == 200
 
-        out = client.post("/api/v1/auth/logout", headers={"Authorization": f"Bearer {second_access}"})
+        out = client.post(
+            "/api/v1/auth/logout", headers={"Authorization": f"Bearer {second_access}"}
+        )
         assert out.status_code == 204
 
-        me_after = client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {second_access}"})
+        me_after = client.get(
+            "/api/v1/auth/me", headers={"Authorization": f"Bearer {second_access}"}
+        )
         assert me_after.status_code == 401
 
 

@@ -1,14 +1,16 @@
-from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
 import hashlib
 import secrets
 import time
-from typing import Protocol
 import uuid
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from typing import Protocol
 
+import jwt
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerifyMismatchError
 from argon2.low_level import Type
+from backend.app.core.config import Settings, get_settings
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PrivateKey,
@@ -16,9 +18,6 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
 )
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-import jwt
-
-from backend.app.core.config import Settings, get_settings
 
 _ARGON2 = PasswordHasher(
     time_cost=3,
@@ -122,7 +121,7 @@ class SecurityManager:
         return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
 
     def create_access_token(self, user_id: uuid.UUID, email: str, role: str) -> tuple[str, int]:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         exp_dt = now + timedelta(seconds=self.settings.jwt_access_ttl_seconds)
         payload = {
             "sub": str(user_id),

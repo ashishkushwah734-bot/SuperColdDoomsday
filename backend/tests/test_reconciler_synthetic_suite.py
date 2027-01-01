@@ -1,5 +1,5 @@
-from dataclasses import dataclass
 import uuid
+from dataclasses import dataclass
 
 from backend.app.db.tariff_store import TariffIndex
 from backend.app.engine.reconciler import reconcile_packet
@@ -77,10 +77,20 @@ def build_25_bill_synthetic_suite() -> list[SyntheticPacketCase]:
                 expected_category=None,
                 packet=ExtractedPacket(
                     line_items=[line, cbc, hb_next_day],
-                    printed_totals=[PrintedTotals(page_index=0, grand_total_raw=grand, bbox=_BOX, confidence=0.96)],
-                    clinical_timeline=ClinicalTimeline(admission_ts="2026-11-10", discharge_ts="2026-11-13"),
+                    printed_totals=[
+                        PrintedTotals(
+                            page_index=0, grand_total_raw=grand, bbox=_BOX, confidence=0.96
+                        )
+                    ],
+                    clinical_timeline=ClinicalTimeline(
+                        admission_ts="2026-11-10", discharge_ts="2026-11-13"
+                    ),
                 ),
-                pages=[PageProgressItem(page_index=0, doc_role="itemized_bill", status="completed", quality_ok=True)],
+                pages=[
+                    PageProgressItem(
+                        page_index=0, doc_role="itemized_bill", status="completed", quality_ok=True
+                    )
+                ],
             )
         )
 
@@ -104,9 +114,17 @@ def build_25_bill_synthetic_suite() -> list[SyntheticPacketCase]:
                             confidence=0.95,
                         )
                     ],
-                    printed_totals=[PrintedTotals(page_index=0, grand_total_raw="1650.00", bbox=_BOX, confidence=0.95)],
+                    printed_totals=[
+                        PrintedTotals(
+                            page_index=0, grand_total_raw="1650.00", bbox=_BOX, confidence=0.95
+                        )
+                    ],
                 ),
-                pages=[PageProgressItem(page_index=0, doc_role="itemized_bill", status="completed", quality_ok=True)],
+                pages=[
+                    PageProgressItem(
+                        page_index=0, doc_role="itemized_bill", status="completed", quality_ok=True
+                    )
+                ],
             )
         )
 
@@ -148,8 +166,15 @@ def build_25_bill_synthetic_suite() -> list[SyntheticPacketCase]:
                     ),
                 ),
                 pages=[
-                    PageProgressItem(page_index=0, doc_role="itemized_bill", status="completed", quality_ok=True),
-                    PageProgressItem(page_index=1, doc_role="discharge_summary", status="completed", quality_ok=True),
+                    PageProgressItem(
+                        page_index=0, doc_role="itemized_bill", status="completed", quality_ok=True
+                    ),
+                    PageProgressItem(
+                        page_index=1,
+                        doc_role="discharge_summary",
+                        status="completed",
+                        quality_ok=True,
+                    ),
                 ],
             )
         )
@@ -186,7 +211,11 @@ def build_25_bill_synthetic_suite() -> list[SyntheticPacketCase]:
                         ),
                     ],
                 ),
-                pages=[PageProgressItem(page_index=0, doc_role="itemized_bill", status="completed", quality_ok=True)],
+                pages=[
+                    PageProgressItem(
+                        page_index=0, doc_role="itemized_bill", status="completed", quality_ok=True
+                    )
+                ],
             )
         )
 
@@ -212,7 +241,11 @@ def build_25_bill_synthetic_suite() -> list[SyntheticPacketCase]:
                         )
                     ],
                 ),
-                pages=[PageProgressItem(page_index=0, doc_role="itemized_bill", status="completed", quality_ok=True)],
+                pages=[
+                    PageProgressItem(
+                        page_index=0, doc_role="itemized_bill", status="completed", quality_ok=True
+                    )
+                ],
             )
         )
 
@@ -242,7 +275,9 @@ def test_25_bill_synthetic_benchmark_gates():
             clean_total += 1
             if report.findings:
                 clean_false_positives += 1
-            if any(f.category in {"arithmetic_mismatch", "total_mismatch"} for f in report.findings):
+            if any(
+                f.category in {"arithmetic_mismatch", "total_mismatch"} for f in report.findings
+            ):
                 math_false_flags += 1
         else:
             expected_recalls += 1
@@ -273,7 +308,11 @@ def test_ocr_confidence_gate_suppresses_blurry_page_findings():
     report = reconcile_packet(
         job_id=uuid.uuid4(),
         packet=blurry_packet,
-        page_items=[PageProgressItem(page_index=0, doc_role="itemized_bill", status="completed", quality_ok=False)],
+        page_items=[
+            PageProgressItem(
+                page_index=0, doc_role="itemized_bill", status="completed", quality_ok=False
+            )
+        ],
         facility_context=FacilityContext(),
         tariff_index=index,
     )

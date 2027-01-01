@@ -1,5 +1,4 @@
 import pytest
-
 from backend.app.ai.gemini_extractor import (
     CircuitBreaker,
     CircuitBreakerOpenError,

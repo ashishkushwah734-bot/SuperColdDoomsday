@@ -1,14 +1,13 @@
 from collections.abc import AsyncIterator
 
+from backend.app.core.config import Settings, get_settings
+from backend.app.db.models import Base
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
     async_sessionmaker,
     create_async_engine,
 )
-
-from backend.app.core.config import Settings, get_settings
-from backend.app.db.models import Base
 
 
 def build_async_engine(settings: Settings | None = None) -> AsyncEngine:

@@ -1,8 +1,5 @@
 from dataclasses import dataclass
-from decimal import Decimal, ROUND_HALF_UP
-
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from decimal import ROUND_HALF_UP, Decimal
 
 from backend.app.db.models import CghsPackage, NppaCeiling
 from backend.app.db.seed_tariffs import (
@@ -13,6 +10,8 @@ from backend.app.db.seed_tariffs import (
     normalize_medical_text,
 )
 from backend.app.schemas.audit import FacilityContext
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 _TWO_DP = Decimal("0.01")
 

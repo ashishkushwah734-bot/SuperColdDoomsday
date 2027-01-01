@@ -1,14 +1,12 @@
 import asyncio
-from collections.abc import AsyncIterator
-from datetime import datetime, timezone
-from decimal import Decimal
 import json
 import logging
 import time
-from typing import Protocol
 import uuid
-
-from sqlalchemy import delete, select
+from collections.abc import AsyncIterator
+from datetime import UTC, datetime
+from decimal import Decimal
+from typing import Protocol
 
 from backend.app.ai import build_extraction_provider, classify_pages
 from backend.app.core.config import Settings, get_settings
@@ -28,6 +26,7 @@ from backend.app.db.tariff_store import TariffIndex
 from backend.app.engine import reconcile_packet
 from backend.app.schemas.audit import FacilityContext, PageProgressItem
 from backend.app.schemas.extraction import DocRole, ExtractedPacket
+from sqlalchemy import delete, select
 
 logger = logging.getLogger("medrecon.worker")
 
@@ -86,7 +85,9 @@ async def execute_cv_stage(
         pages = list(
             (
                 await session.scalars(
-                    select(AuditPage).where(AuditPage.job_id == job_id).order_by(AuditPage.page_index)
+                    select(AuditPage)
+                    .where(AuditPage.job_id == job_id)
+                    .order_by(AuditPage.page_index)
                 )
             ).all()
         )
@@ -159,7 +160,9 @@ async def execute_cv_stage(
             total_pages=total_pages,
         )
 
-    PIPELINE_STAGE_LATENCY_SECONDS.labels(stage="cv_preprocess").observe(time.perf_counter() - started)
+    PIPELINE_STAGE_LATENCY_SECONDS.labels(stage="cv_preprocess").observe(
+        time.perf_counter() - started
+    )
     return prepared
 
 
@@ -177,7 +180,9 @@ async def execute_ai_stage(
             pages = list(
                 (
                     await session.scalars(
-                        select(AuditPage).where(AuditPage.job_id == job_id).order_by(AuditPage.page_index)
+                        select(AuditPage)
+                        .where(AuditPage.job_id == job_id)
+                        .order_by(AuditPage.page_index)
                     )
                 ).all()
             )
@@ -263,7 +268,9 @@ async def execute_reconcile_stage(
         pages = list(
             (
                 await session.scalars(
-                    select(AuditPage).where(AuditPage.job_id == job_id).order_by(AuditPage.page_index)
+                    select(AuditPage)
+                    .where(AuditPage.job_id == job_id)
+                    .order_by(AuditPage.page_index)
                 )
             ).all()
         )
@@ -299,7 +306,7 @@ async def execute_reconcile_stage(
     ]
 
     facility_ctx = FacilityContext.model_validate(job.facility_context or {})
-    ttl_rem = max(0, int((job.expires_at.replace(tzinfo=timezone.utc) - datetime.now(timezone.utc)).total_seconds()))
+    ttl_rem = max(0, int((job.expires_at.replace(tzinfo=UTC) - datetime.now(UTC)).total_seconds()))
 
     report = await asyncio.to_thread(
         reconcile_packet,

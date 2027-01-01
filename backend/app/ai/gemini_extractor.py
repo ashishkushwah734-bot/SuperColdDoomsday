@@ -1,12 +1,8 @@
 import asyncio
-from decimal import Decimal
-import random
+import secrets
 import time
+from decimal import Decimal
 from typing import Protocol
-
-from google import genai
-from google.genai import types
-from pydantic import BaseModel, ConfigDict, Field
 
 from backend.app.ai.prompts import (
     BILL_EXTRACTION_SYSTEM_PROMPT,
@@ -26,6 +22,9 @@ from backend.app.schemas.extraction import (
     PrintedTotals,
     TokenUsageTelemetry,
 )
+from google import genai
+from google.genai import types
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class CircuitBreakerOpenError(RuntimeError):
@@ -174,7 +173,7 @@ class GeminiExtractionClient:
                 last_exc = exc
                 await self._circuit.record_failure()
                 if attempt < 2:
-                    backoff = (0.6 * (2**attempt)) + random.uniform(0.05, 0.35)
+                    backoff = (0.6 * (2**attempt)) + secrets.SystemRandom().uniform(0.05, 0.35)
                     await asyncio.sleep(backoff)
 
         assert last_exc is not None
@@ -216,11 +215,17 @@ class GeminiExtractionClient:
         pages: list[tuple[int, DocRole, bytes]],
         classifications: list[PageClassification],
     ) -> ExtractedPacket:
-        bill_pages = [(idx, data) for idx, role, data in pages if role in {"itemized_bill", "pharmacy_receipt"}]
+        bill_pages = [
+            (idx, data)
+            for idx, role, data in pages
+            if role in {"itemized_bill", "pharmacy_receipt"}
+        ]
         discharge_pages = [(idx, data) for idx, role, data in pages if role == "discharge_summary"]
 
         chunk_size = self.settings.gemini_chunk_page_size
-        bill_chunks = [bill_pages[i : i + chunk_size] for i in range(0, len(bill_pages), chunk_size)]
+        bill_chunks = [
+            bill_pages[i : i + chunk_size] for i in range(0, len(bill_pages), chunk_size)
+        ]
 
         bill_tasks = [self._extract_bill_chunk(chunk) for chunk in bill_chunks]
         bill_results = await asyncio.gather(*bill_tasks) if bill_tasks else []
@@ -278,7 +283,9 @@ class ReplayExtractionProvider:
         pages: list[tuple[int, DocRole, bytes]],
         classifications: list[PageClassification],
     ) -> ExtractedPacket:
-        bill_pages = [idx for idx, role, _ in pages if role in {"itemized_bill", "pharmacy_receipt"}]
+        bill_pages = [
+            idx for idx, role, _ in pages if role in {"itemized_bill", "pharmacy_receipt"}
+        ]
         discharge_pages = [idx for idx, role, _ in pages if role == "discharge_summary"]
         first_bill = bill_pages[0] if bill_pages else 0
 
@@ -393,7 +400,9 @@ class ReplayExtractionProvider:
             line_items=line_items,
             printed_totals=printed_totals,
             clinical_timeline=timeline,
-            telemetry=TokenUsageTelemetry(input_tokens=3200, output_tokens=900, estimated_cost_usd="0.0032"),
+            telemetry=TokenUsageTelemetry(
+                input_tokens=3200, output_tokens=900, estimated_cost_usd="0.0032"
+            ),
         )
 
 

@@ -1,9 +1,8 @@
-from typing import Literal
 import uuid
-
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Literal
 
 from backend.app.schemas.extraction import BoundingBox2D, DocRole
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class StrictAuditModel(BaseModel):
