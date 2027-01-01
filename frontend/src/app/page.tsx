@@ -24,7 +24,10 @@ export default function HomePage() {
   const idempotencyKeyRef = useRef<string>("");
 
   const pagesRef = useRef<QueuedPage[]>([]);
-  pagesRef.current = pages;
+  useEffect(() => {
+    pagesRef.current = pages;
+  }, [pages]);
+
   useEffect(() => {
     return () => {
       for (const page of pagesRef.current) {

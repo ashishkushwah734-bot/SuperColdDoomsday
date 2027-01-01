@@ -19,22 +19,22 @@ function clampPct(val: number): number {
 export function BBoxViewer({ jobId, evidenceList, title }: BBoxViewerProps) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [zoomedCrop, setZoomedCrop] = useState(false);
-  const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const [loadingImg, setLoadingImg] = useState(false);
-  const [imgError, setImgError] = useState<string | null>(null);
+  const [fetchState, setFetchState] = useState<{
+    key: string;
+    url: string | null;
+    error: string | null;
+  }>({ key: "", url: null, error: null });
 
-  const active = evidenceList[activeIdx] ?? evidenceList[0];
+  const safeIdx = activeIdx < evidenceList.length ? activeIdx : 0;
+  const active = evidenceList[safeIdx] ?? evidenceList[0];
+  const requestKey = active
+    ? `${jobId}:${active.page_index}:${zoomedCrop ? `${active.bbox.ymin}-${active.bbox.xmin}-${active.bbox.ymax}-${active.bbox.xmax}` : "full"}`
+    : "";
 
   useEffect(() => {
-    setActiveIdx(0);
-  }, [evidenceList]);
-
-  useEffect(() => {
-    if (!active) return;
+    if (!active || !requestKey) return;
     const controller = new AbortController();
     let createdUrl: string | null = null;
-    setLoadingImg(true);
-    setImgError(null);
 
     fetchPageImageBlobUrl(
       jobId,
@@ -44,13 +44,15 @@ export function BBoxViewer({ jobId, evidenceList, title }: BBoxViewerProps) {
     )
       .then((url) => {
         createdUrl = url;
-        setImageUrl(url);
-        setLoadingImg(false);
+        setFetchState({ key: requestKey, url, error: null });
       })
       .catch(() => {
         if (!controller.signal.aborted) {
-          setImgError("Preview could not load right now. You can still cite the page and line number.");
-          setLoadingImg(false);
+          setFetchState({
+            key: requestKey,
+            url: null,
+            error: "Preview could not load right now. You can still cite the page and line number.",
+          });
         }
       });
 
@@ -58,7 +60,7 @@ export function BBoxViewer({ jobId, evidenceList, title }: BBoxViewerProps) {
       controller.abort();
       if (createdUrl) URL.revokeObjectURL(createdUrl);
     };
-  }, [jobId, active, zoomedCrop]);
+  }, [jobId, active, zoomedCrop, requestKey]);
 
   if (!active) {
     return (
@@ -67,6 +69,10 @@ export function BBoxViewer({ jobId, evidenceList, title }: BBoxViewerProps) {
       </div>
     );
   }
+
+  const loadingImg = fetchState.key !== requestKey;
+  const imgError = fetchState.key === requestKey ? fetchState.error : null;
+  const imageUrl = fetchState.key === requestKey ? fetchState.url : null;
 
   const top = clampPct(active.bbox.ymin / 10);
   const left = clampPct(active.bbox.xmin / 10);
@@ -116,10 +122,10 @@ export function BBoxViewer({ jobId, evidenceList, title }: BBoxViewerProps) {
               key={`${ev.doc_role}-${ev.page_index}-${idx}`}
               type="button"
               role="tab"
-              aria-selected={idx === activeIdx}
+              aria-selected={idx === safeIdx}
               onClick={() => setActiveIdx(idx)}
               className={`min-h-[40px] rounded-lg border px-3 text-xs font-medium transition ${
-                idx === activeIdx
+                idx === safeIdx
                   ? "border-brand bg-teal-50 text-teal-900"
                   : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
               }`}
