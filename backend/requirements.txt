@@ -1,39 +1,30 @@
-# FILE: backend/requirements.txt
-# MODULE / OWNER BRANCH: feat/tariff-db-and-api
-# STATUS: Blueprint Only (No executable code yet)
-#
-# PURPOSE:
-# Documents the planned Python 3.11+ package dependencies for FastAPI, OpenCV
-# pre-processing, Gemini 2.5 Flash extraction, RapidFuzz tariff matching, and pytest.
-# Comment lines only during Blueprint phase.
-#
-# ROLE & BEHAVIOR IN THE PROJECT:
-# - Responsibilities: Pin core API, CV, AI, fuzzy-matching, and test library dependencies.
-# - Inputs: Python pip / uv package installer during environment bootstrap.
-# - Outputs: Reproducible backend virtual environment matching backend/PACKAGE_PLAN.md.
-# - Collaborators (Upstream / Downstream): backend/PACKAGE_PLAN.md, scripts/bootstrap_dev.sh, .github/workflows/ci.yml
-# - Edge Cases & Failure Behavior: Use opencv-python-headless on Linux/CI containers to avoid libGL GUI crashes; pin Pydantic v2 for Gemini JSON Schema compatibility.
-#
-# PLANNED TEST COVERAGE (Must pass before any future push):
-# - Verify clean installation inside a fresh Python 3.11+ virtual environment.
-# - Verify FastAPI + Pydantic v2 + google-genai + rapidfuzz + opencv-python-headless import without dependency conflicts.
-# - Verify pytest executes offline unit suites without requiring external network keys.
-#
-# PLANNED CORE PACKAGES (Uncomment when transitioning out of Blueprint phase):
-# fastapi>=0.115.0,<1.0.0
-# uvicorn[standard]>=0.32.0,<1.0.0
-# python-multipart>=0.0.12
-# pydantic>=2.9.0,<3.0.0
-# pydantic-settings>=2.6.0,<3.0.0
-# google-genai>=1.0.0
-# opencv-python-headless>=4.10.0
-# pillow>=11.0.0
-# numpy>=2.0.0,<3.0.0
-# rapidfuzz>=3.10.0,<4.0.0
-# httpx>=0.27.0
-#
-# PLANNED DEV & TEST PACKAGES:
-# pytest>=8.3.0
-# pytest-asyncio>=0.24.0
-# ruff>=0.7.0
-# mypy>=1.13.0
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+gunicorn>=23.0.0
+python-multipart>=0.0.12
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.6.0,<3.0.0
+email-validator>=2.2.0
+sqlalchemy[asyncio]>=2.0.35
+asyncpg>=0.30.0
+aiosqlite>=0.20.0
+alembic>=1.14.0
+redis>=5.2.0,<6.0.0
+arq>=0.26.0
+aioboto3>=13.0.0
+pyjwt[crypto]>=2.9.0
+cryptography>=43.0.0
+argon2-cffi>=23.1.0
+opencv-python-headless>=4.10.0
+pillow>=11.0.0
+numpy>=2.0.0,<3.0.0
+google-genai>=1.0.0
+rapidfuzz>=3.10.0,<4.0.0
+httpx>=0.27.0
+prometheus-client>=0.21.0
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+bandit>=1.7.10
+pip-audit>=2.7.0
+locust>=2.32.0
+ruff>=0.7.0
