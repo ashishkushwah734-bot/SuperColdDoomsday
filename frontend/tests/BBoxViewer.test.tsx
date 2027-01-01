@@ -1,21 +1,47 @@
-/**
- * FILE: frontend/tests/BBoxViewer.test.tsx
- * MODULE / OWNER BRANCH: feat/frontend-ui
- * STATUS: Blueprint Only (No executable code yet)
- *
- * PURPOSE:
- * Unit and interaction test blueprint verifying normalized [0, 1000] 2D bounding-box
- * geometry projection, side-by-side page switching, and degenerate coordinate safety.
- *
- * ROLE & BEHAVIOR IN THE PROJECT:
- * - Responsibilities: Assert BBoxViewer.tsx accurately transforms Gemini [ymin, xmin, ymax, xmax] tuples into DOM overlay positions and responds to active finding selection.
- * - Inputs: Mock AuditFinding records with multi-page BBox references and placeholder image URLs.
- * - Outputs: Automated Vitest + Testing Library assertions verifying visual proof accuracy.
- * - Collaborators (Upstream / Downstream): frontend/src/components/BBoxViewer.tsx, frontend/src/types/audit.ts.
- * - Edge Cases & Failure Behavior: Verify inverted, out-of-range, or missing coordinates degrade safely without runtime exceptions.
- *
- * PLANNED TEST COVERAGE (Must pass before any future push):
- * - Verify exact percentage style calculation for [ymin, xmin, ymax, xmax] in [0, 1000].
- * - Verify clicking cross-document evidence switches view between bill page and discharge summary page.
- * - Verify fallback state displays cleanly when local page image URL is unavailable.
- */
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { BBoxViewer } from "@/components/BBoxViewer";
+import * as apiClient from "@/lib/apiClient";
+import type { EvidenceRef } from "@/types/audit";
+
+describe("BBoxViewer", () => {
+  it("projects normalized 0-1000 coordinates into percentage overlays and switches evidence tabs", async () => {
+    const fetchSpy = vi
+      .spyOn(apiClient, "fetchPageImageBlobUrl")
+      .mockResolvedValue("blob:mock-page");
+    const revokeSpy = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+
+    const evidence: EvidenceRef[] = [
+      {
+        doc_role: "itemized_bill",
+        page_index: 0,
+        line_index: 2,
+        bbox: { ymin: 250, xmin: 100, ymax: 350, xmax: 900 },
+        excerpt: "ICU Bed Charges (Post-Shift)",
+      },
+      {
+        doc_role: "discharge_summary",
+        page_index: 1,
+        line_index: null,
+        bbox: { ymin: 320, xmin: 65, ymax: 380, xmax: 925 },
+        excerpt: "Shifted to General Ward on Day 3.",
+      },
+    ];
+
+    render(<BBoxViewer jobId="job-123" evidenceList={evidence} />);
+
+    await waitFor(() => expect(screen.getByTestId("highlight-overlay")).toBeInTheDocument());
+    const overlay = screen.getByTestId("highlight-overlay");
+    expect(overlay.style.top).toBe("25%");
+    expect(overlay.style.left).toBe("10%");
+    expect(overlay.style.height).toBe("10%");
+    expect(overlay.style.width).toBe("80%");
+
+    fireEvent.click(screen.getByRole("tab", { name: /Discharge Summary/i }));
+    await waitFor(() => expect(fetchSpy).toHaveBeenCalledWith("job-123", 1, undefined, expect.any(AbortSignal)));
+
+    fetchSpy.mockRestore();
+    revokeSpy.mockRestore();
+  });
+});
