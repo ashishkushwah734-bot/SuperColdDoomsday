@@ -15,11 +15,12 @@ RUN python -m venv /opt/venv \
     && /opt/venv/bin/pip install --upgrade pip \
     && /opt/venv/bin/pip install -r /build/requirements.txt
 
-FROM python:3.12-slim-bookworm AS runtime
+FROM python:3.12-slim-bookworm AS base-runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PATH="/opt/venv/bin:$PATH"
+    PATH="/opt/venv/bin:$PATH" \
+    PYTHONPATH="/app"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libglib2.0-0 \
@@ -32,14 +33,17 @@ WORKDIR /app
 
 COPY --from=builder /opt/venv /opt/venv
 COPY backend/ /app/backend/
-
-ENV PYTHONPATH=/app
+COPY scripts/ /app/scripts/
 
 USER appuser
 
+FROM base-runtime AS worker
+CMD ["python", "-m", "backend.app.workers.run_cv_ai"]
+
+FROM base-runtime AS api
 EXPOSE 8000
 
-HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -fsS http://127.0.0.1:8000/health/live || exit 1
+HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:${PORT:-8000}/health/ready || exit 1
 
-CMD ["gunicorn", "backend.app.main:app", "-k", "uvicorn.workers.UvicornWorker", "-w", "4", "-b", "0.0.0.0:8000", "--graceful-timeout", "30", "--keep-alive", "15"]
+CMD ["sh", "-c", "exec gunicorn backend.app.main:app -k uvicorn.workers.UvicornWorker -w ${WEB_CONCURRENCY:-4} -b 0.0.0.0:${PORT:-8000} --graceful-timeout 30 --keep-alive 15"]

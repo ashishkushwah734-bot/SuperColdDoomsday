@@ -1,0 +1,9 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "backend/Dockerfile.worker"
+
+[deploy]
+startCommand = "python -m backend.app.workers.run_cv_ai"
+restartPolicyType = "ALWAYS"
+sleepApplication = false
+numReplicas = 2

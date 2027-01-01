@@ -1,0 +1,9 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "backend/Dockerfile.worker"
+
+[deploy]
+startCommand = "arq backend.app.workers.arq_app.ReconcileWorkerSettings"
+restartPolicyType = "ALWAYS"
+sleepApplication = false
+numReplicas = 1
