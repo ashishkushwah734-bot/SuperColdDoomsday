@@ -84,8 +84,12 @@ class SecurityManager:
         self._private_key, self._public_key = self._load_or_generate_ed25519_keys()
 
     def _load_or_generate_ed25519_keys(self) -> tuple[Ed25519PrivateKey, Ed25519PublicKey]:
-        priv_pem = self.settings.jwt_ed25519_private_key_pem.get_secret_value().strip()
-        pub_pem = self.settings.jwt_ed25519_public_key_pem.strip()
+        priv_pem = (
+            self.settings.jwt_ed25519_private_key_pem.get_secret_value()
+            .replace("\\n", "\n")
+            .strip()
+        )
+        pub_pem = self.settings.jwt_ed25519_public_key_pem.replace("\\n", "\n").strip()
         if priv_pem and pub_pem:
             priv = serialization.load_pem_private_key(priv_pem.encode("utf-8"), password=None)
             pub = serialization.load_pem_public_key(pub_pem.encode("utf-8"))

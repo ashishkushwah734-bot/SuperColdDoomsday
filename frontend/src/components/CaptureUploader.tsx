@@ -220,7 +220,7 @@ export function CaptureUploader({
             {pages.map((page, index) => (
               <li
                 key={page.id}
-                className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-2.5"
+                className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3"
               >
                 <div className="h-16 w-14 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white flex items-center justify-center">
                   {page.previewUrl ? (
@@ -235,9 +235,9 @@ export function CaptureUploader({
                   )}
                 </div>
 
-                <div className="min-w-0 flex-1">
+                <div className="min-w-[140px] flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate text-xs font-semibold text-slate-900">
+                    <span className="text-xs font-semibold text-slate-900">
                       Page {index + 1}
                     </span>
                     <span className="text-[11px] text-slate-500">
@@ -250,7 +250,7 @@ export function CaptureUploader({
                     onChange={(e) =>
                       onUpdateRole(page.id, e.target.value as Exclude<DocRole, "unreadable">)
                     }
-                    className="mt-1.5 min-h-[36px] w-full rounded-md border border-slate-300 bg-white px-2 text-xs text-slate-800"
+                    className="mt-1.5 min-h-[38px] w-full rounded-md border border-slate-300 bg-white px-2 text-xs text-slate-800"
                   >
                     {ROLE_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -260,8 +260,7 @@ export function CaptureUploader({
                   </select>
                 </div>
 
-                <div className="flex flex-col gap-1">
-                  <div className="flex gap-1">
+                <div className="flex w-full justify-end gap-1 sm:w-auto">
                     <button
                       type="button"
                       disabled={index === 0}
@@ -288,7 +287,6 @@ export function CaptureUploader({
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
-                  </div>
                 </div>
               </li>
             ))}

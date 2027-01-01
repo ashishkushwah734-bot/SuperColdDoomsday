@@ -13,6 +13,48 @@ def test_production_config_fails_fast_without_secrets():
         Settings(app_env="production")
 
 
+def test_production_config_rejects_localhost_and_normalizes_postgres_dsn():
+    from scripts.generate_prod_secrets import generate_secrets_dict
+
+    gen = generate_secrets_dict()
+    with pytest.raises(ValueError, match="loopback"):
+        Settings(
+            app_env="production",
+            database_url="postgresql://user:pw@db.example.internal:5432/medrecon",
+            redis_url="rediss://default:pw@redis.example.com:6379",
+            storage_backend="s3",
+            s3_endpoint_url="https://bucket.example.com",
+            s3_access_key="ak",
+            s3_secret_key="sk",
+            cors_allowed_origins="http://localhost:3000",
+            extraction_provider="gemini",
+            gemini_api_key="gem-key",
+            aes_master_key_b64=gen["AES_MASTER_KEY_B64"],
+            jwt_ed25519_private_key_pem=gen["JWT_ED25519_PRIVATE_KEY_PEM"],
+            jwt_ed25519_public_key_pem=gen["JWT_ED25519_PUBLIC_KEY_PEM"],
+        )
+
+    valid = Settings(
+        app_env="production",
+        database_url="postgresql://user:pw@postgres.railway.internal:5432/railway",
+        redis_url="redis://default:pw@redis.railway.internal:6379",
+        storage_backend="s3",
+        s3_endpoint_url="https://storage.railway.app",
+        s3_access_key="ak",
+        s3_secret_key="sk",
+        cors_allowed_origins="https://medrecon.vercel.app",
+        extraction_provider="gemini",
+        gemini_api_key="gem-key",
+        aes_master_key_b64=gen["AES_MASTER_KEY_B64"],
+        jwt_ed25519_private_key_pem=gen["JWT_ED25519_PRIVATE_KEY_PEM"],
+        jwt_ed25519_public_key_pem=gen["JWT_ED25519_PUBLIC_KEY_PEM"],
+    )
+    assert valid.database_url.startswith("postgresql+asyncpg://")
+    mgr = SecurityManager(valid)
+    tok, _ = mgr.create_access_token(uuid.uuid4(), "prod@medrecon.in", "user")
+    assert mgr.decode_access_token(tok).email == "prod@medrecon.in"
+
+
 def test_argon2id_and_ed25519_sub_millisecond_verification():
     security = SecurityManager(Settings(app_env="test"))
     hashed = security.hash_password("CorrectHorseBatteryStaple99!")

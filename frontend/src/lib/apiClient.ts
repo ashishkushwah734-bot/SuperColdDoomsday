@@ -189,6 +189,23 @@ export async function fetchPageImageBlobUrl(
   crop?: { ymin: number; xmin: number; ymax: number; xmax: number },
   signal?: AbortSignal
 ): Promise<string> {
+  if (crop) {
+    try {
+      const presignedResp = await authorizedFetch(
+        `/audits/${encodeURIComponent(jobId)}/pages/${pageIndex}/proof-url?crop=${crop.ymin},${crop.xmin},${crop.ymax},${crop.xmax}`,
+        { method: "GET", signal }
+      );
+      if (presignedResp.ok) {
+        const data = (await presignedResp.json()) as { url?: string | null };
+        if (data.url) {
+          return data.url;
+        }
+      }
+    } catch {
+      // Fall back cleanly to authenticated backend image streaming.
+    }
+  }
+
   const query = crop
     ? `?crop=${crop.ymin},${crop.xmin},${crop.ymax},${crop.xmax}`
     : "";

@@ -43,7 +43,9 @@ export function BBoxViewer({ jobId, evidenceList, title }: BBoxViewerProps) {
       controller.signal
     )
       .then((url) => {
-        createdUrl = url;
+        if (url.startsWith("blob:")) {
+          createdUrl = url;
+        }
         setFetchState({ key: requestKey, url, error: null });
       })
       .catch(() => {

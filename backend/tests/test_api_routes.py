@@ -106,6 +106,13 @@ def test_full_audit_lifecycle_idempotency_sse_ownership_and_purge(test_app):
         assert crop.status_code == 200
         assert crop.headers["content-type"] == "image/jpeg"
 
+        proof_url = client.get(
+            f"/api/v1/audits/{job_id}/pages/0/proof-url?crop=190,60,230,930",
+            headers={"Authorization": f"Bearer {user_a}"},
+        )
+        assert proof_url.status_code == 200
+        assert proof_url.json() == {"url": None, "expires_in": 0}
+
         metrics = client.get("/metrics")
         assert metrics.status_code == 200
         assert "medrecon_http_requests_total" in metrics.text

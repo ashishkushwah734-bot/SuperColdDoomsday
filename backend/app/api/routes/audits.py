@@ -370,6 +370,62 @@ async def get_page_image(
     return Response(content=img_bytes, media_type="image/jpeg")
 
 
+@router.get("/{job_id}/pages/{page_index}/proof-url")
+async def get_proof_presigned_url(
+    job_id: uuid.UUID,
+    page_index: int,
+    request: Request,
+    crop: str = Query(..., description="ymin,xmin,ymax,xmax in [0,1000]"),
+    principal: AuthenticatedPrincipal = Depends(require_roles("user", "auditor", "admin")),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, str | int | None]:
+    await _load_owned_job(db, job_id, principal)
+    page = await db.scalar(
+        select(AuditPage).where(AuditPage.job_id == job_id, AuditPage.page_index == page_index)
+    )
+    if page is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Page not found")
+
+    try:
+        parts = [int(v.strip()) for v in crop.split(",")]
+        if len(parts) != 4:
+            raise ValueError("Expected 4 coordinates")
+        bbox = BoundingBox2D(ymin=parts[0], xmin=parts[1], ymax=parts[2], xmax=parts[3])
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid crop coordinates",
+        ) from exc
+
+    settings = request.app.state.settings
+    if settings.storage_backend != "s3":
+        return {"url": None, "expires_in": 0}
+
+    storage = request.app.state.storage
+    key = page.cleaned_object_key or page.raw_object_key
+    if key.endswith(".pdf"):
+        return {"url": None, "expires_in": 0}
+
+    proof_key = (
+        f"jobs/{job_id}/proofs/p{page_index}_{bbox.ymin}_{bbox.xmin}_{bbox.ymax}_{bbox.xmax}.jpg"
+    )
+    existing_url = await storage.generate_presigned_get_url(
+        proof_key, expires_seconds=settings.presigned_url_ttl_seconds
+    )
+    raw_img = await storage.get_decrypted(key, aad=str(job_id))
+    if raw_img is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Image unavailable")
+    cropped = await asyncio.to_thread(crop_bbox_region, raw_img, bbox)
+    await storage.put_proof_crop(proof_key, cropped)
+    presigned = await storage.generate_presigned_get_url(
+        proof_key, expires_seconds=settings.presigned_url_ttl_seconds
+    )
+    return {
+        "url": presigned or existing_url,
+        "expires_in": settings.presigned_url_ttl_seconds,
+    }
+
+
 @router.delete("/{job_id}", status_code=status.HTTP_200_OK)
 async def purge_audit_job(
     job_id: uuid.UUID,

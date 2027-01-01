@@ -27,6 +27,14 @@ from sqlalchemy import select
 logger = logging.getLogger("medrecon.arq")
 
 
+def _redis_settings() -> RedisSettings:
+    dsn = get_settings().redis_url or "redis://localhost:6379/0"
+    cfg = RedisSettings.from_dsn(dsn)
+    cfg.conn_timeout = 10
+    cfg.conn_retries = 5
+    return cfg
+
+
 async def startup(ctx: dict) -> None:
     settings = get_settings()
     db_manager = DatabaseManager(settings)
@@ -35,8 +43,14 @@ async def startup(ctx: dict) -> None:
         if settings.storage_backend == "s3"
         else LocalMemoryObjectStore(settings)
     )
-    redis_client = aioredis.from_url(settings.redis_url, decode_responses=False)
-    arq_pool = await create_pool(RedisSettings.from_dsn(settings.redis_url))
+    redis_client = aioredis.from_url(
+        settings.redis_url,
+        decode_responses=False,
+        socket_keepalive=True,
+        health_check_interval=30,
+        retry_on_timeout=True,
+    )
+    arq_pool = await create_pool(_redis_settings())
     async with db_manager.session_factory() as session:
         tariff_index = await TariffIndex.load_from_db(session)
     ctx["settings"] = settings
@@ -136,10 +150,6 @@ async def purge_expired_artifacts_cron(ctx: dict) -> int:
             purged += 1
         await session.commit()
     return purged
-
-
-def _redis_settings() -> RedisSettings:
-    return RedisSettings.from_dsn(get_settings().redis_url)
 
 
 class CVWorkerSettings:

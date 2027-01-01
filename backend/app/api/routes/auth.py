@@ -38,14 +38,19 @@ def _set_refresh_cookie(
     raw_token: str,
     security: SecurityManager,
 ) -> None:
-    is_https = request.url.scheme == "https" or security.settings.app_env == "production"
+    samesite = security.settings.cookie_samesite
+    is_https = (
+        request.url.scheme == "https"
+        or security.settings.app_env == "production"
+        or samesite == "none"
+    )
     response.set_cookie(
         key=REFRESH_COOKIE_NAME,
         value=raw_token,
         max_age=security.settings.jwt_refresh_ttl_seconds,
         httponly=True,
         secure=is_https,
-        samesite="strict",
+        samesite=samesite,
         path="/api/v1/auth",
     )
 

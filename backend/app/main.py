@@ -38,6 +38,13 @@ from fastapi.responses import JSONResponse
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
 
+def _build_arq_redis_settings(redis_url: str) -> RedisSettings:
+    cfg = RedisSettings.from_dsn(redis_url)
+    cfg.conn_timeout = 10
+    cfg.conn_retries = 5
+    return cfg
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     cfg = settings or get_settings()
 
@@ -55,13 +62,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         storage = (
             S3EncryptedStorage(cfg) if cfg.storage_backend == "s3" else LocalMemoryObjectStore(cfg)
         )
-        await storage.ensure_bucket()
+        if cfg.app_env != "production":
+            await storage.ensure_bucket()
 
         redis_client = None
         arq_pool = None
         if cfg.queue_backend == "arq":
-            redis_client = aioredis.from_url(cfg.redis_url, decode_responses=False)
-            arq_pool = await create_pool(RedisSettings.from_dsn(cfg.redis_url))
+            redis_client = aioredis.from_url(
+                cfg.redis_url,
+                decode_responses=False,
+                socket_keepalive=True,
+                health_check_interval=30,
+                retry_on_timeout=True,
+            )
+            arq_pool = await create_pool(_build_arq_redis_settings(cfg.redis_url))
             revocation_store = RedisRevocationStore(redis_client)
             rate_limiter = RedisLuaRateLimiter(redis_client)
         else:
@@ -82,6 +96,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
         app.state.settings = cfg
         app.state.db = db_manager
+        app.state.redis = redis_client
         app.state.tariff_index = tariff_index
         app.state.storage = storage
         app.state.security = security
@@ -94,11 +109,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         await broker.close()
         await db_manager.dispose()
 
+    is_prod = cfg.app_env == "production"
     app = FastAPI(
         title=cfg.app_name,
         version="1.0.0",
-        docs_url="/api/docs" if cfg.app_env != "production" else None,
+        docs_url=None if is_prod else "/api/docs",
         redoc_url=None,
+        openapi_url=None if is_prod else "/openapi.json",
         lifespan=lifespan,
     )
 

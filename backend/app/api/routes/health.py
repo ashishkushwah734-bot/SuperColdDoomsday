@@ -13,7 +13,10 @@ async def liveness() -> dict[str, str]:
 @router.get("/health/ready")
 async def readiness(request: Request):
     db_ok = False
+    redis_ok = True
+    storage_ok = True
     tariff_loaded = False
+
     try:
         async with request.app.state.db.session_factory() as session:
             await session.execute(text("SELECT 1"))
@@ -21,20 +24,40 @@ async def readiness(request: Request):
     except Exception:
         db_ok = False
 
+    settings = getattr(request.app.state, "settings", None)
+    redis_client = getattr(request.app.state, "redis", None)
+    if settings and settings.queue_backend == "arq":
+        try:
+            redis_ok = bool(redis_client is not None and await redis_client.ping())
+        except Exception:
+            redis_ok = False
+
+    storage = getattr(request.app.state, "storage", None)
+    if settings and settings.storage_backend == "s3" and storage is not None:
+        storage_ok = await storage.verify_connectivity()
+
     tariff_index = getattr(request.app.state, "tariff_index", None)
     if tariff_index is not None and len(tariff_index.nppa_records) > 0:
         tariff_loaded = True
 
-    if db_ok and tariff_loaded:
+    if db_ok and redis_ok and storage_ok and tariff_loaded:
         return {
             "status": "ready",
             "db": "ok",
+            "redis": "ok" if settings and settings.queue_backend == "arq" else "memory",
+            "storage": "ok" if settings and settings.storage_backend == "s3" else "local_memory",
             "nppa_items": len(tariff_index.nppa_records),
             "cghs_items": len(tariff_index.cghs_records),
         }
     return JSONResponse(
         status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-        content={"status": "degraded", "db": db_ok, "tariff_loaded": tariff_loaded},
+        content={
+            "status": "degraded",
+            "db": db_ok,
+            "redis": redis_ok,
+            "storage": storage_ok,
+            "tariff_loaded": tariff_loaded,
+        },
     )
 
 

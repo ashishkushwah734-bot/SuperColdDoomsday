@@ -5,13 +5,20 @@ from typing import Protocol
 import aioboto3
 from backend.app.core.config import Settings, get_settings
 from backend.app.core.crypto import AES256GCMCipher
+from botocore.config import Config as BotoConfig
 from botocore.exceptions import ClientError
 
 
 class ObjectStorageBackend(Protocol):
     async def ensure_bucket(self) -> None: ...
+    async def verify_connectivity(self) -> bool: ...
     async def put_encrypted(self, object_key: str, plaintext: bytes, aad: str) -> None: ...
     async def get_decrypted(self, object_key: str, aad: str) -> bytes | None: ...
+    async def put_proof_crop(self, object_key: str, jpeg_bytes: bytes) -> None: ...
+    async def generate_presigned_get_url(
+        self, object_key: str, expires_seconds: int = 120
+    ) -> str | None: ...
+    async def ensure_24h_lifecycle_rule(self) -> bool: ...
     async def delete_object(self, object_key: str) -> None: ...
     async def delete_prefix(self, prefix: str) -> int: ...
 
@@ -27,9 +34,18 @@ class S3EncryptedStorage:
             aws_secret_access_key=self.settings.s3_secret_key.get_secret_value(),
             region_name=self.settings.s3_region,
         )
+        self._boto_config = BotoConfig(
+            signature_version="s3v4",
+            retries={"max_attempts": 3, "mode": "standard"},
+            connect_timeout=5,
+            read_timeout=15,
+        )
 
     def _client_kwargs(self) -> dict[str, object]:
-        kwargs: dict[str, object] = {"region_name": self.settings.s3_region}
+        kwargs: dict[str, object] = {
+            "region_name": self.settings.s3_region,
+            "config": self._boto_config,
+        }
         if self.settings.s3_endpoint_url:
             kwargs["endpoint_url"] = self.settings.s3_endpoint_url
         return kwargs
@@ -40,6 +56,14 @@ class S3EncryptedStorage:
                 await s3.head_bucket(Bucket=self.settings.s3_bucket)
             except ClientError:
                 await s3.create_bucket(Bucket=self.settings.s3_bucket)
+
+    async def verify_connectivity(self) -> bool:
+        try:
+            async with self._session.client("s3", **self._client_kwargs()) as s3:
+                await s3.head_bucket(Bucket=self.settings.s3_bucket)
+            return True
+        except Exception:
+            return False
 
     async def put_encrypted(self, object_key: str, plaintext: bytes, aad: str) -> None:
         encrypted = self.cipher.encrypt(plaintext, aad.encode("utf-8"))
@@ -63,6 +87,53 @@ class S3EncryptedStorage:
             except ClientError:
                 return None
         return self.cipher.decrypt(encrypted, aad.encode("utf-8"))
+
+    async def put_proof_crop(self, object_key: str, jpeg_bytes: bytes) -> None:
+        expires_at = (
+            datetime.now(UTC) + timedelta(hours=self.settings.artifact_ttl_hours)
+        ).isoformat()
+        async with self._session.client("s3", **self._client_kwargs()) as s3:
+            await s3.put_object(
+                Bucket=self.settings.s3_bucket,
+                Key=object_key,
+                Body=jpeg_bytes,
+                ContentType="image/jpeg",
+                CacheControl="private, max-age=120",
+                Metadata={"ttl-expires-at": expires_at},
+            )
+
+    async def generate_presigned_get_url(
+        self, object_key: str, expires_seconds: int = 120
+    ) -> str | None:
+        async with self._session.client("s3", **self._client_kwargs()) as s3:
+            url = await s3.generate_presigned_url(
+                "get_object",
+                Params={"Bucket": self.settings.s3_bucket, "Key": object_key},
+                ExpiresIn=expires_seconds,
+            )
+            return str(url)
+
+    async def ensure_24h_lifecycle_rule(self) -> bool:
+        ttl_days = max(1, (self.settings.artifact_ttl_hours + 23) // 24)
+        rule_config = {
+            "Rules": [
+                {
+                    "ID": "medrecon-auto-purge-24h",
+                    "Filter": {"Prefix": "jobs/"},
+                    "Status": "Enabled",
+                    "Expiration": {"Days": ttl_days},
+                }
+            ]
+        }
+        async with self._session.client("s3", **self._client_kwargs()) as s3:
+            try:
+                await s3.put_bucket_lifecycle_configuration(
+                    Bucket=self.settings.s3_bucket,
+                    LifecycleConfiguration=rule_config,
+                )
+                return True
+            except ClientError:
+                return False
 
     async def delete_object(self, object_key: str) -> None:
         async with self._session.client("s3", **self._client_kwargs()) as s3:
@@ -96,6 +167,9 @@ class LocalMemoryObjectStore:
     async def ensure_bucket(self) -> None:
         return None
 
+    async def verify_connectivity(self) -> bool:
+        return True
+
     async def put_encrypted(self, object_key: str, plaintext: bytes, aad: str) -> None:
         encrypted = self.cipher.encrypt(plaintext, aad.encode("utf-8"))
         expires_at = datetime.now(UTC) + timedelta(hours=self.settings.artifact_ttl_hours)
@@ -112,6 +186,18 @@ class LocalMemoryObjectStore:
                 self._objects.pop(object_key, None)
                 return None
         return self.cipher.decrypt(encrypted, aad.encode("utf-8"))
+
+    async def put_proof_crop(self, object_key: str, jpeg_bytes: bytes) -> None:
+        await self.put_encrypted(object_key, jpeg_bytes, aad="proof")
+
+    async def generate_presigned_get_url(
+        self, object_key: str, expires_seconds: int = 120
+    ) -> str | None:
+        _ = (object_key, expires_seconds)
+        return None
+
+    async def ensure_24h_lifecycle_rule(self) -> bool:
+        return True
 
     async def delete_object(self, object_key: str) -> None:
         async with self._lock:

@@ -1,4 +1,5 @@
 from collections.abc import AsyncIterator
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from backend.app.core.config import Settings, get_settings
 from backend.app.db.models import Base
@@ -9,6 +10,24 @@ from sqlalchemy.ext.asyncio import (
     async_sessionmaker,
     create_async_engine,
 )
+
+
+def _prepare_asyncpg_dsn(raw_url: str, use_pgbouncer: bool) -> tuple[str, dict[str, object]]:
+    parsed = urlparse(raw_url)
+    query_pairs = dict(parse_qsl(parsed.query, keep_blank_values=True))
+    connect_args: dict[str, object] = {}
+
+    sslmode = query_pairs.pop("sslmode", "").lower()
+    if sslmode in {"require", "verify-ca", "verify-full"}:
+        connect_args["ssl"] = "require"
+
+    if use_pgbouncer or parsed.port == 6543:
+        # Disable asyncpg prepared statement caching when routed through PgBouncer transaction pools.
+        connect_args["statement_cache_size"] = 0
+
+    clean_query = urlencode(query_pairs)
+    clean_url = urlunparse(parsed._replace(query=clean_query))
+    return clean_url, connect_args
 
 
 def build_async_engine(settings: Settings | None = None) -> AsyncEngine:
@@ -29,13 +48,17 @@ def build_async_engine(settings: Settings | None = None) -> AsyncEngine:
             cursor.close()
 
         return engine
+
+    dsn, connect_args = _prepare_asyncpg_dsn(cfg.database_url, cfg.use_pgbouncer)
     return create_async_engine(
-        cfg.database_url,
+        dsn,
         echo=False,
         pool_size=cfg.db_pool_size,
         max_overflow=cfg.db_max_overflow,
+        pool_timeout=cfg.db_pool_timeout,
         pool_pre_ping=True,
         pool_recycle=1800,
+        connect_args=connect_args,
     )
 
 
