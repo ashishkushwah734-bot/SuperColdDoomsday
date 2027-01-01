@@ -143,7 +143,7 @@ class GeminiExtractionClient:
         config = types.GenerateContentConfig(
             system_instruction=system_instruction,
             response_mime_type="application/json",
-            response_schema=schema_cls,
+            response_json_schema=schema_cls.model_json_schema(),
             temperature=0.0,
         )
 

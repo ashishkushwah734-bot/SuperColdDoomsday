@@ -53,7 +53,7 @@ class Settings(BaseSettings):
 
     extraction_provider: Literal["gemini", "replay"] = "gemini"
     gemini_api_key: SecretStr = SecretStr("")
-    gemini_model_name: str = "gemini-2.5-flash"
+    gemini_model_name: str = "gemini-3.5-flash"
     gemini_max_concurrent_chunks: int = Field(default=4, ge=1, le=16)
     gemini_chunk_page_size: int = Field(default=2, ge=1, le=5)
     gemini_request_timeout_seconds: float = Field(default=35.0, gt=1.0, le=120.0)
