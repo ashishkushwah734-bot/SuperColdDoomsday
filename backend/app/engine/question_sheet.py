@@ -1,21 +1,101 @@
-"""
-FILE: backend/app/engine/question_sheet.py
-MODULE / OWNER BRANCH: feat/reconciliation-engine
-STATUS: Blueprint Only (No executable code yet)
+from datetime import datetime, timezone
+from decimal import Decimal, ROUND_HALF_UP
+import re
+import uuid
 
-PURPOSE:
-Transforms verified reconciliation findings into a calm, polite, low-liability Billing
-Desk Question Sheet (top 3-5 highest-confidence items) free of accusatory language.
+from backend.app.schemas.audit import (
+    AuditFinding,
+    QuestionSheetItem,
+    QuestionSheetResponse,
+)
 
-ROLE & BEHAVIOR IN THE PROJECT:
-- Responsibilities: Rank confidence-gated findings by financial impact and evidence strength, cap primary counter sheet to top 3-5 actionable questions (while keeping full detail accessible), format respectful billing-desk phrasing citing exact page/line references, and run a strict banned-word sanitizer blocking fraud/scam/illegal/overcharged terms.
-- Inputs: Filtered, deduplicated AuditFinding list and AuditMetadata (facility context, total parsed bill amount).
-- Outputs: QuestionSheetResponse containing ranked PoliteQuestion items, evidence BBox references, total INR under clarification, and mandatory low-liability disclaimer footer.
-- Collaborators (Upstream / Downstream): backend/app/engine/reconciler.py, backend/app/schemas/audit.py, frontend/src/components/QuestionSheetExport.tsx, AGENT_WORKFLOW_RULES.md.
-- Edge Cases & Failure Behavior: Raise or auto-rewrite any template string if the banned-word filter detects forbidden legal/medical accusations; return a positive reassuring summary when 0 findings pass the confidence gate.
+_FORBIDDEN_WORDS_RE = re.compile(
+    r"\b(?:fraud|fraudulent|scam|scammed|illegal|illegally|overcharge|overcharged|overcharging|malpractice|cheating|cheat|loot|extortion)\b",
+    re.IGNORECASE,
+)
 
-PLANNED TEST COVERAGE (Must pass before any future push):
-- Verify banned-word sanitizer rejects or blocks terms like "fraud", "scam", "illegal", and "overcharged".
-- Verify NPPA ceiling questions explicitly ask for batch/MRP breakup and GST clarification rather than alleging illegality.
-- Verify clean bills with zero gated findings emit a reassuring zero-discrepancy QuestionSheetResponse.
-"""
+_CATEGORY_WEIGHT: dict[str, int] = {
+    "arithmetic_mismatch": 100,
+    "total_mismatch": 95,
+    "temporal_ward_mismatch": 90,
+    "temporal_device_mismatch": 88,
+    "exact_duplicate": 85,
+    "nppa_statutory_check": 80,
+    "lab_unbundling": 72,
+    "cghs_advisory_reference": 40,
+}
+
+_TWO_DP = Decimal("0.01")
+
+
+def sanitize_low_liability_text(text: str) -> str:
+    if not _FORBIDDEN_WORDS_RE.search(text):
+        return text
+    cleaned = _FORBIDDEN_WORDS_RE.sub("billing discrepancy", text)
+    return cleaned
+
+
+def build_question_sheet(
+    job_id: uuid.UUID,
+    bill_total_inr: Decimal,
+    findings: list[AuditFinding],
+    max_questions: int = 5,
+) -> QuestionSheetResponse:
+    flagged_total = sum((Decimal(f.impact_inr) for f in findings), Decimal("0.00")).quantize(
+        _TWO_DP, rounding=ROUND_HALF_UP
+    )
+
+    if not findings:
+        return QuestionSheetResponse(
+            job_id=job_id,
+            generated_at=datetime.now(timezone.utc).isoformat(),
+            bill_total_inr=str(bill_total_inr.quantize(_TWO_DP, rounding=ROUND_HALF_UP)),
+            flagged_total_inr="0.00",
+            top_questions=[],
+            clean_bill_summary=(
+                "All checked quantities, rates, subtotals, dates, and statutory reference items "
+                "look consistent. Keep a copy of your itemized receipt and discharge summary for your records."
+            ),
+        )
+
+    ranked = sorted(
+        findings,
+        key=lambda f: (
+            _CATEGORY_WEIGHT.get(f.category, 50),
+            Decimal(f.impact_inr),
+            f.confidence,
+        ),
+        reverse=True,
+    )
+
+    top_items: list[QuestionSheetItem] = []
+    for idx, finding in enumerate(ranked[:max_questions], start=1):
+        if finding.evidence:
+            ev = finding.evidence[0]
+            line_part = f", Line {ev.line_index}" if ev.line_index is not None else ""
+            doc_label = "Discharge Summary" if ev.doc_role == "discharge_summary" else "Bill"
+            citation = f"{doc_label} Page {ev.page_index + 1}{line_part}"
+        else:
+            citation = "Bill Summary"
+
+        top_items.append(
+            QuestionSheetItem(
+                rank=idx,
+                finding_id=finding.id,
+                heading=sanitize_low_liability_text(finding.title),
+                question_text=sanitize_low_liability_text(finding.polite_question),
+                citation_label=citation,
+                amount_in_question_inr=finding.impact_inr,
+                is_statutory_nppa=finding.is_statutory_nppa,
+                is_advisory_cghs=finding.is_advisory_cghs,
+            )
+        )
+
+    return QuestionSheetResponse(
+        job_id=job_id,
+        generated_at=datetime.now(timezone.utc).isoformat(),
+        bill_total_inr=str(bill_total_inr.quantize(_TWO_DP, rounding=ROUND_HALF_UP)),
+        flagged_total_inr=str(flagged_total),
+        top_questions=top_items,
+        clean_bill_summary=None,
+    )
