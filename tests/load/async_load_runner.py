@@ -23,7 +23,9 @@ def _make_sample_jpeg() -> bytes:
 def _percentile(sorted_vals: list[float], pct: float) -> float:
     if not sorted_vals:
         return 0.0
-    idx = min(len(sorted_vals) - 1, max(0, math.ceil((pct / 100.0) * len(sorted_vals)) - 1))
+    idx = min(
+        len(sorted_vals) - 1, max(0, math.ceil((pct / 100.0) * len(sorted_vals)) - 1)
+    )
     return round(sorted_vals[idx], 2)
 
 
@@ -80,7 +82,9 @@ async def _virtual_user(
         job_id = up.json()["job_id"]
         for _ in range(30):
             ts = time.perf_counter()
-            st = await client.get(f"/api/v1/audits/{job_id}/status", headers=auth_headers)
+            st = await client.get(
+                f"/api/v1/audits/{job_id}/status", headers=auth_headers
+            )
             latencies["GET /audits/status"].append((time.perf_counter() - ts) * 1000.0)
             statuses[f"GET /audits/status:{st.status_code}"] += 1
             if st.status_code == 200 and st.json().get("status") == "completed":
@@ -129,7 +133,9 @@ async def run_load(base_url: str, users: int, duration_seconds: float) -> dict:
     ) as client:
         tasks = [
             asyncio.create_task(
-                _virtual_user(client, sample_jpeg, stop_at, latencies, statuses, errors, completed)
+                _virtual_user(
+                    client, sample_jpeg, stop_at, latencies, statuses, errors, completed
+                )
             )
             for _ in range(users)
         ]
