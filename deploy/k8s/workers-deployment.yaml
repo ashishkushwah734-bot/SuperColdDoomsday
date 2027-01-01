@@ -1,0 +1,110 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medrecon-worker-cv
+  namespace: medrecon
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: medrecon-worker-cv
+  template:
+    metadata:
+      labels:
+        app: medrecon-worker-cv
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: worker-cv
+          image: ghcr.io/ashishkushwah734-bot/medrecon-backend:latest
+          command: ["arq", "backend.app.workers.arq_app.CVWorkerSettings"]
+          envFrom:
+            - secretRef:
+                name: medrecon-secrets
+          resources:
+            requests:
+              cpu: "1000m"
+              memory: "1Gi"
+            limits:
+              cpu: "4000m"
+              memory: "3Gi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medrecon-worker-ai
+  namespace: medrecon
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: medrecon-worker-ai
+  template:
+    metadata:
+      labels:
+        app: medrecon-worker-ai
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: worker-ai
+          image: ghcr.io/ashishkushwah734-bot/medrecon-backend:latest
+          command: ["arq", "backend.app.workers.arq_app.AIWorkerSettings"]
+          envFrom:
+            - secretRef:
+                name: medrecon-secrets
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medrecon-worker-reconcile
+  namespace: medrecon
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: medrecon-worker-reconcile
+  template:
+    metadata:
+      labels:
+        app: medrecon-worker-reconcile
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: worker-reconcile
+          image: ghcr.io/ashishkushwah734-bot/medrecon-backend:latest
+          command: ["arq", "backend.app.workers.arq_app.ReconcileWorkerSettings"]
+          envFrom:
+            - secretRef:
+                name: medrecon-secrets
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
