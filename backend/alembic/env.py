@@ -4,10 +4,11 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
-from sqlalchemy.ext.asyncio import async_engine_from_config
+from sqlalchemy.ext.asyncio import create_async_engine
 
 from backend.app.core.config import get_settings
 from backend.app.db.models import Base
+from backend.app.db.session import _prepare_asyncpg_dsn
 
 config = context.config
 if config.config_file_name is not None:
@@ -38,13 +39,17 @@ def do_run_migrations(connection: Connection) -> None:
 
 
 async def run_async_migrations() -> None:
-    section = config.get_section(config.config_ini_section, {})
-    section["sqlalchemy.url"] = get_database_url()
-    connectable = async_engine_from_config(
-        section,
-        prefix="sqlalchemy.",
-        poolclass=pool.NullPool,
-    )
+    cfg = get_settings()
+    raw_url = cfg.database_url
+    if raw_url.startswith("sqlite"):
+        connectable = create_async_engine(raw_url, poolclass=pool.NullPool)
+    else:
+        dsn, connect_args = _prepare_asyncpg_dsn(raw_url, cfg.use_pgbouncer)
+        connectable = create_async_engine(
+            dsn,
+            poolclass=pool.NullPool,
+            connect_args=connect_args,
+        )
     async with connectable.connect() as connection:
         await connection.run_sync(do_run_migrations)
     await connectable.dispose()

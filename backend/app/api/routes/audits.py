@@ -277,22 +277,53 @@ async def stream_audit_events(
 
     async def event_generator():
         ACTIVE_SSE_STREAMS.inc()
+        last_payload = initial_snapshot
+        sub_iter = broker.subscribe_events(str(job_id)).__aiter__()
         try:
             yield f"data: {initial_snapshot}\n\n"
             if already_done:
                 return
-            async for raw_msg in broker.subscribe_events(str(job_id)):
+            while True:
                 if await request.is_disconnected():
                     break
-                yield f"data: {raw_msg}\n\n"
                 try:
-                    parsed = json.loads(raw_msg)
-                    if parsed.get("status") in {"completed", "failed"}:
+                    raw_msg = await asyncio.wait_for(sub_iter.__anext__(), timeout=3.0)
+                    last_payload = raw_msg
+                    yield f"data: {raw_msg}\n\n"
+                    try:
+                        parsed = json.loads(raw_msg)
+                        if parsed.get("status") in {"completed", "failed", "purged"}:
+                            break
+                    except json.JSONDecodeError:
+                        continue
+                except TimeoutError:
+                    yield ": keepalive\n\n"
+                    async with request.app.state.db.session_factory() as poll_db:
+                        cur = await poll_db.scalar(select(AuditJob).where(AuditJob.id == job_id))
+                    if cur is None:
                         break
-                except json.JSONDecodeError:
-                    continue
+                    snap = json.dumps(
+                        {
+                            "job_id": str(cur.id),
+                            "status": cur.status,
+                            "stage_label": cur.stage_label,
+                            "progress_pct": cur.progress_pct,
+                            "processed_pages": cur.processed_pages,
+                            "total_pages": cur.total_pages,
+                        }
+                    )
+                    if snap != last_payload:
+                        last_payload = snap
+                        yield f"data: {snap}\n\n"
+                    if cur.status in {"completed", "failed", "purged"}:
+                        break
+                except StopAsyncIteration:
+                    break
         finally:
             ACTIVE_SSE_STREAMS.dec()
+            aclose = getattr(sub_iter, "aclose", None)
+            if callable(aclose):
+                await aclose()
 
     return StreamingResponse(
         event_generator(),
@@ -398,7 +429,7 @@ async def get_proof_presigned_url(
         ) from exc
 
     settings = request.app.state.settings
-    if settings.storage_backend != "s3":
+    if settings.storage_backend not in {"s3", "supabase"}:
         return {"url": None, "expires_in": 0}
 
     storage = request.app.state.storage

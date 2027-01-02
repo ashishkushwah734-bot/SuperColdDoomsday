@@ -1,14 +1,12 @@
 import logging
 import uuid
-from datetime import UTC, datetime
 
 import redis.asyncio as aioredis
 from arq import create_pool, cron
 from arq.connections import RedisSettings
 from backend.app.core.config import get_settings
 from backend.app.core.metrics import QUEUE_DEPTH
-from backend.app.core.storage import LocalMemoryObjectStore, S3EncryptedStorage
-from backend.app.db.models import AuditJob
+from backend.app.core.storage import build_storage_backend
 from backend.app.db.session import DatabaseManager
 from backend.app.db.tariff_store import TariffIndex
 from backend.app.schemas.extraction import ExtractedPacket
@@ -22,7 +20,7 @@ from backend.app.workers.pipeline import (
     execute_reconcile_stage,
     mark_job_failed,
 )
-from sqlalchemy import select
+from backend.app.workers.retention import purge_expired_artifacts_once
 
 logger = logging.getLogger("medrecon.arq")
 
@@ -38,11 +36,7 @@ def _redis_settings() -> RedisSettings:
 async def startup(ctx: dict) -> None:
     settings = get_settings()
     db_manager = DatabaseManager(settings)
-    storage = (
-        S3EncryptedStorage(settings)
-        if settings.storage_backend == "s3"
-        else LocalMemoryObjectStore(settings)
-    )
+    storage = build_storage_backend(settings)
     redis_client = aioredis.from_url(
         settings.redis_url,
         decode_responses=False,
@@ -132,24 +126,12 @@ async def task_reconcile(ctx: dict, job_id_str: str, packet_json: str) -> None:
 
 
 async def purge_expired_artifacts_cron(ctx: dict) -> int:
-    db_manager: DatabaseManager = ctx["db"]
-    storage = ctx["storage"]
-    now = datetime.now(UTC)
-    purged = 0
-    async with db_manager.session_factory() as session:
-        expired_jobs = (
-            await session.scalars(
-                select(AuditJob).where(AuditJob.expires_at <= now, AuditJob.purged_at.is_(None))
-            )
-        ).all()
-        for job in expired_jobs:
-            await storage.delete_prefix(f"jobs/{job.id}/")
-            job.status = "purged"
-            job.purged_at = now
-            job.report_payload = None
-            purged += 1
-        await session.commit()
-    return purged
+    purged_jobs, _ = await purge_expired_artifacts_once(
+        ctx["db"],
+        ctx["storage"],
+        ctx["settings"].artifact_ttl_hours,
+    )
+    return purged_jobs
 
 
 class CVWorkerSettings:

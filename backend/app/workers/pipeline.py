@@ -1,4 +1,5 @@
 import asyncio
+import gc
 import json
 import logging
 import time
@@ -115,6 +116,7 @@ async def execute_cv_stage(
             await storage.put_encrypted(cleaned_key, raw_bytes, aad=str(job_id))
             prepared.append((page.page_index, page.doc_role, raw_bytes, True))  # type: ignore[arg-type]
             blur_score, glare_ratio, quality_ok, width_px, height_px = 120.0, 0.0, True, 0, 0
+            del raw_bytes
         else:
             cv_res = await asyncio.to_thread(
                 preprocess_page_bytes,
@@ -122,6 +124,7 @@ async def execute_cv_stage(
                 page.page_index,
                 settings.min_ocr_blur_laplacian_score,
             )
+            del raw_bytes
             masked_bytes, _ = await asyncio.to_thread(
                 mask_header_pii,
                 cv_res.cleaned_bytes,
@@ -135,6 +138,7 @@ async def execute_cv_stage(
             quality_ok = cv_res.quality_ok
             width_px = cv_res.width_px
             height_px = cv_res.height_px
+            del cv_res, masked_bytes
 
         async with db_manager.session_factory() as session:
             db_page = await session.scalar(select(AuditPage).where(AuditPage.id == page.id))
@@ -160,6 +164,7 @@ async def execute_cv_stage(
             total_pages=total_pages,
         )
 
+    gc.collect()
     PIPELINE_STAGE_LATENCY_SECONDS.labels(stage="cv_preprocess").observe(
         time.perf_counter() - started
     )
@@ -409,7 +414,7 @@ async def mark_job_failed(
 
 
 class InMemoryQueueBroker:
-    """In-process async worker broker running the exact 3-stage pipeline without external Redis."""
+    """In-process async worker pool running the 3-stage pipeline inside a single container."""
 
     def __init__(
         self,
@@ -418,57 +423,109 @@ class InMemoryQueueBroker:
         storage: ObjectStorageBackend,
         tariff_index: TariffIndex,
         event_hub: EphemeralAuditStore,
+        redis_client: object | None = None,
     ) -> None:
         self.settings = settings
         self.db_manager = db_manager
         self.storage = storage
         self.tariff_index = tariff_index
         self.event_hub = event_hub
-        self._semaphore = asyncio.Semaphore(16)
-        self._tasks: set[asyncio.Task[None]] = set()
+        self._redis = redis_client
+        self._queue: asyncio.Queue[uuid.UUID] = asyncio.Queue()
+        self._worker_count = 2 if settings.deploy_profile == "free_single_node" else 4
+        self._workers: list[asyncio.Task[None]] = []
+        self._closed = False
+
+    async def start(self) -> None:
+        if self._workers or self._closed:
+            return
+        for _ in range(self._worker_count):
+            self._workers.append(asyncio.create_task(self._worker_loop()))
 
     async def enqueue_audit(self, job_id: uuid.UUID) -> None:
-        task = asyncio.create_task(self._run_full_pipeline(job_id))
-        self._tasks.add(task)
-        task.add_done_callback(self._tasks.discard)
+        await self.start()
+        await self._queue.put(job_id)
+
+    async def _worker_loop(self) -> None:
+        while True:
+            job_id = await self._queue.get()
+            try:
+                await self._run_full_pipeline(job_id)
+            finally:
+                self._queue.task_done()
 
     async def _run_full_pipeline(self, job_id: uuid.UUID) -> None:
-        async with self._semaphore:
-            stage = "cv_preprocess"
-            try:
-                prepared = await execute_cv_stage(
-                    job_id, self.settings, self.db_manager, self.storage, self
-                )
-                stage = "ai_extract"
-                packet = await execute_ai_stage(
-                    job_id, self.settings, self.db_manager, self.storage, self, prepared=prepared
-                )
-                stage = "reconcile"
-                await execute_reconcile_stage(
-                    job_id, self.settings, self.db_manager, self.tariff_index, self, packet
-                )
-            except Exception as exc:
-                logger.warning("In-memory worker failed on stage %s for %s: %s", stage, job_id, exc)
-                await mark_job_failed(
-                    self.db_manager,
-                    self,
-                    job_id,
-                    stage=stage,
-                    user_message="Please retake the unclear page and try again.",
-                )
+        stage = "cv_preprocess"
+        try:
+            prepared = await execute_cv_stage(
+                job_id, self.settings, self.db_manager, self.storage, self
+            )
+            stage = "ai_extract"
+            packet = await execute_ai_stage(
+                job_id, self.settings, self.db_manager, self.storage, self, prepared=prepared
+            )
+            del prepared
+            gc.collect()
+            stage = "reconcile"
+            await execute_reconcile_stage(
+                job_id, self.settings, self.db_manager, self.tariff_index, self, packet
+            )
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            logger.warning("In-memory worker failed on stage %s for %s: %s", stage, job_id, exc)
+            await mark_job_failed(
+                self.db_manager,
+                self,
+                job_id,
+                stage=stage,
+                user_message="Please retake the unclear page and try again.",
+            )
 
     async def publish_event(self, event: EphemeralProgressEvent) -> None:
         await self.event_hub.publish_progress(event)
+        if self._redis is not None:
+            payload = json.dumps(
+                {
+                    "job_id": event.job_id,
+                    "status": event.status,
+                    "stage_label": event.stage_label,
+                    "progress_pct": event.progress_pct,
+                    "processed_pages": event.processed_pages,
+                    "total_pages": event.total_pages,
+                }
+            )
+            await self._redis.setex(
+                f"audit:state:{event.job_id}",
+                self.settings.ephemeral_ttl_seconds,
+                payload,
+            )
+            await self._redis.publish(f"audit:events:{event.job_id}", payload)
 
     async def subscribe_events(self, job_id: str) -> AsyncIterator[str]:
+        if self._redis is not None:
+            pubsub = self._redis.pubsub()
+            channel = f"audit:events:{job_id}"
+            await pubsub.subscribe(channel)
+            try:
+                async for message in pubsub.listen():
+                    if message and message.get("type") == "message":
+                        data = message.get("data")
+                        yield data.decode("utf-8") if isinstance(data, bytes) else str(data)
+            finally:
+                await pubsub.unsubscribe(channel)
+                await pubsub.close()
+            return
         async for msg in self.event_hub.subscribe_progress(job_id):
             yield msg
 
     async def close(self) -> None:
-        for task in list(self._tasks):
+        self._closed = True
+        for task in self._workers:
             task.cancel()
-        if self._tasks:
-            await asyncio.gather(*self._tasks, return_exceptions=True)
+        if self._workers:
+            await asyncio.gather(*self._workers, return_exceptions=True)
+            self._workers.clear()
 
 
 class ArqQueueBroker:
@@ -548,7 +605,12 @@ def build_queue_broker(
     arq_pool: object | None = None,
 ) -> QueueBroker:
     cfg = settings or get_settings()
-    if cfg.queue_backend == "arq" and redis_client is not None and arq_pool is not None:
+    if (
+        cfg.deploy_profile == "enterprise"
+        and cfg.queue_backend == "arq"
+        and redis_client is not None
+        and arq_pool is not None
+    ):
         return ArqQueueBroker(redis_client=redis_client, arq_pool=arq_pool)
     assert db_manager is not None and storage is not None and tariff_index is not None
     return InMemoryQueueBroker(
@@ -557,4 +619,5 @@ def build_queue_broker(
         storage=storage,
         tariff_index=tariff_index,
         event_hub=event_hub or EphemeralAuditStore(cfg.ephemeral_ttl_seconds),
+        redis_client=redis_client,
     )

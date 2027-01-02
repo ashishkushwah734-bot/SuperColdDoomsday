@@ -1,0 +1,72 @@
+services:
+  - type: web
+    name: medrecon-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile.free
+    plan: free
+    region: virginia
+    healthCheckPath: /health/ready
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEPLOY_PROFILE
+        value: free_single_node
+      - key: DEBUG
+        value: "false"
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: PORT
+        value: "8000"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: DB_POOL_SIZE
+        value: "5"
+      - key: DB_MAX_OVERFLOW
+        value: "5"
+      - key: EXTRACTION_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL_NAME
+        value: gemini-3.5-flash
+      - key: STORAGE_BACKEND
+        value: s3
+      - key: S3_BUCKET
+        value: medrecon-artifacts
+      - key: S3_REGION
+        value: us-east-1
+      - key: USE_PGBOUNCER
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: ARTIFACT_TTL_HOURS
+        value: "24"
+      - key: DATABASE_URL
+        sync: false
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: AES_MASTER_KEY_B64
+        sync: false
+      - key: JWT_ED25519_PRIVATE_KEY_PEM
+        sync: false
+      - key: JWT_ED25519_PUBLIC_KEY_PEM
+        sync: false

@@ -1,3 +1,4 @@
+import gc
 import math
 from dataclasses import dataclass
 
@@ -163,9 +164,15 @@ def preprocess_page_bytes(
 
     h, w = enhanced.shape[:2]
     quality_ok = blur_score >= min_blur_score and glare_ratio < 0.35
+    cleaned_bytes = encoded.tobytes()
+
+    # Release large intermediate OpenCV/numpy buffers early for low-memory containers.
+    del arr, decoded, warped, deskewed, enhanced, gray, lap, encoded
+    gc.collect()
+
     return PreprocessedPageResult(
         page_index=page_index,
-        cleaned_bytes=encoded.tobytes(),
+        cleaned_bytes=cleaned_bytes,
         width_px=w,
         height_px=h,
         blur_score=round(blur_score, 2),

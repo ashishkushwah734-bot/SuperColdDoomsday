@@ -26,14 +26,14 @@ async def readiness(request: Request):
 
     settings = getattr(request.app.state, "settings", None)
     redis_client = getattr(request.app.state, "redis", None)
-    if settings and settings.queue_backend == "arq":
+    if settings and (settings.queue_backend == "arq" or redis_client is not None):
         try:
             redis_ok = bool(redis_client is not None and await redis_client.ping())
         except Exception:
             redis_ok = False
 
     storage = getattr(request.app.state, "storage", None)
-    if settings and settings.storage_backend == "s3" and storage is not None:
+    if settings and settings.storage_backend in {"s3", "supabase"} and storage is not None:
         storage_ok = await storage.verify_connectivity()
 
     tariff_index = getattr(request.app.state, "tariff_index", None)
@@ -44,8 +44,13 @@ async def readiness(request: Request):
         return {
             "status": "ready",
             "db": "ok",
-            "redis": "ok" if settings and settings.queue_backend == "arq" else "memory",
-            "storage": "ok" if settings and settings.storage_backend == "s3" else "local_memory",
+            "redis": "ok" if redis_client is not None else "memory",
+            "storage": (
+                "ok"
+                if settings and settings.storage_backend in {"s3", "supabase"}
+                else "local_memory"
+            ),
+            "deploy_profile": settings.deploy_profile if settings else "enterprise",
             "nppa_items": len(tariff_index.nppa_records),
             "cghs_items": len(tariff_index.cghs_records),
         }

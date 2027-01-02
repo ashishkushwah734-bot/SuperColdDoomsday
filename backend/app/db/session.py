@@ -18,12 +18,16 @@ def _prepare_asyncpg_dsn(raw_url: str, use_pgbouncer: bool) -> tuple[str, dict[s
     connect_args: dict[str, object] = {}
 
     sslmode = query_pairs.pop("sslmode", "").lower()
-    if sslmode in {"require", "verify-ca", "verify-full"}:
+    host = (parsed.hostname or "").lower()
+    if sslmode in {"require", "verify-ca", "verify-full"} or (
+        not sslmode and "supabase." in host
+    ):
         connect_args["ssl"] = "require"
 
     if use_pgbouncer or parsed.port == 6543:
-        # Disable asyncpg prepared statement caching when routed through PgBouncer transaction pools.
+        # Disable both asyncpg and SQLAlchemy prepared statement caches on PgBouncer/Transaction poolers.
         connect_args["statement_cache_size"] = 0
+        connect_args["prepared_statement_cache_size"] = 0
 
     clean_query = urlencode(query_pairs)
     clean_url = urlunparse(parsed._replace(query=clean_query))

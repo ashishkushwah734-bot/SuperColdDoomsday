@@ -1,3 +1,4 @@
+import asyncio
 import logging
 import time
 from contextlib import asynccontextmanager
@@ -26,11 +27,12 @@ from backend.app.core.security import (
     RedisRevocationStore,
     SecurityManager,
 )
-from backend.app.core.storage import LocalMemoryObjectStore, S3EncryptedStorage
+from backend.app.core.storage import build_storage_backend
 from backend.app.db.seed_tariffs import seed_tariff_tables
 from backend.app.db.session import DatabaseManager
 from backend.app.db.tariff_store import TariffIndex
 from backend.app.workers.pipeline import build_queue_broker
+from backend.app.workers.retention import hourly_retention_loop
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -59,15 +61,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 await seed_tariff_tables(session)
             tariff_index = await TariffIndex.load_from_db(session)
 
-        storage = (
-            S3EncryptedStorage(cfg) if cfg.storage_backend == "s3" else LocalMemoryObjectStore(cfg)
-        )
+        storage = build_storage_backend(cfg)
         if cfg.app_env != "production":
             await storage.ensure_bucket()
 
         redis_client = None
         arq_pool = None
-        if cfg.queue_backend == "arq":
+        use_redis = bool(cfg.redis_url) and (
+            cfg.queue_backend == "arq" or cfg.deploy_profile == "free_single_node"
+        )
+        if use_redis:
             redis_client = aioredis.from_url(
                 cfg.redis_url,
                 decode_responses=False,
@@ -75,7 +78,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 health_check_interval=30,
                 retry_on_timeout=True,
             )
-            arq_pool = await create_pool(_build_arq_redis_settings(cfg.redis_url))
+            if cfg.deploy_profile == "enterprise" and cfg.queue_backend == "arq":
+                arq_pool = await create_pool(_build_arq_redis_settings(cfg.redis_url))
             revocation_store = RedisRevocationStore(redis_client)
             rate_limiter = RedisLuaRateLimiter(redis_client)
         else:
@@ -93,6 +97,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             redis_client=redis_client,
             arq_pool=arq_pool,
         )
+        start_fn = getattr(broker, "start", None)
+        if callable(start_fn):
+            await start_fn()
+
+        retention_task: asyncio.Task[None] | None = None
+        if cfg.deploy_profile == "free_single_node":
+            retention_task = asyncio.create_task(
+                hourly_retention_loop(db_manager, storage, cfg.artifact_ttl_hours)
+            )
 
         app.state.settings = cfg
         app.state.db = db_manager
@@ -106,7 +119,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
         yield
 
+        if retention_task is not None:
+            retention_task.cancel()
+            try:
+                await retention_task
+            except asyncio.CancelledError:
+                pass
         await broker.close()
+        if redis_client is not None and arq_pool is None:
+            await redis_client.aclose()
         await db_manager.dispose()
 
     is_prod = cfg.app_env == "production"

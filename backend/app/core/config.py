@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     )
 
     app_env: Literal["development", "test", "production"] = "development"
+    deploy_profile: Literal["enterprise", "free_single_node"] = "enterprise"
     debug: bool = False
     app_name: str = "MedRecon AI"
     api_host: str = "127.0.0.1"
@@ -34,12 +35,14 @@ class Settings(BaseSettings):
     rate_limit_per_ip_per_min: int = Field(default=120, ge=1)
     rate_limit_upload_per_min: int = Field(default=15, ge=1)
 
-    storage_backend: Literal["s3", "local_memory"] = "local_memory"
+    storage_backend: Literal["s3", "supabase", "local_memory"] = "local_memory"
     s3_endpoint_url: str = ""
     s3_region: str = "auto"
     s3_bucket: str = "medrecon-artifacts"
     s3_access_key: str = ""
     s3_secret_key: SecretStr = SecretStr("")
+    supabase_url: str = ""
+    supabase_service_key: SecretStr = SecretStr("")
     artifact_ttl_hours: int = Field(default=24, ge=1, le=720)
     presigned_url_ttl_seconds: int = Field(default=120, ge=30, le=900)
     ephemeral_ttl_seconds: int = Field(default=900, ge=60, le=86400)
@@ -85,6 +88,11 @@ class Settings(BaseSettings):
                 "postgresql://"
             )
 
+        if self.deploy_profile == "free_single_node":
+            self.web_concurrency = 1
+            if not self.redis_url:
+                self.queue_backend = "memory"
+
         if self.app_env != "production":
             if not self.database_url:
                 self.database_url = "sqlite+aiosqlite:///./medrecon_dev.db"
@@ -99,11 +107,14 @@ class Settings(BaseSettings):
             missing.append("DEBUG must be false in production")
         if not self.database_url.startswith("postgresql+asyncpg://"):
             missing.append("DATABASE_URL must use postgresql+asyncpg in production")
-        if self.queue_backend != "arq":
-            missing.append("QUEUE_BACKEND must be arq in production")
-        if not self.redis_url:
-            missing.append("REDIS_URL must be set in production")
-        elif not (
+
+        if self.deploy_profile == "enterprise":
+            if self.queue_backend != "arq":
+                missing.append("QUEUE_BACKEND must be arq in production")
+            if not self.redis_url:
+                missing.append("REDIS_URL must be set in production")
+
+        if self.redis_url and not (
             self.redis_url.startswith("rediss://")
             or ".railway.internal" in self.redis_url
             or self.redis_url.startswith("redis://redis:")
@@ -112,15 +123,21 @@ class Settings(BaseSettings):
                 "REDIS_URL must use rediss:// TLS or private internal networking in production"
             )
 
-        if self.storage_backend != "s3":
-            missing.append("STORAGE_BACKEND must be s3 in production")
-        if not self.s3_access_key or not self.s3_secret_key.get_secret_value():
-            missing.append("S3 credentials must be set in production")
-        if self.s3_endpoint_url and not (
-            self.s3_endpoint_url.startswith("https://")
-            or ".railway.internal" in self.s3_endpoint_url
-        ):
-            missing.append("S3_ENDPOINT_URL must use HTTPS in production")
+        if self.storage_backend not in {"s3", "supabase"}:
+            missing.append("STORAGE_BACKEND must be s3 or supabase in production")
+        elif self.storage_backend == "s3":
+            if not self.s3_access_key or not self.s3_secret_key.get_secret_value():
+                missing.append("S3 credentials must be set in production")
+            if self.s3_endpoint_url and not (
+                self.s3_endpoint_url.startswith("https://")
+                or ".railway.internal" in self.s3_endpoint_url
+            ):
+                missing.append("S3_ENDPOINT_URL must use HTTPS in production")
+        elif self.storage_backend == "supabase":
+            if not self.supabase_url.startswith("https://"):
+                missing.append("SUPABASE_URL must use HTTPS in production")
+            if not self.supabase_service_key.get_secret_value():
+                missing.append("SUPABASE_SERVICE_KEY must be set for supabase storage")
 
         if not self.aes_master_key_b64.get_secret_value():
             missing.append("AES_MASTER_KEY_B64 must be set in production")
