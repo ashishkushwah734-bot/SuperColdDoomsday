@@ -1,14 +1,14 @@
 import asyncio
 from logging.config import fileConfig
 
-from alembic import context
+from backend.app.core.config import get_settings
+from backend.app.db.models import Base
+from backend.app.db.session import _prepare_asyncpg_dsn
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from backend.app.core.config import get_settings
-from backend.app.db.models import Base
-from backend.app.db.session import _prepare_asyncpg_dsn
+from alembic import context
 
 config = context.config
 if config.config_file_name is not None:
