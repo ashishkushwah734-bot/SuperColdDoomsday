@@ -279,15 +279,21 @@ async def stream_audit_events(
         ACTIVE_SSE_STREAMS.inc()
         last_payload = initial_snapshot
         sub_iter = broker.subscribe_events(str(job_id)).__aiter__()
+        pending_next: asyncio.Task[str] | None = None
         try:
             yield f"data: {initial_snapshot}\n\n"
             if already_done:
                 return
+            pending_next = asyncio.create_task(sub_iter.__anext__())
             while True:
                 if await request.is_disconnected():
                     break
-                try:
-                    raw_msg = await asyncio.wait_for(sub_iter.__anext__(), timeout=3.0)
+                done, _ = await asyncio.wait({pending_next}, timeout=3.0)
+                if pending_next in done:
+                    try:
+                        raw_msg = pending_next.result()
+                    except StopAsyncIteration:
+                        break
                     last_payload = raw_msg
                     yield f"data: {raw_msg}\n\n"
                     try:
@@ -295,8 +301,10 @@ async def stream_audit_events(
                         if parsed.get("status") in {"completed", "failed", "purged"}:
                             break
                     except json.JSONDecodeError:
-                        continue
-                except TimeoutError:
+                        pass
+                    pending_next = asyncio.create_task(sub_iter.__anext__())
+                else:
+                    # Keep proxy streams warm without cancelling sub_iter on timeout.
                     yield ": keepalive\n\n"
                     async with request.app.state.db.session_factory() as poll_db:
                         cur = await poll_db.scalar(select(AuditJob).where(AuditJob.id == job_id))
@@ -317,9 +325,9 @@ async def stream_audit_events(
                         yield f"data: {snap}\n\n"
                     if cur.status in {"completed", "failed", "purged"}:
                         break
-                except StopAsyncIteration:
-                    break
         finally:
+            if pending_next is not None and not pending_next.done():
+                pending_next.cancel()
             ACTIVE_SSE_STREAMS.dec()
             aclose = getattr(sub_iter, "aclose", None)
             if callable(aclose):
