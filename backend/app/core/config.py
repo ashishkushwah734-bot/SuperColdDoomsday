@@ -48,6 +48,7 @@ class Settings(BaseSettings):
     ephemeral_ttl_seconds: int = Field(default=900, ge=60, le=86400)
 
     aes_master_key_b64: SecretStr = SecretStr("")
+    metrics_auth_token: SecretStr = SecretStr("")
     jwt_ed25519_private_key_pem: SecretStr = SecretStr("")
     jwt_ed25519_public_key_pem: str = ""
     jwt_access_ttl_seconds: int = Field(default=900, ge=60, le=3600)

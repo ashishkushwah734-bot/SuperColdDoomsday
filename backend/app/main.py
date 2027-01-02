@@ -1,4 +1,5 @@
 import asyncio
+import hmac
 import logging
 import time
 from contextlib import asynccontextmanager
@@ -116,6 +117,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.rate_limiter = rate_limiter
         app.state.event_hub = event_hub
         app.state.broker = broker
+        app.state.retention_task = retention_task
 
         yield
 
@@ -185,7 +187,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return response
 
     @app.get("/metrics", include_in_schema=False)
-    async def metrics():
+    async def metrics(request: Request):
+        raw_token = cfg.metrics_auth_token
+        expected_token = (
+            raw_token.get_secret_value()
+            if hasattr(raw_token, "get_secret_value")
+            else str(raw_token)
+        ).strip()
+        if expected_token:
+            auth_header = request.headers.get("authorization", "")
+            prefix = "Bearer "
+            provided = auth_header[len(prefix) :].strip() if auth_header.startswith(prefix) else ""
+            if not provided or not hmac.compare_digest(provided, expected_token):
+                return JSONResponse(status_code=403, content={"detail": "Forbidden"})
+        elif cfg.app_env == "production":
+            return JSONResponse(status_code=404, content={"detail": "Not found"})
         return metrics_response()
 
     app.include_router(health_router)

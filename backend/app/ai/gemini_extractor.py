@@ -31,6 +31,15 @@ class CircuitBreakerOpenError(RuntimeError):
     pass
 
 
+def _is_non_retryable_api_error(exc: Exception) -> bool:
+    upper = str(exc).upper()
+    if "RESOURCE_EXHAUSTED" in upper and (
+        "PERDAY" in upper or "GENERATEREQUESTSPERDAY" in upper or "FREE_TIER" in upper
+    ):
+        return True
+    return "INVALID_ARGUMENT" in upper or "PERMISSION_DENIED" in upper or "NOT_FOUND" in upper
+
+
 class BillChunkResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
     line_items: list[BillLineItem] = Field(default_factory=list)
@@ -172,6 +181,8 @@ class GeminiExtractionClient:
             except Exception as exc:
                 last_exc = exc
                 await self._circuit.record_failure()
+                if _is_non_retryable_api_error(exc):
+                    raise
                 if attempt < 2:
                     backoff = (0.6 * (2**attempt)) + secrets.SystemRandom().uniform(0.05, 0.35)
                     await asyncio.sleep(backoff)

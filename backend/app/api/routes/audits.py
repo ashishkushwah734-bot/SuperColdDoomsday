@@ -328,10 +328,15 @@ async def stream_audit_events(
         finally:
             if pending_next is not None and not pending_next.done():
                 pending_next.cancel()
+            if pending_next is not None:
+                await asyncio.gather(pending_next, return_exceptions=True)
             ACTIVE_SSE_STREAMS.dec()
             aclose = getattr(sub_iter, "aclose", None)
             if callable(aclose):
-                await aclose()
+                try:
+                    await aclose()
+                except RuntimeError:
+                    pass
 
     return StreamingResponse(
         event_generator(),

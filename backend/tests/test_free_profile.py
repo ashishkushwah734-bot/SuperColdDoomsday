@@ -1,3 +1,4 @@
+import asyncio
 import json
 import time
 import uuid
@@ -254,3 +255,145 @@ def test_free_single_node_embedded_worker_executes_upload_to_completion(tmp_path
                 break
             time.sleep(0.08)
         assert st.json()["status"] == "completed"
+        retention_task = getattr(app.state, "retention_task", None)
+        assert retention_task is not None
+        assert not retention_task.done()
+
+    assert retention_task.cancelled() or retention_task.done()
+
+
+def test_metrics_endpoint_is_gated_in_production_and_supports_bearer_token(tmp_path):
+    from scripts.generate_prod_secrets import generate_secrets_dict
+
+    gen = generate_secrets_dict()
+    cfg_init = Settings(
+        app_env="test",
+        deploy_profile="free_single_node",
+        database_url=f"sqlite+aiosqlite:///{tmp_path / 'metrics_gate.db'}",
+        queue_backend="memory",
+        redis_url="",
+        storage_backend="local_memory",
+        cors_allowed_origins="https://medrecon-ai.vercel.app",
+        extraction_provider="replay",
+        aes_master_key_b64=gen["AES_MASTER_KEY_B64"],
+        jwt_ed25519_private_key_pem=gen["JWT_ED25519_PRIVATE_KEY_PEM"],
+        jwt_ed25519_public_key_pem=gen["JWT_ED25519_PUBLIC_KEY_PEM"],
+    )
+
+    async def _init_schema():
+        mgr = DatabaseManager(cfg_init)
+        await mgr.create_tables()
+        await mgr.dispose()
+
+    asyncio.run(_init_schema())
+
+    cfg_no_token = cfg_init.model_copy(update={"app_env": "production"})
+    with TestClient(create_app(cfg_no_token)) as client_no_token:
+        resp = client_no_token.get("/metrics")
+        assert resp.status_code == 404
+
+    from pydantic import SecretStr
+    cfg_with_token = cfg_no_token.model_copy(
+        update={"metrics_auth_token": SecretStr("prom-scrape-secret")}
+    )
+    with TestClient(create_app(cfg_with_token)) as client_with_token:
+        assert client_with_token.get("/metrics").status_code == 403
+        assert (
+            client_with_token.get(
+                "/metrics", headers={"Authorization": "Bearer wrong-token"}
+            ).status_code
+            == 403
+        )
+        ok = client_with_token.get(
+            "/metrics", headers={"Authorization": "Bearer prom-scrape-secret"}
+        )
+        assert ok.status_code == 200
+        assert "medrecon_http_requests_total" in ok.text
+
+
+@pytest.mark.asyncio
+async def test_sse_stream_closes_cleanly_without_async_generator_runtime_error():
+    from types import SimpleNamespace
+
+    from backend.app.api.routes.audits import stream_audit_events
+    from backend.app.core.security import AuthenticatedPrincipal
+    from starlette.requests import Request
+
+    class SlowBroker:
+        def subscribe_events(self, job_id: str):
+            async def _gen():
+                await asyncio.sleep(5)
+                yield "{}"
+
+            return _gen()
+
+    class DummyDb:
+        def session_factory(self):
+            class _Ctx:
+                async def __aenter__(self):
+                    return self
+
+                async def __aexit__(self, *args):
+                    return False
+
+                async def scalar(self, *args, **kwargs):
+                    return None
+
+            return _Ctx()
+
+    job_id = uuid.uuid4()
+    owner_id = uuid.uuid4()
+    fake_job = SimpleNamespace(
+        id=job_id,
+        user_id=owner_id,
+        status="processing",
+        stage_label="Reading line items",
+        progress_pct=35,
+        processed_pages=0,
+        total_pages=1,
+        purged_at=None,
+        expires_at=datetime.now(UTC) + timedelta(hours=1),
+    )
+
+    class FakeSession:
+        async def scalar(self, *args, **kwargs):
+            return fake_job
+
+    principal = AuthenticatedPrincipal(
+        user_id=owner_id,
+        role="user",
+        jti="test-jti",
+        email="sse-test@medrecon.local",
+        exp=9999999999,
+    )
+
+    scope = {
+        "type": "http",
+        "method": "GET",
+        "path": f"/api/v1/audits/{job_id}/events",
+        "headers": [],
+        "app": type("App", (), {"state": type("State", (), {"broker": SlowBroker(), "db": DummyDb()})()})(),
+    }
+    disconnected = {"flag": False}
+
+    async def receive():
+        if disconnected["flag"]:
+            return {"type": "http.disconnect"}
+        return {"type": "http.request", "body": b"", "more_body": False}
+
+    request = Request(scope, receive=receive)
+    response = await stream_audit_events(
+        job_id=job_id,
+        request=request,
+        principal=principal,
+        db=FakeSession(),
+    )
+    gen = response.body_iterator
+    first_chunk = await gen.__anext__()
+    assert "Reading line items" in first_chunk
+    pending_sse = asyncio.create_task(gen.__anext__())
+    await asyncio.sleep(0.05)
+    disconnected["flag"] = True
+    pending_sse.cancel()
+    await asyncio.gather(pending_sse, return_exceptions=True)
+    await gen.aclose()
