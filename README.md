@@ -22,6 +22,15 @@ Hospital bill and discharge-summary reconciliation platform built for cash-payin
 
 ---
 
+## Live Deployment
+
+- **Web App (Vercel):** `https://medrecon-ai.vercel.app`
+- **API Health (Render Free Docker):** `https://medrecon-api.onrender.com/health/ready`
+- **Free-Tier Topology (`DEPLOY_PROFILE=free_single_node`):** Runs FastAPI and an in-process async job worker in one 512 MB container (`Dockerfile.free`), warms the backend on landing with a non-blocking `/health/live` ping, retries transient cold-start `502`/`503`/`504` responses, runs an hourly 24-hour scan purge task, and disables unauthenticated `/metrics` access in production unless `METRICS_AUTH_TOKEN` is set.
+- **Database & Storage (Supabase):** PostgreSQL 17 over IPv4 transaction pooling with RLS enabled on all `public` tables (`0002_enable_rls`), encrypted page images in private Supabase Storage served via short-lived signed URLs, and read-only in-memory NPPA (`277` DPCO formulations/implants) and CGHS (`1,543` Delhi/NCR procedures) catalogs.
+
+---
+
 ## Quick Start (Docker Stack)
 
 1. Copy the environment file and set strong secrets (`AES_MASTER_KEY_B64`, Ed25519 PEM keys, `GEMINI_API_KEY`, Postgres/S3 credentials):

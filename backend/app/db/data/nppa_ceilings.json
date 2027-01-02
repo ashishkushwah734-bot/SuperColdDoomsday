@@ -1,0 +1,2672 @@
+[
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-001",
+    "generic_name": "5-Fluorouracil Injection 250 mg/5 ml",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.09",
+    "unit_label": "1 ml",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-002",
+    "generic_name": "6-Mercaptopurine Tablet 50mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.38",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-003",
+    "generic_name": "Actinomycin D Powder for Injection 0.5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "338.98",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-004",
+    "generic_name": "Allopurinol Tablet 100mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.93",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-005",
+    "generic_name": "Amitriptyline Tablet 25mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.55",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-006",
+    "generic_name": "Amitriptyline Tablet 10mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.45",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-007",
+    "generic_name": "Arsenic Trioxide Injection 1mg/ml",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "31.27",
+    "unit_label": "1 ml",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-008",
+    "generic_name": "Azathioprine Tablet 50mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "11.53",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-009",
+    "generic_name": "Bendamustine hydrochloride Injection 100 mg/vial",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5065.58",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-010",
+    "generic_name": "Bicalutamide Tablet 50mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "44.34",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-011",
+    "generic_name": "Bleomycin Powder for Injection 15units",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "693.68",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-012",
+    "generic_name": "Bortezomib Powder for Injection 2mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5386.81",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-013",
+    "generic_name": "Calcium folinate Tablet 15mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "48.68",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-014",
+    "generic_name": "Capecitabine Tablet 500mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "115.43",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-015",
+    "generic_name": "Carboplatin Injection 10mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "60.49",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-016",
+    "generic_name": "Chlorambucil Tablet 2 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "31.91",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-017",
+    "generic_name": "Chlorambucil Tablet 5 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "79.06",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-018",
+    "generic_name": "Cisplatin Injection 1mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "7.26",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-019",
+    "generic_name": "Cyclophosphamide Tablet 50mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.81",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-020",
+    "generic_name": "Cyclophosphamide Powder for Injection 500mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "75.25",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-021",
+    "generic_name": "Cyclosporine Capsule 50 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "56.43",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-022",
+    "generic_name": "Cyclosporine Capsule 25 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "28.72",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-023",
+    "generic_name": "Cyclosporine Capsule 100mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "105.59",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-024",
+    "generic_name": "Cyclosporine Oral liquid 100mg/mL(p)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "82.51",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-025",
+    "generic_name": "Cytosine arabinoside Injection 1000mg/vial",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1157.47",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-026",
+    "generic_name": "Cytosine arabinoside Injection 500mg/vial",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "549.20",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-027",
+    "generic_name": "Cytosine arabinoside Injection 100mg/vial",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "142.94",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-028",
+    "generic_name": "Dacarbazine Powder for Injection 200mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "390.91",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-029",
+    "generic_name": "Dacarbazine Powder for Injection 500mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "531.29",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-030",
+    "generic_name": "Dexamethasone Injection 4mg/mL (5 ML)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.63",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-031",
+    "generic_name": "Dexamethasone Tablet 0.5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.22",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-032",
+    "generic_name": "Dexamethasone Injection 4mg/mL (2 ML)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.21",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-033",
+    "generic_name": "Dexamethasone Tablet 4 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4.73",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-034",
+    "generic_name": "Dexamethasone Injection 4mg/mL (Pack of 10ML)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.61",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-035",
+    "generic_name": "Dexamethasone Injection 4mg/mL (Pack of 20 ML)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.38",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-036",
+    "generic_name": "Dexamethasone Injection 4mg/mL (Pack of 30ML)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.93",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-037",
+    "generic_name": "Diazepam Tablet 5 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.67",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-038",
+    "generic_name": "Diazepam Tablet 2 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.48",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-039",
+    "generic_name": "Diazepam Injection 5mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.68",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-040",
+    "generic_name": "Docetaxel Powder for Injection 20mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2937.27",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-041",
+    "generic_name": "Docetaxel Powder for Injection 80mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "10581.82",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-042",
+    "generic_name": "Doxorubicin Injection2mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "32.51",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-043",
+    "generic_name": "Etoposide Capsule 50mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "57.99",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-044",
+    "generic_name": "Etoposide Injection 20mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "35.34",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-045",
+    "generic_name": "Filgrastim Injection 300mcg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1187.83",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-046",
+    "generic_name": "Fluoxetine Capsule 20 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4.09",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-047",
+    "generic_name": "Fluoxetine Tablet 20 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4.25",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-048",
+    "generic_name": "Gefitinib Tablet 250mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "242.84",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-049",
+    "generic_name": "Gemcitabine Powder for Injection 200 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1331.01",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-050",
+    "generic_name": "Gemcitabine Powder for Injection 1000mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5726.84",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-051",
+    "generic_name": "Haloperidol Injection 5mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "6.66",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-052",
+    "generic_name": "Haloperidol Tablet 5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.65",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-053",
+    "generic_name": "Haloperidol Tablet 1.5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.62",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-054",
+    "generic_name": "Hydroxyurea Capsule 500mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "12.41",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-055",
+    "generic_name": "Ifosfamide Powder for Injection 1000mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "326.62",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-056",
+    "generic_name": "Ifosfamide Powder for Injection 2000mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "658.60",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-057",
+    "generic_name": "Imatinib Capsule 100mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "75.25",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-058",
+    "generic_name": "Imatinib Tablet 100mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "71.42",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-059",
+    "generic_name": "Imatinib Tablet 400mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "204.41",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-060",
+    "generic_name": "Irinotecan HCltrihydrate Solution for injection 20mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "988.06",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-061",
+    "generic_name": "Lactulose Oral liquid 10 g/15mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.26",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-062",
+    "generic_name": "L-Asparaginase Powder for Injection 10000KU",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1748.75",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-063",
+    "generic_name": "L-Asparaginase Powder for Injection 5000 KU",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1059.73",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-064",
+    "generic_name": "Lenalidomide Capsule 5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "68.86",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-065",
+    "generic_name": "Lenalidomide Capsule 25 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "299.30",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-066",
+    "generic_name": "Letrozole Tablet 2.5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "30.02",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-067",
+    "generic_name": "Leuprolide acetate Powder for injection 11.25mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "9517.65",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-068",
+    "generic_name": "Leuprolide acetate Powder for injection 22.5 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "17491.66",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-069",
+    "generic_name": "Leuprolide acetate Powder for injection 3.75 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3187.41",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-070",
+    "generic_name": "Loperamide Tablet 2mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.34",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-071",
+    "generic_name": "Loperamide Capsule 2mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.89",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-072",
+    "generic_name": "Melphalan Tablet 2 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "93.53",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-073",
+    "generic_name": "Melphalan Tablet 5 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "88.11",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-074",
+    "generic_name": "Mesna Injection 100mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "15.88",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-075",
+    "generic_name": "Methotrexate Tablet 5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "9.65",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-076",
+    "generic_name": "Methotrexate Tablet 2.5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.44",
+    "unit_label": "1 tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-077",
+    "generic_name": "Methotrexate Tablet 10mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "13.61",
+    "unit_label": "1 tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-078",
+    "generic_name": "Metoclopramide Tablet 10mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.38",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-079",
+    "generic_name": "Metoclopramide Injection 5mg/mL (Less than 10ML Pack)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.74",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-080",
+    "generic_name": "Metoclopramide Oral liquid 5mg/5mL(p)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.51",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-081",
+    "generic_name": "Metoclopramide Injection 5mg/mL (10 ML & More Pack)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.67",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-082",
+    "generic_name": "Midazolam Injection 1mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "6.06",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-083",
+    "generic_name": "Mycophenolate mofetil Tablet 250mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "50.79",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-084",
+    "generic_name": "Mycophenolate mofetil Tablet 500mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "76.38",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-085",
+    "generic_name": "Ondansetron Oral liquid 2mg/5mL(p)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.29",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-086",
+    "generic_name": "Ondansetron Tablet 4 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.26",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-087",
+    "generic_name": "Ondansetron Injection 2mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "6.10",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-088",
+    "generic_name": "Ondansetron Tablet 8 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "9.28",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-089",
+    "generic_name": "Oxaliplatin Injection 5 mg/mL in 10 mL vial",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2287.59",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-090",
+    "generic_name": "Oxaliplatin Injection 100mg(as licensed)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5099.25",
+    "unit_label": "Each Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-091",
+    "generic_name": "Paclitaxel Injection 30 mg/5 mL, injection 100 mg/16.7 ml",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "220.61",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-092",
+    "generic_name": "Prednisolone Tablet 20mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.46",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-093",
+    "generic_name": "Prednisolone Tablet 10mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.23",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-094",
+    "generic_name": "Prednisolone Tablet 40mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.49",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-095",
+    "generic_name": "Prednisolone Oral liquid 15mg/5mL(p)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.88",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-096",
+    "generic_name": "Prednisolone Oral liquid 5mg/5mL(p)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.50",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-097",
+    "generic_name": "Rituximab Injection 10mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "780.10",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-098",
+    "generic_name": "Tacrolimus Tablet 1 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "40.94",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-099",
+    "generic_name": "Tacrolimus Tablet 2 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "79.55",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-100",
+    "generic_name": "Tacrolimus Tablet 0.5 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "21.47",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-101",
+    "generic_name": "Tacrolimus Capsule 2mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "86.37",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-102",
+    "generic_name": "Tacrolimus Capsule 0.5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "21.16",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-103",
+    "generic_name": "Tacrolimus Capsule 1mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "41.60",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-104",
+    "generic_name": "Tamoxifen Tablet 20mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.02",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-105",
+    "generic_name": "Tamoxifen Tablet 10mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.26",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-106",
+    "generic_name": "Temozolomide Tablet 250 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3848.39",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-107",
+    "generic_name": "Temozolomide Capsule 250mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4407.35",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-108",
+    "generic_name": "Temozolomide Tablet 20 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "344.73",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-109",
+    "generic_name": "Temozolomide Capsule 20 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "451.93",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-110",
+    "generic_name": "Temozolomide Capsule 100mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1544.93",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-111",
+    "generic_name": "Thalidomide Capsule 100mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "63.50",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-112",
+    "generic_name": "Thalidomide Capsule 50 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "31.91",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-113",
+    "generic_name": "Tramadol Tablet 100 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "25.07",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-114",
+    "generic_name": "Tramadol Tablet 50 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "9.93",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-115",
+    "generic_name": "Tramadol Injection 50mg/mL (upto 2ml pack)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "12.07",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-116",
+    "generic_name": "Tramadol Capsule 50mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4.93",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-117",
+    "generic_name": "Tramadol Capsule 100mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "9.26",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-118",
+    "generic_name": "Trastuzumab Injection 440mg/50mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "56039.24",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-119",
+    "generic_name": "Vincristine Injection 1mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "58.90",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-120",
+    "generic_name": "Zoledronic acid Powder for Injection 4mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2449.49",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-121",
+    "generic_name": "All-trans Retinoic Acid Capsule 10 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "104.29",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-122",
+    "generic_name": "Cyclosporine Injection 50 mg/ml",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "343.86",
+    "unit_label": "1 ml",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-123",
+    "generic_name": "Daunarubicin Powder for I.V. Injection 20 mg (5 mg/ml)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "310.03",
+    "unit_label": "Each pack",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-124",
+    "generic_name": "Imatinib Capsule 400 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "325.64",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-125",
+    "generic_name": "Methotrexate Injection 50 mg/ml",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "51.06",
+    "unit_label": "1 ml",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-126",
+    "generic_name": "Morphine Tablet 10 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "6.79",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-127",
+    "generic_name": "Morphine SR Tablet 30 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "6.94",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-128",
+    "generic_name": "Prednisolone Injection 20 mg/2ml",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4.57",
+    "unit_label": "1 ml",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-129",
+    "generic_name": "Temozolomide Tablet 100 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1971.83",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-130",
+    "generic_name": "Tramadol Injection 50 mg/ml (20 ml Pack)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.59",
+    "unit_label": "1 ml",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-CANCER-131",
+    "generic_name": "Vinblastine Injection 1mg/ml",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "26.15",
+    "unit_label": "1 ml",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Cancer (March 2026) | 2845-fb-posts-anti-cancer-e3f335bfae6294a35741b326d91a26a5.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-DIABETES-001",
+    "generic_name": "Glimepiride Tablet 2mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.94",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Diabetes (March 2026) | 2845-fb-posts-anti-diabetes-a2491c25ce7e20c9200884e1f92cf68a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-DIABETES-002",
+    "generic_name": "Glimepiride Tablet 1mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.78",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Diabetes (March 2026) | 2845-fb-posts-anti-diabetes-a2491c25ce7e20c9200884e1f92cf68a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-DIABETES-003",
+    "generic_name": "Insulin Intermediate Acting (NPH) Injection 40IU/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "17.40",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Diabetes (March 2026) | 2845-fb-posts-anti-diabetes-a2491c25ce7e20c9200884e1f92cf68a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-DIABETES-004",
+    "generic_name": "Insulin PremixInjection 30:70(Regular:NPH) Injection 40IU/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "17.40",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Diabetes (March 2026) | 2845-fb-posts-anti-diabetes-a2491c25ce7e20c9200884e1f92cf68a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-DIABETES-005",
+    "generic_name": "Insulin(Soluble) Injection 40IU/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "17.40",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Diabetes (March 2026) | 2845-fb-posts-anti-diabetes-a2491c25ce7e20c9200884e1f92cf68a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-DIABETES-006",
+    "generic_name": "InsulinGlargine Injection 100IU/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "208.34",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Diabetes (March 2026) | 2845-fb-posts-anti-diabetes-a2491c25ce7e20c9200884e1f92cf68a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-DIABETES-007",
+    "generic_name": "Disposable Pen containing Insulin Glargine Injection 100IU/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "250.00",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Diabetes (March 2026) | 2845-fb-posts-anti-diabetes-a2491c25ce7e20c9200884e1f92cf68a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-DIABETES-008",
+    "generic_name": "Metformin Tablet 1000mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.57",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Diabetes (March 2026) | 2845-fb-posts-anti-diabetes-a2491c25ce7e20c9200884e1f92cf68a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-DIABETES-009",
+    "generic_name": "Metformin Tablet 500mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.07",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Diabetes (March 2026) | 2845-fb-posts-anti-diabetes-a2491c25ce7e20c9200884e1f92cf68a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-DIABETES-010",
+    "generic_name": "Metformin Modified release Tablet 1000mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4.15",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Diabetes (March 2026) | 2845-fb-posts-anti-diabetes-a2491c25ce7e20c9200884e1f92cf68a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-DIABETES-011",
+    "generic_name": "Teneligliptin Tablet 20mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "11.35",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-Diabetes (March 2026) | 2845-fb-posts-anti-diabetes-a2491c25ce7e20c9200884e1f92cf68a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-001",
+    "generic_name": "Azithromycin Tablet 1000mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "59.17",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-002",
+    "generic_name": "Efavirenz Tablet 200 mg (p)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "23.08",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-003",
+    "generic_name": "Efavirenz Capsule 200 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "22.51",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-004",
+    "generic_name": "Abacavir Tablet 300 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "49.76",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-005",
+    "generic_name": "Abacavir (A) +Lamivudine(B) Tablet 600mg(A)+300mg(B)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "74.06",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-006",
+    "generic_name": "Darunavir Tablet 600mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "158.15",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-007",
+    "generic_name": "Dolutegravir Tablet 50mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "115.50",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-008",
+    "generic_name": "Lamivudine Tablet 100mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "11.33",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-009",
+    "generic_name": "Lamivudine Tablet 150mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "11.12",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-010",
+    "generic_name": "Nevirapine Tablet 200 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "16.17",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-011",
+    "generic_name": "Raltegravir Tablet 400mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "151.35",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-012",
+    "generic_name": "Atazanavir (A) +Ritonavir(B) Tablet 300mg(A)+Tablet 100mg(B)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "102.23",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-013",
+    "generic_name": "Zidovudine (A) +Lamivudine(B) Tablet 300mg(A)+150mg(B)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "21.60",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-014",
+    "generic_name": "Clindamycin Tablet 300mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "19.43",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-015",
+    "generic_name": "Efavirenz Tablet 600mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "72.29",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-016",
+    "generic_name": "Lopinavir (A) +Ritonavir(B) Tablet 200 mg(A)+50mg(B)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "49.12",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-017",
+    "generic_name": "TenofovirDisproxilFumarate (A) +Lamivudine(B)+Efavirenz(C) Tablet 300mg(A)+ 300mg(B)+600mg(C)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "105.32",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-018",
+    "generic_name": "TenofovirDisproxilFumarate (A)+Lamivudine(B) Tablet 300mg(A)+300mg(B)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "46.67",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-019",
+    "generic_name": "Ritonavir Tablet 100mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "29.91",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-020",
+    "generic_name": "Zidovudine (A) +Lamivudine (B) +Nevirapine(C) Tablet 300mg(A)+150mg(B)+200mg (c)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "21.64",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-021",
+    "generic_name": "Darunavir (A) +Ritonavir(B) Tablet 600mg(A)+Tablet 100mg(B)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "149.98",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-022",
+    "generic_name": "TenofovirDisproxilFumarate (A) +Lamivudine(B)+Dolutegravir (C) Tablet 300mg(A)+300mg(B)+50 mg (C)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "117.75",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-023",
+    "generic_name": "Zidovudine Tablet 300 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "13.92",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-024",
+    "generic_name": "Efavirenz Capsule 600 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "57.03",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-025",
+    "generic_name": "Abacavir (A) +Lamivudine(B) Tablet 60 mg (A) + 30 mg (B)(p)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "25.61",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-026",
+    "generic_name": "Lopinavir (A) +Ritonavir(B) Tablet 100 mg (A) + 25 mg (B)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "29.98",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-027",
+    "generic_name": "Nevirapine Oral liquid 50mg/5mL(p)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.07",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-028",
+    "generic_name": "Ritonavir Capsule 100 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "35.98",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-HIV-029",
+    "generic_name": "Zidovudine Capsule 300 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.63",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-HIV (March 2026) | 2845-fb-posts-anti-hiv-834be8c8fdb7b0dce18e87266ca05512.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-001",
+    "generic_name": "Pyrazinamide Tablet1500mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "12.10",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-002",
+    "generic_name": "Rifampicin Oral liquid 100mg/5mL(p)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.48",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-003",
+    "generic_name": "Amikacin Injection 250mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "55.47",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-004",
+    "generic_name": "Cycloserine Tablet 250mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "47.11",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-005",
+    "generic_name": "Ethambutol Tablet 200mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.17",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-006",
+    "generic_name": "Linezolid Tablet 300mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "23.19",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-007",
+    "generic_name": "Isoniazid Tablet 300mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.32",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-008",
+    "generic_name": "Isoniazid Tablet 100mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.74",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-009",
+    "generic_name": "Cycloserine Capsule250mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "60.61",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-010",
+    "generic_name": "Ethionamide Tablet 250mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "15.17",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-011",
+    "generic_name": "Levofloxacin Tablet 250mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4.93",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-012",
+    "generic_name": "Levofloxacin Tablet 500mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "9.21",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-013",
+    "generic_name": "Levofloxacin Tablet 750mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "12.75",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-014",
+    "generic_name": "Linezolid Tablet 600mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "36.53",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-015",
+    "generic_name": "Moxifloxacin Tablet 400mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "26.44",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-016",
+    "generic_name": "Rifampicin Capsule600mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "11.64",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-017",
+    "generic_name": "Ethambutol Tablet 800mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.08",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-018",
+    "generic_name": "Ethambutol Tablet 400mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.68",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-019",
+    "generic_name": "Ethambutol Tablet 600mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4.18",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-020",
+    "generic_name": "Pyrazinamide Tablet 1000mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "10.78",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-021",
+    "generic_name": "Pyrazinamide Tablet 500mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.01",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-022",
+    "generic_name": "Pyrazinamide Tablet 750mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "7.39",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-023",
+    "generic_name": "Rifampicin Capsule450mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.81",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-024",
+    "generic_name": "Streptomycin Powder for Injection 750 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "15.51",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-025",
+    "generic_name": "Streptomycin PowderforInjection 1000mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "16.68",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-026",
+    "generic_name": "Rifampicin Tablet 300mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.72",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-027",
+    "generic_name": "Para - amino salicylic acid Granules (As licensed)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.62",
+    "unit_label": "1 gm",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-028",
+    "generic_name": "Pyrazinamide Oral liquid 250mg/5mL(p)",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.78",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-029",
+    "generic_name": "Rifampicin Tablet 150mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.05",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-ANTI-TB-030",
+    "generic_name": "Rifampicin Tablet 450mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.66",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Anti-TB (March 2026) | 2845-fb-posts-anti-tb-4767550580d2ed15f1877932bd47e39a.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-001",
+    "generic_name": "Acetylsalicylic acid Enteric coated Tablet 75 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.36",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-002",
+    "generic_name": "Acetylsalicylic acid Enteric coated Tablet 100mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.22",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-003",
+    "generic_name": "Acetylsalicylic acid Conventional/Effervescent/Dispersible/ Enteric coatedTablet 150 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.72",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-004",
+    "generic_name": "Acetylsalicylic acid Conventional / Effervescent/ Dispersible/ Enteric coated Tablet 325 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.68",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-005",
+    "generic_name": "Adenosine Injection 3mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "95.09",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-006",
+    "generic_name": "Amiodarone Tablet 200mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "11.79",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-007",
+    "generic_name": "Amiodarone Tablet 100mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "6.29",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-008",
+    "generic_name": "Amiodarone Injection 50mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "21.64",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-009",
+    "generic_name": "Amlodipine Tablet 2.5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.83",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-010",
+    "generic_name": "Amlodipine Tablet 5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.56",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-011",
+    "generic_name": "Amlodipine Tablet 10mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.58",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-012",
+    "generic_name": "Atorvastatin Tablet 80mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "41.56",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-013",
+    "generic_name": "Atorvastatin Tablet 40mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "19.77",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-014",
+    "generic_name": "Atorvastatin Tablet 20mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "12.86",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-015",
+    "generic_name": "Atorvastatin Tablet 10mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.09",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-016",
+    "generic_name": "Clopidogrel Tablet 75mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "6.82",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-017",
+    "generic_name": "Clopidogrel Tablet 150 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "20.98",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-018",
+    "generic_name": "Dabigatran Capsule 110mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "32.57",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-019",
+    "generic_name": "Dabigatran Capsule 150mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "36.45",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-020",
+    "generic_name": "Digoxin Tablet 0.25mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.36",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-021",
+    "generic_name": "Digoxin Oral liquid 0.05mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.51",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-022",
+    "generic_name": "Digoxin Injection 0.25mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.97",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-023",
+    "generic_name": "Diltiazem Tablet 60mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.60",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-024",
+    "generic_name": "Diltiazem Tablet 30mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.75",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-025",
+    "generic_name": "Diltiazem Injection 5mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.58",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-026",
+    "generic_name": "Diltiazem Modified Release Capsule 180mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "26.89",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-027",
+    "generic_name": "Dobutamine Injection 50mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "9.25",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-028",
+    "generic_name": "Dopamine Injection 40mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4.88",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-029",
+    "generic_name": "Enalapril Tablet 5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.78",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-030",
+    "generic_name": "Enalapril Tablet 2.5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.24",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-031",
+    "generic_name": "Esmolol Injection 10 mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "27.01",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-032",
+    "generic_name": "Glyceryl trinitrate Injection 5mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "6.34",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-033",
+    "generic_name": "Glyceryl trinitrate Sublingual Tablet 0.5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.30",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-034",
+    "generic_name": "Heparin Injection 1000IU/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "21.72",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-035",
+    "generic_name": "Heparin Injection 5000IU/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "61.40",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-036",
+    "generic_name": "Hydrochlorothiazide Tablet 25 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.79",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-037",
+    "generic_name": "Hydrochlorothiazide Tablet 12.5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.07",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-038",
+    "generic_name": "Isosorbide dinitrate Tablet 5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.84",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-039",
+    "generic_name": "Isosorbide dinitrate Tablet 10mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.83",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-040",
+    "generic_name": "Labetalol Tablet 100 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "15.52",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-041",
+    "generic_name": "Labetalol Injection 5mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "51.18",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-042",
+    "generic_name": "Metoprolol Tablet 25mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4.35",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-043",
+    "generic_name": "Metoprolol Tablet 50mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.98",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-044",
+    "generic_name": "Metoprolol Modified Release Tablet 100 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "15.35",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-045",
+    "generic_name": "Metoprolol Tablet 100 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "11.39",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-046",
+    "generic_name": "Metoprolol Injection 1mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.48",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-047",
+    "generic_name": "Metoprolol Capsule 25mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4.24",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-048",
+    "generic_name": "Metoprolol Capsule 50mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.96",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-049",
+    "generic_name": "Noradrenaline Injection 2mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "20.65",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-050",
+    "generic_name": "Ramipril Tablet 2.5 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "5.33",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-051",
+    "generic_name": "Ramipril Tablet 5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "8.37",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-052",
+    "generic_name": "Ramipril Capsule 2.5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4.77",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-053",
+    "generic_name": "Ramipril Capsule 5mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "7.37",
+    "unit_label": "1 Capsule",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-054",
+    "generic_name": "Sodiumnitroprusside Injection 10mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "29.18",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-055",
+    "generic_name": "Spironolactone Tablet 50mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "4.48",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-056",
+    "generic_name": "Spironolactone Tablet 25mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "2.24",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-057",
+    "generic_name": "Streptokinase Injection 15,00,000IU",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1922.41",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-058",
+    "generic_name": "Streptokinase Injection 750,000IU",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1605.06",
+    "unit_label": "Each Pack",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-059",
+    "generic_name": "Telmisartan Tablet 20mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "3.98",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-060",
+    "generic_name": "Telmisartan Tablet 40mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "6.92",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-061",
+    "generic_name": "Telmisartan Tablet 80mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "10.65",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-062",
+    "generic_name": "Tenecteplase Injection 40mg/vial",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "51599.62",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-063",
+    "generic_name": "Tenecteplase Injection 30mg/vial",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "37796.29",
+    "unit_label": "1 Vial",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-064",
+    "generic_name": "Verapamil Injection 2.5mg/mL",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.50",
+    "unit_label": "1 ML",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-065",
+    "generic_name": "Verapamil Tablet 80 mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "1.63",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  },
+  {
+    "item_code": "NPPA-DPCO-CARDIO-066",
+    "generic_name": "Verapamil Tablet 40mg",
+    "category": "DPCO_DRUG",
+    "ceiling_price_inr": "0.88",
+    "unit_label": "1 Tablet",
+    "gst_applicable_pct": "5.00",
+    "dpco_notification_ref": "NPPA Cardio (March 2026) | 2845-fb-posts-cardio-ea1e3eda2076b6367cf9a9685da62f95.pdf",
+    "effective_date": "2026-03-01"
+  }
+]

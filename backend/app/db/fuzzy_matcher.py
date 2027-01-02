@@ -85,9 +85,41 @@ class RapidFuzzTariffMatcher:
         if record.category == "KNEE_IMPLANT" and not any(k in norm for k in _IMPLANT_KEYWORDS):
             return None
         if record.category == "DPCO_DRUG":
-            salt_token = record.normalized_name.split()[0]
-            if salt_token not in norm:
+            dosage_noise = {
+                "tablet",
+                "capsule",
+                "injection",
+                "infusion",
+                "syrup",
+                "powder",
+                "solution",
+                "cream",
+                "ointment",
+                "vial",
+                "bottle",
+                "pack",
+                "suspension",
+                "drops",
+                "drop",
+            }
+            tokens = record.normalized_name.split()
+            salt_token = next(
+                (
+                    tok
+                    for tok in tokens
+                    if len(tok) >= 4
+                    and any(ch.isalpha() for ch in tok)
+                    and tok not in dosage_noise
+                ),
+                tokens[0] if tokens else "",
+            )
+            norm_words = set(norm.split())
+            if not salt_token or salt_token not in norm_words:
                 return None
+            if record.unit_label.lower() in {"1 ml", "1 gm"}:
+                unit_hints = ("1 ml", "per ml", "1ml", "1 gm", "per gm", "1gm")
+                if not any(hint in norm for hint in unit_hints):
+                    return None
 
         max_allowed = record.max_with_gst()
         if billed_unit_rate <= max_allowed:

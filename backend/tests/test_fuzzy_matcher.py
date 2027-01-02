@@ -34,3 +34,18 @@ def test_nppa_and_cghs_matching_precision_and_guards():
     )
     assert high_chole is not None
     assert high_chole.source_type == "CGHS_ADVISORY"
+
+    # Expanded DPCO catalog: catches overcharge on 6-Mercaptopurine while avoiding false hits on unrelated 50mg tablets or multi-ml vials.
+    dpco_tab = matcher.match_nppa("Tab 6-Mercaptopurine 50mg", Decimal("45.00"))
+    assert dpco_tab is not None
+    assert dpco_tab.reference_code == "NPPA-DPCO-ANTI-CANCER-002"
+
+    unrelated_50mg = matcher.match_nppa("Tab Multivitamin 50mg", Decimal("45.00"))
+    assert unrelated_50mg is None
+
+    vial_skip = matcher.match_nppa("Inj 5-Fluorouracil 250mg 5ml Vial", Decimal("10.45"))
+    assert vial_skip is None
+
+    per_ml_flag = matcher.match_nppa("5-Fluorouracil per ml Injection", Decimal("25.00"))
+    assert per_ml_flag is not None
+    assert per_ml_flag.reference_code == "NPPA-DPCO-ANTI-CANCER-001"

@@ -1,5 +1,8 @@
+import json
 import re
 from decimal import Decimal
+from functools import lru_cache
+from pathlib import Path
 
 from backend.app.db.models import CghsPackage, NppaCeiling
 from sqlalchemy import select
@@ -280,46 +283,88 @@ SEED_CGHS_PACKAGES: list[dict[str, object]] = [
 ]
 
 
+_DATA_DIR = Path(__file__).resolve().parent / "data"
+
+
+@lru_cache(maxsize=1)
+def load_nppa_seed_rows() -> tuple[dict[str, object], ...]:
+    merged: list[dict[str, object]] = list(SEED_NPPA_CEILINGS)
+    seen_codes = {str(item["item_code"]) for item in merged}
+    catalog_path = _DATA_DIR / "nppa_ceilings.json"
+    if catalog_path.is_file():
+        extra = json.loads(catalog_path.read_text(encoding="utf-8"))
+        for row in extra:
+            code = str(row["item_code"])
+            if code not in seen_codes:
+                seen_codes.add(code)
+                merged.append(row)
+    return tuple(merged)
+
+
+@lru_cache(maxsize=1)
+def load_cghs_seed_rows() -> tuple[dict[str, object], ...]:
+    merged: list[dict[str, object]] = list(SEED_CGHS_PACKAGES)
+    seen_codes = {str(item["cghs_code"]) for item in merged}
+    catalog_path = _DATA_DIR / "cghs_packages.json"
+    if catalog_path.is_file():
+        extra = json.loads(catalog_path.read_text(encoding="utf-8"))
+        for row in extra:
+            code = str(row["cghs_code"])
+            if code not in seen_codes:
+                seen_codes.add(code)
+                merged.append(row)
+    return tuple(merged)
+
+
 async def seed_tariff_tables(session: AsyncSession) -> tuple[int, int]:
     """Idempotently inserts NPPA ceiling and CGHS package baseline rows."""
-    nppa_count = 0
-    cghs_count = 0
-    om_ref = "F.No.5-16/CGHS(HQ)/HEC/2024(Part I) Oct 2025"
+    default_om_ref = "F.No.5-16/CGHS(HQ)/HEC/2024(Part I) Oct 2025"
 
-    for row in SEED_NPPA_CEILINGS:
+    existing_nppa_codes = set((await session.scalars(select(NppaCeiling.item_code))).all())
+    existing_cghs_codes = set((await session.scalars(select(CghsPackage.cghs_code))).all())
+
+    new_nppa: list[NppaCeiling] = []
+    for row in load_nppa_seed_rows():
         code = str(row["item_code"])
-        existing = await session.scalar(select(NppaCeiling).where(NppaCeiling.item_code == code))
-        if existing is None:
-            session.add(
-                NppaCeiling(
-                    item_code=code,
-                    generic_name=str(row["generic_name"]),
-                    normalized_name=normalize_medical_text(str(row["generic_name"])),
-                    category=str(row["category"]),
-                    ceiling_price_inr=Decimal(str(row["ceiling_price_inr"])),
-                    unit_label=str(row["unit_label"]),
-                    gst_applicable_pct=Decimal(str(row["gst_applicable_pct"])),
-                    dpco_notification_ref=str(row["dpco_notification_ref"]),
-                    effective_date=str(row["effective_date"]),
-                )
+        if code in existing_nppa_codes:
+            continue
+        existing_nppa_codes.add(code)
+        new_nppa.append(
+            NppaCeiling(
+                item_code=code,
+                generic_name=str(row["generic_name"])[:255],
+                normalized_name=normalize_medical_text(str(row["generic_name"]))[:255],
+                category=str(row["category"])[:64],
+                ceiling_price_inr=Decimal(str(row["ceiling_price_inr"])),
+                unit_label=str(row["unit_label"])[:64],
+                gst_applicable_pct=Decimal(str(row["gst_applicable_pct"])),
+                dpco_notification_ref=str(row["dpco_notification_ref"])[:128],
+                effective_date=str(row["effective_date"])[:32],
             )
-            nppa_count += 1
+        )
 
-    for row in SEED_CGHS_PACKAGES:
+    new_cghs: list[CghsPackage] = []
+    for row in load_cghs_seed_rows():
         code = str(row["cghs_code"])
-        existing = await session.scalar(select(CghsPackage).where(CghsPackage.cghs_code == code))
-        if existing is None:
-            session.add(
-                CghsPackage(
-                    cghs_code=code,
-                    procedure_name=str(row["procedure_name"]),
-                    normalized_name=normalize_medical_text(str(row["procedure_name"])),
-                    specialty=str(row["specialty"]),
-                    base_rate_tier_x_inr=Decimal(str(row["base_rate_tier_x_inr"])),
-                    om_reference=om_ref,
-                )
+        if code in existing_cghs_codes:
+            continue
+        existing_cghs_codes.add(code)
+        new_cghs.append(
+            CghsPackage(
+                cghs_code=code,
+                procedure_name=str(row["procedure_name"])[:255],
+                normalized_name=normalize_medical_text(str(row["procedure_name"]))[:255],
+                specialty=str(row["specialty"])[:128],
+                base_rate_tier_x_inr=Decimal(str(row["base_rate_tier_x_inr"])),
+                non_nabh_discount_pct=Decimal(str(row.get("non_nabh_discount_pct", "15.00"))),
+                om_reference=str(row.get("om_reference", default_om_ref))[:128],
             )
-            cghs_count += 1
+        )
 
-    await session.commit()
-    return nppa_count, cghs_count
+    if new_nppa:
+        session.add_all(new_nppa)
+    if new_cghs:
+        session.add_all(new_cghs)
+    if new_nppa or new_cghs:
+        await session.commit()
+    return len(new_nppa), len(new_cghs)

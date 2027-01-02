@@ -18,7 +18,7 @@ async def test_tariff_seeding_idempotency_and_cghs_adjustments(tmp_path):
     async with dm.session_factory() as session:
         nppa_1, cghs_1 = await seed_tariff_tables(session)
         nppa_2, cghs_2 = await seed_tariff_tables(session)
-        assert nppa_1 >= 10 and cghs_1 >= 15
+        assert nppa_1 >= 250 and cghs_1 >= 1500
         assert nppa_2 == 0 and cghs_2 == 0
 
         index = await TariffIndex.load_from_db(session)

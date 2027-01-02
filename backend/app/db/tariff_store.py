@@ -4,9 +4,9 @@ from decimal import ROUND_HALF_UP, Decimal
 from backend.app.db.models import CghsPackage, NppaCeiling
 from backend.app.db.seed_tariffs import (
     LAB_PANEL_HIERARCHY,
-    SEED_CGHS_PACKAGES,
-    SEED_NPPA_CEILINGS,
     SHORTHAND_ALIASES,
+    load_cghs_seed_rows,
+    load_nppa_seed_rows,
     normalize_medical_text,
 )
 from backend.app.schemas.audit import FacilityContext
@@ -81,6 +81,7 @@ class TariffIndex:
 
     @classmethod
     def from_seed_defaults(cls) -> "TariffIndex":
+        default_om_ref = "F.No.5-16/CGHS(HQ)/HEC/2024(Part I) Oct 2025"
         nppa = tuple(
             NppaRecord(
                 item_code=str(r["item_code"]),
@@ -92,7 +93,7 @@ class TariffIndex:
                 gst_applicable_pct=Decimal(str(r["gst_applicable_pct"])),
                 dpco_notification_ref=str(r["dpco_notification_ref"]),
             )
-            for r in SEED_NPPA_CEILINGS
+            for r in load_nppa_seed_rows()
         )
         cghs = tuple(
             CghsRecord(
@@ -103,19 +104,19 @@ class TariffIndex:
                 base_rate_tier_x_inr=Decimal(str(r["base_rate_tier_x_inr"])),
                 tier_y_multiplier=Decimal("0.900"),
                 tier_z_multiplier=Decimal("0.800"),
-                non_nabh_discount_pct=Decimal("15.00"),
+                non_nabh_discount_pct=Decimal(str(r.get("non_nabh_discount_pct", "15.00"))),
                 ward_general_adj_pct=Decimal("-5.00"),
                 ward_private_adj_pct=Decimal("5.00"),
-                om_reference="F.No.5-16/CGHS(HQ)/HEC/2024(Part I) Oct 2025",
+                om_reference=str(r.get("om_reference", default_om_ref)),
             )
-            for r in SEED_CGHS_PACKAGES
+            for r in load_cghs_seed_rows()
         )
         return cls(nppa_records=nppa, cghs_records=cghs)
 
     @classmethod
     async def load_from_db(cls, session: AsyncSession) -> "TariffIndex":
-        nppa_rows = (await session.scalars(select(NppaCeiling))).all()
-        cghs_rows = (await session.scalars(select(CghsPackage))).all()
+        nppa_rows = (await session.scalars(select(NppaCeiling).order_by(NppaCeiling.id))).all()
+        cghs_rows = (await session.scalars(select(CghsPackage).order_by(CghsPackage.id))).all()
         if not nppa_rows or not cghs_rows:
             return cls.from_seed_defaults()
 
