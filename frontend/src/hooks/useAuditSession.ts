@@ -8,6 +8,7 @@ import {
   purgeAuditJob,
   SessionExpiredError,
   subscribeAuditProgressStream,
+  subscribeColdStartNotice,
 } from "@/lib/apiClient";
 import type { AuditReportResponse, AuditStatusResponse } from "@/types/audit";
 
@@ -15,6 +16,7 @@ interface UseAuditSessionResult {
   statusData: AuditStatusResponse | null;
   report: AuditReportResponse | null;
   loading: boolean;
+  coldStartNotice: string | null;
   error: string | null;
   isExpired: boolean;
   purged: boolean;
@@ -26,6 +28,7 @@ export function useAuditSession(jobId: string): UseAuditSessionResult {
   const [statusData, setStatusData] = useState<AuditStatusResponse | null>(null);
   const [report, setReport] = useState<AuditReportResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [coldStartNotice, setColdStartNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isExpired, setIsExpired] = useState(false);
   const [purged, setPurged] = useState(false);
@@ -43,6 +46,10 @@ export function useAuditSession(jobId: string): UseAuditSessionResult {
     setPurged(true);
     setReport(null);
   }, [jobId]);
+
+  useEffect(() => {
+    return subscribeColdStartNotice(setColdStartNotice);
+  }, []);
 
   useEffect(() => {
     activeRef.current = true;
@@ -147,6 +154,7 @@ export function useAuditSession(jobId: string): UseAuditSessionResult {
     statusData,
     report,
     loading,
+    coldStartNotice,
     error,
     isExpired,
     purged,

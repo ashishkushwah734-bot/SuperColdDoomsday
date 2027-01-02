@@ -6,7 +6,11 @@ import { ChevronDown, ChevronUp, Loader2 } from "lucide-react";
 
 import { CaptureUploader } from "@/components/CaptureUploader";
 import { ConsentBanner } from "@/components/ConsentBanner";
-import { createAuditJob } from "@/lib/apiClient";
+import {
+  createAuditJob,
+  subscribeColdStartNotice,
+  warmUpAuditServer,
+} from "@/lib/apiClient";
 import type { CityTier, DocRole, FacilityContext, QueuedPage, WardCategory } from "@/types/audit";
 
 export default function HomePage() {
@@ -21,12 +25,18 @@ export default function HomePage() {
   });
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [coldStartNotice, setColdStartNotice] = useState<string | null>(null);
   const idempotencyKeyRef = useRef<string>("");
 
   const pagesRef = useRef<QueuedPage[]>([]);
   useEffect(() => {
     pagesRef.current = pages;
   }, [pages]);
+
+  useEffect(() => {
+    warmUpAuditServer();
+    return subscribeColdStartNotice(setColdStartNotice);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -207,7 +217,18 @@ export default function HomePage() {
         )}
       </section>
 
-      {submitError && (
+      {coldStartNotice && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex items-center gap-2.5 rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-900"
+        >
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-teal-700" aria-hidden="true" />
+          <span>{coldStartNotice}</span>
+        </div>
+      )}
+
+      {submitError && !coldStartNotice && (
         <div
           role="alert"
           className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"

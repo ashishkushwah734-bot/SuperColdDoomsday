@@ -7,7 +7,106 @@ import type {
 } from "@/types/audit";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "/api/v1";
+const API_ORIGIN = API_BASE.replace(/\/api\/v1\/?$/, "");
 const TOKEN_KEY = "medrecon_access_token";
+const COLD_START_MESSAGE =
+  "Starting secure audit server, this takes a few seconds on first visit...";
+const TRANSIENT_STATUSES = new Set([502, 503, 504]);
+
+type ColdStartListener = (message: string | null) => void;
+const coldStartListeners = new Set<ColdStartListener>();
+let activeSlowRequests = 0;
+
+function emitColdStartMessage(message: string | null): void {
+  for (const listener of coldStartListeners) {
+    listener(message);
+  }
+}
+
+export function subscribeColdStartNotice(listener: ColdStartListener): () => void {
+  coldStartListeners.add(listener);
+  return () => {
+    coldStartListeners.delete(listener);
+  };
+}
+
+export function warmUpAuditServer(): void {
+  if (typeof window === "undefined") return;
+  const healthUrl = `${API_ORIGIN}/health/live`;
+  void fetch(healthUrl, { method: "GET", mode: "cors", cache: "no-store" }).catch(() => {
+    // Silent non-blocking wake-up ping.
+  });
+}
+
+function sleepWithAbort(ms: number, signal?: AbortSignal | null): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException("Aborted", "AbortError"));
+      return;
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    };
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+export async function fetchWithColdStartRetry(
+  url: string,
+  init: RequestInit = {},
+  options?: { slowThresholdMs?: number; maxRetries?: number; retryDelayMs?: number }
+): Promise<Response> {
+  const slowMs = options?.slowThresholdMs ?? 5000;
+  const maxRetries = options?.maxRetries ?? 2;
+  const retryDelayMs = options?.retryDelayMs ?? 2000;
+  let markedSlow = false;
+
+  const markSlow = () => {
+    if (!markedSlow) {
+      markedSlow = true;
+      activeSlowRequests += 1;
+      emitColdStartMessage(COLD_START_MESSAGE);
+    }
+  };
+
+  const timer = setTimeout(markSlow, slowMs);
+  try {
+    for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+      try {
+        const resp = await fetch(url, init);
+        if (TRANSIENT_STATUSES.has(resp.status) && attempt < maxRetries) {
+          markSlow();
+          await sleepWithAbort(retryDelayMs * (attempt + 1), init.signal);
+          continue;
+        }
+        return resp;
+      } catch (err) {
+        if (init.signal?.aborted || (err instanceof Error && err.name === "AbortError")) {
+          throw err;
+        }
+        if (attempt >= maxRetries) {
+          throw err;
+        }
+        markSlow();
+        await sleepWithAbort(retryDelayMs * (attempt + 1), init.signal);
+      }
+    }
+    return await fetch(url, init);
+  } finally {
+    clearTimeout(timer);
+    if (markedSlow) {
+      activeSlowRequests = Math.max(0, activeSlowRequests - 1);
+      if (activeSlowRequests === 0) {
+        emitColdStartMessage(null);
+      }
+    }
+  }
+}
 
 export class SessionExpiredError extends Error {
   constructor(message = "This scan was automatically deleted for your privacy.") {
@@ -43,7 +142,7 @@ export async function ensureAuthToken(): Promise<string> {
   const existing = getStoredAccessToken();
   if (existing) return existing;
 
-  const refreshResp = await fetch(`${API_BASE}/auth/refresh`, {
+  const refreshResp = await fetchWithColdStartRetry(`${API_BASE}/auth/refresh`, {
     method: "POST",
     credentials: "include",
   });
@@ -53,7 +152,7 @@ export async function ensureAuthToken(): Promise<string> {
     return data.access_token;
   }
 
-  const guestResp = await fetch(`${API_BASE}/auth/guest`, {
+  const guestResp = await fetchWithColdStartRetry(`${API_BASE}/auth/guest`, {
     method: "POST",
     credentials: "include",
   });
@@ -76,7 +175,7 @@ async function authorizedFetch(path: string, init: RequestInit = {}): Promise<Re
     return hdrs;
   };
 
-  let resp = await fetch(`${API_BASE}${path}`, {
+  let resp = await fetchWithColdStartRetry(`${API_BASE}${path}`, {
     ...init,
     credentials: "include",
     headers: makeHeaders(token),
@@ -85,7 +184,7 @@ async function authorizedFetch(path: string, init: RequestInit = {}): Promise<Re
   if (resp.status === 401) {
     setStoredAccessToken(null);
     token = await ensureAuthToken();
-    resp = await fetch(`${API_BASE}${path}`, {
+    resp = await fetchWithColdStartRetry(`${API_BASE}${path}`, {
       ...init,
       credentials: "include",
       headers: makeHeaders(token),

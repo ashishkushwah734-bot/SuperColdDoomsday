@@ -33,6 +33,7 @@ export default function AuditResultPage({
     statusData,
     report,
     loading,
+    coldStartNotice,
     error,
     isExpired,
     purged,
@@ -100,6 +101,15 @@ export default function AuditResultPage({
   if (loading && !statusData && !report) {
     return (
       <div className="space-y-4" aria-label="Loading scan status">
+        {coldStartNotice && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-900"
+          >
+            {coldStartNotice}
+          </div>
+        )}
         <div className="h-28 rounded-xl bg-slate-200 animate-pulse" />
         <div className="h-48 rounded-xl bg-slate-200 animate-pulse" />
       </div>
