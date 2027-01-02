@@ -205,9 +205,11 @@ class SupabaseStorageBackend:
 
     def _headers(self, extra: dict[str, str] | None = None) -> dict[str, str]:
         headers = {
-            "Authorization": f"Bearer {self._service_key}",
             "apikey": self._service_key,
+            "User-Agent": "medrecon-backend/1.0",
         }
+        if not self._service_key.startswith("sb_secret_"):
+            headers["Authorization"] = f"Bearer {self._service_key}"
         if extra:
             headers.update(extra)
         return headers
